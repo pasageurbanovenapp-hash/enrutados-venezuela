@@ -173,7 +173,7 @@ const FRENO = BUS_ENTRY_END - 0.004;       // freno + humo atados al final de la
 // ============================================================================
 const ERODE_SECS = 5.0;                                 // duración total del acto en segundos
 const E_INI = 0.15, E_FRENTE = 0.45, E_DRIFT = 0.40;    // fracciones de ERODE_SECS: freno+humo | frente de erosión | deriva (suman 1.0)
-const REFORM_START = 0.38;                              // scroll donde empieza la sección 2 (entre 0.17 y aquí el scroll no hace nada)
+const REFORM_START = 0.30;                              // scroll donde empieza la sección 2 (entre 0.17 y aquí el scroll no hace nada)
 const E_COMPUERTA = 0.75;                               // la reintegración no avanza hasta que la erosión pase de este punto
 const REFORM_SECS = 4.0;                                // reloj B: ensamble automático de la ciudad
 const LLEG0 = 0.45, LLEG1 = 0.40;                       // llegada de materia a la ciudad, en progreso ur: 0.45 … 0.85
