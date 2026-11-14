@@ -42,8 +42,9 @@ particleUniforms.uSurface.value = TETRA_REVEAL
 
 ## Comparación
 
-- `?tetra=0` desactiva el revelado y deja la V15 anterior.
-- Sin parámetro, se ve el bus de tetraedros.
+- Por defecto el revelado está apagado.
+- `?tetra=1` activa el experimento para comparar.
+- Sin parámetro, se ve la erosión normal con el bus texturizado.
 
 ## Riesgos
 
@@ -63,4 +64,4 @@ particleUniforms.uSurface.value = TETRA_REVEAL
 - `erode≈0.08`: mezcla.
 - `erode≈0.12`: bus de tetraedros, silueta reconocible.
 - `erode=0.30`: erosión.
-- `?tetra=0`: comportamiento anterior.
+- `?tetra=1`: activa el experimento; sin parámetro, comportamiento normal.

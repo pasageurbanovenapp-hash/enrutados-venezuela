@@ -179,7 +179,8 @@ const REFORM_SECS = 4.0;                                // reloj B: ensamble aut
 const LLEG0 = 0.45, LLEG1 = 0.40;                       // llegada de materia a la ciudad, en progreso ur: 0.45 … 0.85
 const llegada = (ad) => LLEG0 + ad * LLEG1;
 const COUNT = 10000;
-const TETRA_REVEAL = new URLSearchParams(location.search).get('tetra') !== '0';
+// El revelado con tetraedros (v15) no alcanzó calidad visual: queda apagado; ?tetra=1 lo activa para comparar.
+const TETRA_REVEAL = new URLSearchParams(location.search).get('tetra') === '1';
 
 const rng = mulberry32(0x8d3a41);
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -286,9 +287,10 @@ function punto(i, v) {
   return [level.posiciones[k], level.posiciones[k + 1], level.posiciones[k + 2]];
 }
 function color(i, v) {
-  const k = level.indices[i * 3 + v];
-  return [level.colores[k * 3] / 255, level.colores[k * 3 + 1] / 255, level.colores[k * 3 + 2] / 255];
+  // `colores` está horneado por TRIÁNGULO (i), no por vértice: antes se indexaba con el índice de vértice y leía otro triángulo.
+  return [level.colores[i * 3] / 255, level.colores[i * 3 + 1] / 255, level.colores[i * 3 + 2] / 255];
 }
+let texBake = null; // píxeles de la textura del bus, para muestrear el color exacto de cada partícula
 
 // Horneado único de la textura a color por triángulo para el sistema de partículas.
 {
@@ -299,6 +301,7 @@ function color(i, v) {
   const cx = cv.getContext('2d', { willReadFrequently: true });
   cx.drawImage(img, 0, 0);
   const data = cx.getImageData(0, 0, cv.width, cv.height).data;
+  texBake = { data, w: cv.width, h: cv.height, flipY: busTexture.flipY };
   const uvs = U;
   for (let t = 0; t < triCount; t++) {
     const a = srcIdx[t * 3], b = srcIdx[t * 3 + 1], c = srcIdx[t * 3 + 2];
@@ -550,8 +553,7 @@ torres.forEach((b, bi) => {
 });
 // hilos verticales con cabeza luminosa
 const cityLinePositions = [];
-const cityLineMeta = [];
-torres.forEach((b, bi) => {
+torres.forEach((b) => {
   const nCol = rng() < 0.6 ? 2 : 1;
   for (let c = 0; c < nCol; c++) {
     const x = b.x0 + (b.x1 - b.x0) * (0.15 + 0.7 * rng());
@@ -559,7 +561,6 @@ torres.forEach((b, bi) => {
     const yb = b.y0 - (0.5 + 1.3 * rng()) * CIUDAD_AJUSTE.S;
     const yt = b.y1 + (0.7 + 2.8 * rng()) * CIUDAD_AJUSTE.S;
     cityLinePositions.push(x, yb, z, x, yt, z);
-    cityLineMeta.push({ bi, x, z, yb, yt });
     empujar([x, yt, z], CITY_ACENTO, g * 1.05);
   }
 });
@@ -715,163 +716,6 @@ const cityLines = new THREE.LineSegments(cityLineGeo, cityLineMat);
 cityLines.renderOrder = 3;
 scene.add(cityLines);
 
-// --- señales de la ciudad: tres líneas con iconos, sin texto ni HTML ---
-// Tres conceptos, no un catálogo: territorio, unidad y validación.
-function iconTexture(kind) {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const x = c.getContext('2d');
-  x.clearRect(0, 0, 128, 128);
-  x.fillStyle = 'rgba(2,10,18,0.88)';
-  x.strokeStyle = '#73e9f2';
-  x.lineWidth = 6;
-  x.beginPath();
-  x.arc(64, 64, 49, 0, Math.PI * 2);
-  x.fill();
-  x.stroke();
-
-  x.strokeStyle = '#d8fbff';
-  x.fillStyle = '#d8fbff';
-  x.lineWidth = 7;
-  x.lineCap = 'round';
-  x.lineJoin = 'round';
-
-  if (kind === 'pin') {
-    // Pin de territorio: no es GPS en tiempo real.
-    x.beginPath();
-    x.moveTo(64, 91);
-    x.bezierCurveTo(47, 73, 42, 63, 42, 52);
-    x.arc(64, 52, 22, Math.PI, 0, false);
-    x.bezierCurveTo(86, 63, 81, 73, 64, 91);
-    x.closePath();
-    x.fill();
-    x.fillStyle = '#03111c';
-    x.beginPath();
-    x.arc(64, 52, 8, 0, Math.PI * 2);
-    x.fill();
-  } else if (kind === 'bus') {
-    // Bus lateral: silueta, no frontal.
-    x.fillStyle = '#8ef4ff';
-    x.beginPath();
-    x.roundRect(30, 43, 68, 38, 9);
-    x.fill();
-    x.fillStyle = '#03111c';
-    x.beginPath();
-    x.roundRect(39, 51, 16, 11, 3);
-    x.roundRect(58, 51, 14, 11, 3);
-    x.roundRect(75, 51, 13, 11, 3);
-    x.fill();
-    x.strokeStyle = '#03111c';
-    x.lineWidth = 5;
-    x.beginPath();
-    x.arc(46, 84, 7, 0, Math.PI * 2);
-    x.arc(84, 84, 7, 0, Math.PI * 2);
-    x.stroke();
-    x.strokeStyle = '#8ef4ff';
-    x.lineWidth = 3;
-    x.beginPath();
-    x.moveTo(32, 73);
-    x.lineTo(96, 73);
-    x.stroke();
-  } else {
-    // QR simplificado, legible a tamaño pequeño.
-    x.fillStyle = '#8ef4ff';
-    const q = 10;
-    const cells = [
-      [0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2],
-      [4,0],[5,0],[6,0],[6,1],[4,2],[6,2],
-      [0,4],[0,5],[0,6],[1,6],[2,4],[2,6],
-      [4,4],[5,5],[6,4],[6,6],[4,6],[5,4]
-    ];
-    for (const [i, j] of cells) x.fillRect(39 + i*q, 39 + j*q, q-2, q-2);
-  }
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.minFilter = THREE.LinearFilter;
-  tex.magFilter = THREE.LinearFilter;
-  tex.needsUpdate = true;
-  return tex;
-}
-
-const SIGNAL_TYPES = ['pin', 'bus', 'qr'];
-const SIGNAL_START = [0.90, 0.93, 0.96];
-const S = CIUDAD_AJUSTE.S;
-const iconSize = S * (MOVIL ? 0.70 : 0.82);
-const candidates = cityLineMeta.filter((m) => m.z > (torres[m.bi].z0 + torres[m.bi].z1) * 0.5);
-const baseCandidates = candidates.length >= 3 ? candidates : cityLineMeta;
-const ordered = baseCandidates.slice().sort((a, b) => a.x - b.x);
-const picked = [];
-for (const q of [0.18, 0.50, 0.82]) {
-  let i = Math.min(ordered.length - 1, Math.max(0, Math.floor(q * (ordered.length - 1))));
-  while (picked.includes(ordered[i]) && picked.length < ordered.length) i = (i + 1) % ordered.length;
-  picked.push(ordered[i]);
-}
-const signalIcons = [];
-const signalPositions = [], signalBase = [], signalTop = [], signalDelay = [];
-picked.slice(0, 3).forEach((m, i) => {
-  const top = Math.min(m.yt, torres[m.bi].y1 + 0.95 * S);
-  const base = torres[m.bi].y0 - 0.25 * S;
-  const delay = 0.76 + i * 0.04;
-  signalPositions.push(m.x, base, m.z, m.x, top, m.z);
-  signalBase.push(base, base);
-  signalTop.push(top, top);
-  signalDelay.push(delay, delay);
-
-  const tex = iconTexture(SIGNAL_TYPES[i]);
-  const mat = new THREE.SpriteMaterial({
-    map: tex,
-    transparent: true,
-    depthWrite: false,
-    depthTest: true,
-    opacity: 0,
-    sizeAttenuation: true,
-  });
-  const sprite = new THREE.Sprite(mat);
-  sprite.position.set(m.x, top + iconSize * 0.34, m.z);
-  sprite.scale.setScalar(iconSize);
-  sprite.renderOrder = 5;
-  sprite.frustumCulled = false;
-  scene.add(sprite);
-  signalIcons.push({ sprite, start: SIGNAL_START[i], sizePx: MOVIL ? 24 : 34 });
-});
-
-const signalGeo = new THREE.BufferGeometry();
-signalGeo.setAttribute('position', new THREE.Float32BufferAttribute(signalPositions, 3));
-signalGeo.setAttribute('aBase', new THREE.Float32BufferAttribute(signalBase, 1));
-signalGeo.setAttribute('aTop', new THREE.Float32BufferAttribute(signalTop, 1));
-signalGeo.setAttribute('aDelay', new THREE.Float32BufferAttribute(signalDelay, 1));
-const signalMat = new THREE.ShaderMaterial({
-  uniforms: { uPhase: cityUniforms.uPhase },
-  transparent: true,
-  depthWrite: false,
-  vertexShader: `
-    attribute float aBase;
-    attribute float aTop;
-    attribute float aDelay;
-    uniform float uPhase;
-    varying float vA;
-    void main() {
-      float k = smoothstep(aDelay, aDelay + 0.13, uPhase);
-      vec3 p = position;
-      p.y = mix(aBase, aTop, k);
-      gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
-      vA = smoothstep(aDelay + 0.02, aDelay + 0.15, uPhase) * 0.58;
-    }
-  `,
-  fragmentShader: `
-    varying float vA;
-    void main() {
-      if (vA < 0.01) discard;
-      gl_FragColor = vec4(0.44, 0.86, 0.96, vA);
-    }
-  `,
-});
-const signalLines = new THREE.LineSegments(signalGeo, signalMat);
-signalLines.renderOrder = 4;
-signalLines.frustumCulled = false;
-scene.add(signalLines);
-
 // --- partículas del bus ---
 const start = new Float32Array(COUNT * 3);
 const floating = new Float32Array(COUNT * 3);
@@ -899,8 +743,19 @@ function sampleBus() {
   const r1 = Math.sqrt(rng()), r2 = rng();
   const u = 1 - r1, v = r1 * (1 - r2), w = r1 * r2;
   const p = [a[0]*u + b[0]*v + c[0]*w, a[1]*u + b[1]*v + c[1]*w, a[2]*u + b[2]*v + c[2]*w];
-  const ca = color(lo,0), cb = color(lo,1), cc = color(lo,2);
-  return { local: p, color: [ca[0]*u + cb[0]*v + cc[0]*w, ca[1]*u + cb[1]*v + cc[1]*w, ca[2]*u + cb[2]*v + cc[2]*w] };
+  const ca = color(lo,0);
+  let col = ca;
+  if (texBake) {
+    // color real de la textura en el punto exacto de la partícula (UV interpolada), no el promedio del triángulo
+    const ia = srcIdx[lo * 3], ib = srcIdx[lo * 3 + 1], ic = srcIdx[lo * 3 + 2];
+    const uu = U[ia*2] * u + U[ib*2] * v + U[ic*2] * w;
+    const vv = U[ia*2+1] * u + U[ib*2+1] * v + U[ic*2+1] * w;
+    const tx = Math.max(0, Math.min(texBake.w - 1, Math.floor(uu * texBake.w)));
+    const ty = Math.max(0, Math.min(texBake.h - 1, Math.floor((texBake.flipY ? 1 - vv : vv) * texBake.h)));
+    const q = (ty * texBake.w + tx) * 4;
+    col = [texBake.data[q] / 255, texBake.data[q+1] / 255, texBake.data[q+2] / 255];
+  }
+  return { local: p, color: col };
 }
 for (let i = 0; i < COUNT; i++) {
   const s = sampleBus();
@@ -989,6 +844,7 @@ const particleMat = new THREE.ShaderMaterial({
     varying vec3 vColor;
     varying vec3 vNormal;
     varying float vAlpha;
+    varying vec3 vGlow;
     mat3 rot(vec3 axis, float angle) {
       vec3 a = normalize(axis);
       float s = sin(angle), c = cos(angle), oc = 1.0 - c;
@@ -1038,7 +894,14 @@ const particleMat = new THREE.ShaderMaterial({
       mv.xyz += local;
       gl_Position = projectionMatrix * mv;
       vNormal = normalize(normalMatrix * (R * normal));
-      vColor = mix(aColorStart, aColorTarget, lu);
+      // COLOR EN EL TRAYECTO: nace "caliente" (cian) justo donde el frente de erosión pasa y se enfría
+      // hacia el azul de la ciudad durante la deriva; al ser recogida toma el color final de su celda.
+      float tVida = clamp((uErode - eRel) / ${E_DRIFT.toFixed(3)}, 0.0, 1.0);
+      float calor = (1.0 - smoothstep(0.0, 0.22, tVida)) * aparece * (1.0 - lu);
+      vec3 azulCiudad = vec3(0.10, 0.42, 0.92);
+      vec3 enTrayecto = mix(aColorStart, azulCiudad, 0.55 * smoothstep(0.08, 1.0, tVida));
+      vColor = mix(enTrayecto, aColorTarget, lu);
+      vGlow = vec3(0.20, 0.85, 0.95) * calor * 0.9;
 
       // las que se desvanecen se apagan en la deriva y reaparecen como polvo al ser recogidas
       float desv = m < 0.30 ? smoothstep(0.35, 1.0, ld) : 0.0;
@@ -1052,10 +915,11 @@ const particleMat = new THREE.ShaderMaterial({
     varying vec3 vColor;
     varying vec3 vNormal;
     varying float vAlpha;
+    varying vec3 vGlow;
     void main() {
       if (vAlpha < 0.01) discard;
       float l = 0.55 + 0.55 * abs(dot(normalize(vNormal), normalize(vec3(0.35, 0.8, 0.45))));
-      gl_FragColor = vec4(vColor * (l + 0.2), vAlpha);
+      gl_FragColor = vec4(vColor * (l + 0.2) + vGlow, vAlpha);
     }
   `,
 });
@@ -1067,6 +931,49 @@ particles.frustumCulled = false;
   particles.instanceMatrix.needsUpdate = true;
 }
 scene.add(particles);
+
+// --- bus de tetraedros: superficie orientada, no una nube aleatoria ---
+// Se muestrea un triángulo de cada N; cada tetra se orienta por la normal de su cara.
+// Es una capa temporal: se enciende antes de la erosión y se apaga al entrar las partículas.
+const BUS_TETRA_TARGET = 25000;
+const busTetraStep = Math.max(1, Math.ceil(triCount / BUS_TETRA_TARGET));
+const busTetraCount = Math.ceil(triCount / busTetraStep);
+const busTetraGeo = new THREE.TetrahedronGeometry(1, 0);
+const busTetraMat = new THREE.MeshBasicMaterial({
+  transparent: true,
+  opacity: 0,
+  depthWrite: true,
+  side: THREE.DoubleSide,
+});
+const busTetra = new THREE.InstancedMesh(busTetraGeo, busTetraMat, busTetraCount);
+busTetra.frustumCulled = false;
+busTetra.renderOrder = 1;
+const _dummy = new THREE.Object3D();
+const _color = new THREE.Color();
+let busTetraUsed = 0;
+for (let t = 0; t < triCount; t += busTetraStep) {
+  const a = punto(t, 0), b = punto(t, 1), c = punto(t, 2);
+  const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+  const n = cross(ab, ac);
+  const area = length(n);
+  if (area < 1e-8) continue;
+  const normal = new THREE.Vector3(n[0] / area, n[1] / area, n[2] / area);
+  _dummy.position.set((a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3);
+  _dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+  _dummy.scale.setScalar(Math.max(0.0045, Math.sqrt(area) * 1.15));
+  _dummy.updateMatrix();
+  busTetra.setMatrixAt(busTetraUsed, _dummy.matrix);
+  const ca = color(t, 0), cb = color(t, 1), cc = color(t, 2);
+  _color.setRGB((ca[0] + cb[0] + cc[0]) / 3, (ca[1] + cb[1] + cc[1]) / 3, (ca[2] + cb[2] + cc[2]) / 3);
+  busTetra.setColorAt(busTetraUsed, _color);
+  busTetraUsed++;
+}
+busTetra.count = busTetraUsed;
+busTetra.instanceMatrix.needsUpdate = true;
+if (busTetra.instanceColor) busTetra.instanceColor.needsUpdate = true;
+busTetra.visible = false;
+busGroup.add(busTetra);
 
 // --- humo local ---
 const SMOKE = 80;
@@ -1200,25 +1107,21 @@ function updatePhase(value) {
   // frente de erosión (por tiempo): lo comparten la malla y las partículas, así nacen exactamente donde la superficie desaparece
   const frente = clamp01((erode - E_INI) / E_FRENTE);
   busUniforms.uThreshold.value = minZ + frente * (maxZ - minZ) + 0.0001;
-  const tetraReveal = TETRA_REVEAL ? smooth((erode - 0.01) / 0.10) : 0;
-  busUniforms.uReveal.value = tetraReveal;
-  particleUniforms.uSurface.value = TETRA_REVEAL ? smooth((erode - 0.01) / 0.035) : 0;
+  const tetraReveal = TETRA_REVEAL ? smooth((erode - 0.01) / 0.08) : 0;
+  const tetraFade = 1 - smooth((erode - 0.14) / 0.06);
+  // Dejamos un fantasma de textura (14%) para conservar la lectura del bus.
+  busUniforms.uReveal.value = TETRA_REVEAL ? tetraReveal * 0.86 : 0;
+  busTetra.material.opacity = TETRA_REVEAL ? tetraReveal * tetraFade : 0;
+  busTetra.visible = busTetra.material.opacity > 0.01;
+  particleUniforms.uSurface.value = TETRA_REVEAL ? smooth((erode - 0.14) / 0.06) : 0;
   busGroup.visible = erode < 0.999;
   particleUniforms.uErode.value = erode;
   particleUniforms.uFront.value = frente;
   particleUniforms.uReform.value = ur;
   cityUniforms.uPhase.value = ur;
   cityUniforms.uReveal.value = smooth((ur - 0.45) / 0.40);
-  for (const s of signalIcons) {
-    const a = smooth((ur - s.start) / 0.035);
-    s.sprite.material.opacity = a;
-    s.sprite.visible = a > 0.01;
-    // Tamaño estable en pantalla: los iconos no se encogen con la ciudad.
-    const alto = Math.max(1, renderer.domElement.clientHeight);
-    const mundoPorPx = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) *
-      camera.position.distanceTo(s.sprite.position) / alto;
-    s.sprite.scale.setScalar(s.sizePx * mundoPorPx * (0.94 + 0.06 * a));
-  }
+  camera.updateMatrixWorld(true);                   // proyecciones de este frame, no del anterior
+  // los hilos decorativos ceden protagonismo cuando aparecen las balizas
   const fondo = 1 - smooth((erode - E_INI) / 0.35);
   laneMaterial.opacity = 0.85 * fondo;
   laneLineMat.opacity = 0.35 * fondo;
