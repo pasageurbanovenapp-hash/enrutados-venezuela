@@ -239,6 +239,7 @@ Usa `interactive-3d-validation` para separar:
 | `erode = destino` con reduce | Salto abrupto | Reloj gradual |
 | `dt` muy bajo | Animación estirada | Clamp 0.25 |
 | Cache del móvil | Cambio no visible | `?v=N` + recarga |
+| Ocultar el bus con `erode < .999` | Fragmento del frontal entre partículas | `busGroup.visible = frente < 0.98` |
 | Mover la animación al Hero | LCP y narrativa | Mantener el interludio |
 | Texto dentro del interludio | Explica lo visual | Sin copy visible |
 | Aprobar solo con captura | Falsa confianza | Matriz de validación |

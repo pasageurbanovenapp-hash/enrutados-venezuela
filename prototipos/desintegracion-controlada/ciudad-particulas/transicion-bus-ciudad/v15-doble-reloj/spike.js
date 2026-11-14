@@ -1114,7 +1114,7 @@ function updatePhase(value) {
   busTetra.material.opacity = TETRA_REVEAL ? tetraReveal * tetraFade : 0;
   busTetra.visible = busTetra.material.opacity > 0.01;
   particleUniforms.uSurface.value = TETRA_REVEAL ? smooth((erode - 0.14) / 0.06) : 0;
-  busGroup.visible = erode < 0.999;
+  busGroup.visible = frente < 0.98;
   particleUniforms.uErode.value = erode;
   particleUniforms.uFront.value = frente;
   particleUniforms.uReform.value = ur;
