@@ -179,6 +179,7 @@ const REFORM_SECS = 4.0;                                // reloj B: ensamble aut
 const LLEG0 = 0.45, LLEG1 = 0.40;                       // llegada de materia a la ciudad, en progreso ur: 0.45 … 0.85
 const llegada = (ad) => LLEG0 + ad * LLEG1;
 const COUNT = 10000;
+const TETRA_REVEAL = new URLSearchParams(location.search).get('tetra') !== '0';
 
 const rng = mulberry32(0x8d3a41);
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -318,7 +319,7 @@ busGroup.position.set(BUS_X, BUS_Y, BUS_Z);
 busGroup.rotation.y = BUS_ROT;
 busGroup.scale.setScalar(BUS_SCALE);
 scene.add(busGroup);
-const busUniforms = { uThreshold: { value: minZ - 0.01 }, uMinZ: { value: minZ }, uMaxZ: { value: maxZ }, uWheelAngle: { value: 0 }, uMap: { value: busTexture } };
+const busUniforms = { uThreshold: { value: minZ - 0.01 }, uMinZ: { value: minZ }, uMaxZ: { value: maxZ }, uWheelAngle: { value: 0 }, uMap: { value: busTexture }, uReveal: { value: 0 } };
 {
   const geo = busSourceMesh.geometry;
   const mat = new THREE.ShaderMaterial({
@@ -341,6 +342,7 @@ const busUniforms = { uThreshold: { value: minZ - 0.01 }, uMinZ: { value: minZ }
       uniform float uThreshold;
       uniform float uMinZ;
       uniform float uMaxZ;
+      uniform float uReveal;
       uniform sampler2D uMap;
       varying vec2 vUv;
       varying vec3 vNormal;
@@ -349,6 +351,9 @@ const busUniforms = { uThreshold: { value: minZ - 0.01 }, uMinZ: { value: minZ }
       void main() {
         float ruido = sin(vLocal.x * 23.0 + vLocal.y * 17.0) * 0.012
                     + sin(vLocal.y * 41.0 + vLocal.z * 13.0) * 0.008;
+        // REVELADO: el bus texturizado se abre en dither y deja ver sus tetraedros.
+        float dither = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+        if (dither < uReveal) discard;
         float umbral = uThreshold + ruido;
         if (vLocalZ < umbral) discard;
         float borde = smoothstep(0.045, 0.0, abs(vLocalZ - umbral))
@@ -961,7 +966,7 @@ const modos = new Float32Array(COUNT);
 for (let i = 0; i < COUNT; i++) modos[i] = h01(i, 3.7);
 tetraGeo.setAttribute('aMode', new THREE.InstancedBufferAttribute(modos, 1));
 const DISPERSION = 1.65;   // PARCHE 9: perilla de apertura de la nube (1.65 = valor aprobado en la V15; probar 1.2 si llena demasiado el cuadro)
-const particleUniforms = { uErode: { value: 0 }, uFront: { value: 0 }, uReform: { value: 0 }, uTime: { value: 0 }, uDispersion: { value: DISPERSION } };
+const particleUniforms = { uErode: { value: 0 }, uFront: { value: 0 }, uReform: { value: 0 }, uTime: { value: 0 }, uDispersion: { value: DISPERSION }, uSurface: { value: 0 } };
 const particleMat = new THREE.ShaderMaterial({
   uniforms: particleUniforms,
   transparent: true,
@@ -980,6 +985,7 @@ const particleMat = new THREE.ShaderMaterial({
     uniform float uReform;   // reloj B (scroll): reintegración
     uniform float uTime;
     uniform float uDispersion;
+    uniform float uSurface;
     varying vec3 vColor;
     varying vec3 vNormal;
     varying float vAlpha;
@@ -1038,7 +1044,8 @@ const particleMat = new THREE.ShaderMaterial({
       float desv = m < 0.30 ? smoothstep(0.35, 1.0, ld) : 0.0;
       float vis = 1.0 - desv * (1.0 - smoothstep(0.0, 0.6, lu));
       float fin = 1.0 - smoothstep(0.93, 0.99, uReform);
-      vAlpha = aparece * vis * fin * (1.0 - 0.18 * polvo);
+      // El bus de tetraedros existe antes de la erosión; después la misma nube sigue.
+      vAlpha = max(aparece, uSurface) * vis * fin * (1.0 - 0.18 * polvo);
     }
   `,
   fragmentShader: `
@@ -1193,7 +1200,10 @@ function updatePhase(value) {
   // frente de erosión (por tiempo): lo comparten la malla y las partículas, así nacen exactamente donde la superficie desaparece
   const frente = clamp01((erode - E_INI) / E_FRENTE);
   busUniforms.uThreshold.value = minZ + frente * (maxZ - minZ) + 0.0001;
-  busGroup.visible = frente < 0.999;
+  const tetraReveal = TETRA_REVEAL ? smooth((erode - 0.01) / 0.10) : 0;
+  busUniforms.uReveal.value = tetraReveal;
+  particleUniforms.uSurface.value = TETRA_REVEAL ? smooth((erode - 0.01) / 0.035) : 0;
+  busGroup.visible = erode < 0.999;
   particleUniforms.uErode.value = erode;
   particleUniforms.uFront.value = frente;
   particleUniforms.uReform.value = ur;

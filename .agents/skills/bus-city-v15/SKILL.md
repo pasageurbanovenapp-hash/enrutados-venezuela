@@ -100,6 +100,14 @@ son botones y no son un catálogo: son el remate visual de la ciudad.
 
 Detalle en `references/signals.md`.
 
+### Revelado tetraédrico
+
+Antes de la erosión, el bus texturizado puede abrirse con dither y revelar los
+mismos 10.000 tetraedros que luego viajan a la ciudad. Es un puente visual, no
+una segunda malla. `?tetra=0` restaura la V15 anterior.
+
+Detalle en `references/tetra-reveal.md`.
+
 ### Partículas
 
 - `TETRA_REL = 0.0079`.
@@ -277,6 +285,7 @@ Usa `interactive-3d-validation` para separar:
 - `references/landing-placement.md` — cómo pasarlo a sección de landing.
 - `references/mobile.md` — implementación móvil y presupuesto.
 - `references/signals.md` — pin, bus y QR al final de la ciudad.
+- `references/tetra-reveal.md` — bus texturizado → bus de tetraedros.
 - `references/windows.md` — reproducción en PowerShell, servidor LAN y límites del fuente.
 - Skills: `glb-animation-budget`, `interactive-3d-validation`,
   `scroll-driven-3d-transitions`.
