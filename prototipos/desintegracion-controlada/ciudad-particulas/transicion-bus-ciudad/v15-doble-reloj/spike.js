@@ -545,7 +545,8 @@ torres.forEach((b, bi) => {
 });
 // hilos verticales con cabeza luminosa
 const cityLinePositions = [];
-torres.forEach((b) => {
+const cityLineMeta = [];
+torres.forEach((b, bi) => {
   const nCol = rng() < 0.6 ? 2 : 1;
   for (let c = 0; c < nCol; c++) {
     const x = b.x0 + (b.x1 - b.x0) * (0.15 + 0.7 * rng());
@@ -553,6 +554,7 @@ torres.forEach((b) => {
     const yb = b.y0 - (0.5 + 1.3 * rng()) * CIUDAD_AJUSTE.S;
     const yt = b.y1 + (0.7 + 2.8 * rng()) * CIUDAD_AJUSTE.S;
     cityLinePositions.push(x, yb, z, x, yt, z);
+    cityLineMeta.push({ bi, x, z, yb, yt });
     empujar([x, yt, z], CITY_ACENTO, g * 1.05);
   }
 });
@@ -707,6 +709,163 @@ const cityLineMat = new THREE.ShaderMaterial({
 const cityLines = new THREE.LineSegments(cityLineGeo, cityLineMat);
 cityLines.renderOrder = 3;
 scene.add(cityLines);
+
+// --- señales de la ciudad: tres líneas con iconos, sin texto ni HTML ---
+// Tres conceptos, no un catálogo: territorio, unidad y validación.
+function iconTexture(kind) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, 128, 128);
+  x.fillStyle = 'rgba(2,10,18,0.88)';
+  x.strokeStyle = '#73e9f2';
+  x.lineWidth = 6;
+  x.beginPath();
+  x.arc(64, 64, 49, 0, Math.PI * 2);
+  x.fill();
+  x.stroke();
+
+  x.strokeStyle = '#d8fbff';
+  x.fillStyle = '#d8fbff';
+  x.lineWidth = 7;
+  x.lineCap = 'round';
+  x.lineJoin = 'round';
+
+  if (kind === 'pin') {
+    // Pin de territorio: no es GPS en tiempo real.
+    x.beginPath();
+    x.moveTo(64, 91);
+    x.bezierCurveTo(47, 73, 42, 63, 42, 52);
+    x.arc(64, 52, 22, Math.PI, 0, false);
+    x.bezierCurveTo(86, 63, 81, 73, 64, 91);
+    x.closePath();
+    x.fill();
+    x.fillStyle = '#03111c';
+    x.beginPath();
+    x.arc(64, 52, 8, 0, Math.PI * 2);
+    x.fill();
+  } else if (kind === 'bus') {
+    // Bus lateral: silueta, no frontal.
+    x.fillStyle = '#8ef4ff';
+    x.beginPath();
+    x.roundRect(30, 43, 68, 38, 9);
+    x.fill();
+    x.fillStyle = '#03111c';
+    x.beginPath();
+    x.roundRect(39, 51, 16, 11, 3);
+    x.roundRect(58, 51, 14, 11, 3);
+    x.roundRect(75, 51, 13, 11, 3);
+    x.fill();
+    x.strokeStyle = '#03111c';
+    x.lineWidth = 5;
+    x.beginPath();
+    x.arc(46, 84, 7, 0, Math.PI * 2);
+    x.arc(84, 84, 7, 0, Math.PI * 2);
+    x.stroke();
+    x.strokeStyle = '#8ef4ff';
+    x.lineWidth = 3;
+    x.beginPath();
+    x.moveTo(32, 73);
+    x.lineTo(96, 73);
+    x.stroke();
+  } else {
+    // QR simplificado, legible a tamaño pequeño.
+    x.fillStyle = '#8ef4ff';
+    const q = 10;
+    const cells = [
+      [0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2],
+      [4,0],[5,0],[6,0],[6,1],[4,2],[6,2],
+      [0,4],[0,5],[0,6],[1,6],[2,4],[2,6],
+      [4,4],[5,5],[6,4],[6,6],[4,6],[5,4]
+    ];
+    for (const [i, j] of cells) x.fillRect(39 + i*q, 39 + j*q, q-2, q-2);
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+const SIGNAL_TYPES = ['pin', 'bus', 'qr'];
+const SIGNAL_START = [0.90, 0.93, 0.96];
+const S = CIUDAD_AJUSTE.S;
+const iconSize = S * (MOVIL ? 0.70 : 0.82);
+const candidates = cityLineMeta.filter((m) => m.z > (torres[m.bi].z0 + torres[m.bi].z1) * 0.5);
+const baseCandidates = candidates.length >= 3 ? candidates : cityLineMeta;
+const ordered = baseCandidates.slice().sort((a, b) => a.x - b.x);
+const picked = [];
+for (const q of [0.18, 0.50, 0.82]) {
+  let i = Math.min(ordered.length - 1, Math.max(0, Math.floor(q * (ordered.length - 1))));
+  while (picked.includes(ordered[i]) && picked.length < ordered.length) i = (i + 1) % ordered.length;
+  picked.push(ordered[i]);
+}
+const signalIcons = [];
+const signalPositions = [], signalBase = [], signalTop = [], signalDelay = [];
+picked.slice(0, 3).forEach((m, i) => {
+  const top = Math.min(m.yt, torres[m.bi].y1 + 0.95 * S);
+  const base = torres[m.bi].y0 - 0.25 * S;
+  const delay = 0.76 + i * 0.04;
+  signalPositions.push(m.x, base, m.z, m.x, top, m.z);
+  signalBase.push(base, base);
+  signalTop.push(top, top);
+  signalDelay.push(delay, delay);
+
+  const tex = iconTexture(SIGNAL_TYPES[i]);
+  const mat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    opacity: 0,
+    sizeAttenuation: true,
+  });
+  const sprite = new THREE.Sprite(mat);
+  sprite.position.set(m.x, top + iconSize * 0.34, m.z);
+  sprite.scale.setScalar(iconSize);
+  sprite.renderOrder = 5;
+  sprite.frustumCulled = false;
+  scene.add(sprite);
+  signalIcons.push({ sprite, start: SIGNAL_START[i], sizePx: MOVIL ? 24 : 34 });
+});
+
+const signalGeo = new THREE.BufferGeometry();
+signalGeo.setAttribute('position', new THREE.Float32BufferAttribute(signalPositions, 3));
+signalGeo.setAttribute('aBase', new THREE.Float32BufferAttribute(signalBase, 1));
+signalGeo.setAttribute('aTop', new THREE.Float32BufferAttribute(signalTop, 1));
+signalGeo.setAttribute('aDelay', new THREE.Float32BufferAttribute(signalDelay, 1));
+const signalMat = new THREE.ShaderMaterial({
+  uniforms: { uPhase: cityUniforms.uPhase },
+  transparent: true,
+  depthWrite: false,
+  vertexShader: `
+    attribute float aBase;
+    attribute float aTop;
+    attribute float aDelay;
+    uniform float uPhase;
+    varying float vA;
+    void main() {
+      float k = smoothstep(aDelay, aDelay + 0.13, uPhase);
+      vec3 p = position;
+      p.y = mix(aBase, aTop, k);
+      gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+      vA = smoothstep(aDelay + 0.02, aDelay + 0.15, uPhase) * 0.58;
+    }
+  `,
+  fragmentShader: `
+    varying float vA;
+    void main() {
+      if (vA < 0.01) discard;
+      gl_FragColor = vec4(0.44, 0.86, 0.96, vA);
+    }
+  `,
+});
+const signalLines = new THREE.LineSegments(signalGeo, signalMat);
+signalLines.renderOrder = 4;
+signalLines.frustumCulled = false;
+scene.add(signalLines);
 
 // --- partículas del bus ---
 const start = new Float32Array(COUNT * 3);
@@ -1040,6 +1199,16 @@ function updatePhase(value) {
   particleUniforms.uReform.value = ur;
   cityUniforms.uPhase.value = ur;
   cityUniforms.uReveal.value = smooth((ur - 0.45) / 0.40);
+  for (const s of signalIcons) {
+    const a = smooth((ur - s.start) / 0.035);
+    s.sprite.material.opacity = a;
+    s.sprite.visible = a > 0.01;
+    // Tamaño estable en pantalla: los iconos no se encogen con la ciudad.
+    const alto = Math.max(1, renderer.domElement.clientHeight);
+    const mundoPorPx = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) *
+      camera.position.distanceTo(s.sprite.position) / alto;
+    s.sprite.scale.setScalar(s.sizePx * mundoPorPx * (0.94 + 0.06 * a));
+  }
   const fondo = 1 - smooth((erode - E_INI) / 0.35);
   laneMaterial.opacity = 0.85 * fondo;
   laneLineMat.opacity = 0.35 * fondo;

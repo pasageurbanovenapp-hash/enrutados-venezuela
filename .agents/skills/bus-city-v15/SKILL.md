@@ -86,6 +86,20 @@ Si se reintroduce una política de movimiento reducido:
 - Sin `ENF1` y sin `computeVertexNormals()` en el bus.
 - Geometría indexada; se conservan las normales del GLB.
 
+### Señales finales
+
+Al final del ensamble, tres líneas verticales crecen desde la base y muestran
+tres iconos: **pin de territorio**, **bus lateral** y **QR**. No son texto, no
+son botones y no son un catálogo: son el remate visual de la ciudad.
+
+- exactamente tres;
+- deterministas;
+- aparecen después de la ciudad, no durante las partículas;
+- tamaño estable en pantalla (34 px escritorio, 24 px móvil);
+- el pin significa territorio, no GPS en tiempo real.
+
+Detalle en `references/signals.md`.
+
 ### Partículas
 
 - `TETRA_REL = 0.0079`.
@@ -262,6 +276,7 @@ Usa `interactive-3d-validation` para separar:
 - `references/validation.md` — matriz de pruebas y estados.
 - `references/landing-placement.md` — cómo pasarlo a sección de landing.
 - `references/mobile.md` — implementación móvil y presupuesto.
+- `references/signals.md` — pin, bus y QR al final de la ciudad.
 - `references/windows.md` — reproducción en PowerShell, servidor LAN y límites del fuente.
 - Skills: `glb-animation-budget`, `interactive-3d-validation`,
   `scroll-driven-3d-transitions`.
