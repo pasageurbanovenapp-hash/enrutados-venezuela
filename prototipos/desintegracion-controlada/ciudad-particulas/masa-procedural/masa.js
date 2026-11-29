@@ -9,13 +9,17 @@ const botonesPresupuesto = [...document.querySelectorAll('[data-presupuesto]')];
 const botonesVista = [...document.querySelectorAll('[data-vista]')];
 const botonesModo = [...document.querySelectorAll('[data-modo]')];
 
-const CALLE = 5.2;
-const ACERA = 0.6;
+const VARIANTE = new URLSearchParams(window.location.search).get('variante') === 'candidata'
+  ? 'candidata'
+  : 'b2';
+const CALLE = 4.6;
+const ACERA = 0.55;
 const PROF = 4.2;
-const HUECO = 0.8;
-const ALTURAS = [5.4, 7.6, 3.8, 9.2, 4.6, 6.4, 8.2];
-const ANCHOS = [4.2, 3.6, 5.0, 3.8, 4.6, 4.0, 4.4];
-const SETBACK = new Set([1, 3, 6]);
+const HUECO = 0.55;
+const ALTURAS = [6.2, 8.4, 4.4, 10.6, 5.2, 7.2, 9.4, 6.8, 8.8];
+const AJUSTE_ALTURA = [0.35, 0.65, 0.25, 0.55, 0.4, 0.75, 0.3, 0.5, 0.6];
+const ANCHOS = [3.8, 3.4, 4.4, 3.6, 4.2, 3.8, 4.0, 3.5, 4.3];
+const SETBACK = new Set([1, 3, 5, 7]);
 const LARGO = ANCHOS.reduce((a, b) => a + b, 0) + HUECO * (ANCHOS.length - 1);
 
 let presupuesto = 4003;
@@ -30,6 +34,13 @@ function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b
 function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
 function azar(i, sal) { let v = Math.imul(i + 1, 0x45d9f3b) ^ sal; v = Math.imul(v ^ (v >>> 16), 0x45d9f3b); v = Math.imul(v ^ (v >>> 16), 0x45d9f3b); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; }
+function alturaEdificio(i, signo) {
+  if (VARIANTE !== 'candidata') return ALTURAS[i];
+  return ALTURAS[i] + (signo > 0 ? 1 : -1) * AJUSTE_ALTURA[i];
+}
+function tieneRetranqueo(i, signo) {
+  return SETBACK.has(i) && !(VARIANTE === 'candidata' && signo < 0 && i % 2 === 1);
+}
 
 const LUZ = norm([-0.45, 0.82, 0.36]);
 
@@ -57,9 +68,14 @@ function caja(x0, x1, y0, y1, z0, z1, tinte, id) {
           c.p[0][2] + c.u[2] * uu * c.w + c.v[2] * vv * c.h,
         ];
         const a = p(u0, v0), b = p(u1, v0), d = p(u1, v1), e = p(u0, v1);
-        const jitter = 0.92 + azar(id * 131 + iu * 17 + iv, 7) * 0.16;
-        facetas.push({ a, b, c: d, col: col.map((x) => Math.min(255, Math.round(x * jitter))), n: c.n });
-        facetas.push({ a, b: d, c: e, col: col.map((x) => Math.min(255, Math.round(x * jitter))), n: c.n });
+        const variacionColor = VARIANTE === 'candidata' ? 0.04 : 0.16;
+        const jitter = 1 - variacionColor / 2 + azar(id * 131 + iu * 17 + iv, 7) * variacionColor;
+        const alturaMundo = c.p[0][1] + ((iv + 0.5) / celdasV) * c.h;
+        const intensidadBanda = VARIANTE === 'candidata' ? 0.03 : 0.07;
+        const banda = 1 - intensidadBanda * (Math.floor(alturaMundo / 2.8) % 2);
+        const tono = col.map((x) => Math.min(255, Math.round(x * jitter * banda)));
+        facetas.push({ a, b, c: d, col: tono, n: c.n });
+        facetas.push({ a, b: d, c: e, col: tono, n: c.n });
       }
     }
   });
@@ -73,12 +89,12 @@ function construir(objetivo) {
     facetas = [];
     let z = -LARGO / 2;
     ANCHOS.forEach((w, i) => {
-      const h = ALTURAS[i];
       const enFila = (signo) => {
+        const h = alturaEdificio(i, signo);
         const baseX = signo > 0 ? CALLE / 2 + ACERA : -(CALLE / 2 + ACERA + PROF);
         const x0 = baseX, x1 = baseX + PROF;
         const tinte = [50 + Math.round(azar(i, 3) * 18), 126 + Math.round(azar(i, 5) * 28), 140 + Math.round(azar(i, 9) * 22)];
-        if (SETBACK.has(i)) {
+        if (tieneRetranqueo(i, signo)) {
           const hb = h * 0.68;
           caja(x0, x1, 0, hb, z, z + w, tinte, i * 2 + (signo > 0 ? 1 : 0));
           caja(x0 + 0.7, x1 - 0.7, hb, h, z + 0.6, z + w - 0.6, tinte, i * 2 + 40 + (signo > 0 ? 1 : 0));
@@ -89,6 +105,12 @@ function construir(objetivo) {
       enFila(1); enFila(-1);
       z += w + HUECO;
     });
+    for (let i = 0; i < 3; i++) {
+      const x = [-7, 0.5, 7.5][i];
+      const h = [9.5, 13, 8.2][i];
+      const zc = -LARGO / 2 - 6 - i * 3;
+      caja(x - 2.4, x + 2.4, 0, h, zc - 2, zc + 2, [16, 48, 58], 900 + i);
+    }
     const n = facetas.length;
     if (!mejorFacetas || Math.abs(n - objetivo) < Math.abs(mejorFacetas - objetivo)) {
       mejorFacetas = n; mejor = c;
@@ -99,12 +121,12 @@ function construir(objetivo) {
   facetas = [];
   let z = -LARGO / 2;
   ANCHOS.forEach((w, i) => {
-    const h = ALTURAS[i];
     const enFila = (signo) => {
+      const h = alturaEdificio(i, signo);
       const baseX = signo > 0 ? CALLE / 2 + ACERA : -(CALLE / 2 + ACERA + PROF);
       const x0 = baseX, x1 = baseX + PROF;
       const tinte = [50 + Math.round(azar(i, 3) * 18), 126 + Math.round(azar(i, 5) * 28), 140 + Math.round(azar(i, 9) * 22)];
-      if (SETBACK.has(i)) {
+      if (tieneRetranqueo(i, signo)) {
         const hb = h * 0.68;
         caja(x0, x1, 0, hb, z, z + w, tinte, i * 2 + (signo > 0 ? 1 : 0));
         caja(x0 + 0.7, x1 - 0.7, hb, h, z + 0.6, z + w - 0.6, tinte, i * 2 + 40 + (signo > 0 ? 1 : 0));
@@ -115,6 +137,12 @@ function construir(objetivo) {
     enFila(1); enFila(-1);
     z += w + HUECO;
   });
+  for (let i = 0; i < 3; i++) {
+    const x = [-7, 0.5, 7.5][i];
+    const h = [9.5, 13, 8.2][i];
+    const zc = -LARGO / 2 - 6 - i * 3;
+    caja(x - 2.4, x + 2.4, 0, h, zc - 2, zc + 2, [16, 48, 58], 900 + i);
+  }
 }
 
 function camara() {
@@ -122,10 +150,14 @@ function camara() {
   const retrato = H > W;
   if (vista === 'calle') {
     return retrato
-      ? { ojo: [0, 2.6, LARGO / 2 + 25], objetivo: [0, 5.2, -6], fov: 44 }
-      : { ojo: [0, 2.2, LARGO / 2 + 19], objetivo: [0, 2.6, -6], fov: 50 };
+      ? {
+          ojo: [0, 2.4, LARGO / 2 + 22],
+          objetivo: [0, VARIANTE === 'candidata' ? 3.8 : 4.8, -5],
+          fov: VARIANTE === 'candidata' ? 44 : 40,
+        }
+      : { ojo: [0, 1.9, LARGO / 2 + 17], objetivo: [0, 3.1, -5], fov: 46 };
   }
-  return { ojo: [18, 14, 28], objetivo, fov: 50 };
+  return { ojo: [16, 12, 26], objetivo, fov: 46 };
 }
 
 function medir() {
@@ -210,22 +242,33 @@ function pintar() {
     }
   }
 
-  // red de movilidad
+  // red de movilidad: eje de calle + conectores a las bases
+  const centros = [];
+  let zc = -LARGO / 2;
+  ANCHOS.forEach((w) => { centros.push(zc + w / 2); zc += w + HUECO; });
   const ruta = [];
   for (let i = 0; i <= 40; i++) {
-    const z = -LARGO / 2 - 4 + (LARGO + 8) * i / 40;
-    ruta.push(proy([Math.sin(i * 0.45) * 1.3, 1.0, z]));
+    const z = -LARGO / 2 - 6 + (LARGO + 12) * i / 40;
+    ruta.push(proy([Math.sin(i * 0.3) * 0.5, 1.1, z]));
   }
-  ctx.strokeStyle = 'rgba(55,200,208,0.85)'; ctx.lineWidth = 1.2; ctx.beginPath();
+  ctx.strokeStyle = 'rgba(55,200,208,0.8)'; ctx.lineWidth = 1.2; ctx.beginPath();
   ruta.forEach((p, i) => { if (!p) return; if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
   ctx.stroke();
-  for (let i = 0; i <= 40; i += 8) {
-    const p = ruta[i]; if (!p) continue;
-    ctx.fillStyle = i % 16 === 0 ? '#e89a36' : '#bff8ff';
-    ctx.fillRect(p[0] - 1.6, p[1] - 1.6, 3.2, 3.2);
-  }
+  centros.forEach((zc2, i) => {
+    if (i % 2 !== 0) return;
+    const lado = i % 4 === 0 ? -1 : 1;
+    const a = proy([0, 1.1, zc2]);
+    const bordeEdificio = CALLE / 2 + (VARIANTE === 'candidata' ? ACERA : 0);
+    const b = proy([lado * bordeEdificio, 0.22, zc2]);
+    if (a && b) {
+      ctx.strokeStyle = 'rgba(55,200,208,0.42)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      ctx.fillStyle = '#e89a36'; ctx.fillRect(b[0] - 1.8, b[1] - 1.8, 3.6, 3.6);
+      ctx.fillStyle = '#bff8ff'; ctx.fillRect(a[0] - 1.2, a[1] - 1.2, 2.4, 2.4);
+    }
+  });
 
-  hud.textContent = `${facetas.length.toLocaleString('es')} facetas · ${celdas.toFixed(2)} celdas/ud · ${vista} · ${modo}`;
+  hud.textContent = `${VARIANTE.toUpperCase()} · ${facetas.length.toLocaleString('es')} facetas · ${celdas.toFixed(2)} celdas/ud · ${vista} · ${modo}`;
   nota.textContent = `objetivo ${presupuesto.toLocaleString('es')} · ${modo === 'facetas' ? 'masa' : 'partículas'}`;
 }
 
@@ -255,4 +298,4 @@ construir(presupuesto);
 pintar();
 new ResizeObserver(() => { medir(); pintar(); }).observe(canvas);
 
-window.__masa = { estado: () => ({ facetas: facetas.length, objetivo: presupuesto, celdas, vista, modo, lienzo: { W, H, dpr } }), fijarPresupuesto, fijarVista, fijarModo };
+window.__masa = { estado: () => ({ variante: VARIANTE, facetas: facetas.length, objetivo: presupuesto, celdas, vista, modo, lienzo: { W, H, dpr } }), fijarPresupuesto, fijarVista, fijarModo };

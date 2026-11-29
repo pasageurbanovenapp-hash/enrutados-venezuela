@@ -173,12 +173,14 @@ const FRENO = BUS_ENTRY_END - 0.004;       // freno + humo atados al final de la
 // ============================================================================
 const ERODE_SECS = 5.0;                                 // duración total del acto en segundos
 const E_INI = 0.15, E_FRENTE = 0.45, E_DRIFT = 0.40;    // fracciones de ERODE_SECS: freno+humo | frente de erosión | deriva (suman 1.0)
-const REFORM_START = 0.38;                              // scroll donde empieza la sección 2 (entre 0.17 y aquí el scroll no hace nada)
+const REFORM_START = 0.30;                              // scroll donde empieza la sección 2 (entre 0.17 y aquí el scroll no hace nada)
 const E_COMPUERTA = 0.75;                               // la reintegración no avanza hasta que la erosión pase de este punto
 const REFORM_SECS = 4.0;                                // reloj B: ensamble automático de la ciudad
 const LLEG0 = 0.45, LLEG1 = 0.40;                       // llegada de materia a la ciudad, en progreso ur: 0.45 … 0.85
 const llegada = (ad) => LLEG0 + ad * LLEG1;
 const COUNT = 10000;
+// El revelado con tetraedros (v15) no alcanzó calidad visual: queda apagado; ?tetra=1 lo activa para comparar.
+const TETRA_REVEAL = new URLSearchParams(location.search).get('tetra') === '1';
 
 const rng = mulberry32(0x8d3a41);
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -285,9 +287,10 @@ function punto(i, v) {
   return [level.posiciones[k], level.posiciones[k + 1], level.posiciones[k + 2]];
 }
 function color(i, v) {
-  const k = level.indices[i * 3 + v];
-  return [level.colores[k * 3] / 255, level.colores[k * 3 + 1] / 255, level.colores[k * 3 + 2] / 255];
+  // `colores` está horneado por TRIÁNGULO (i), no por vértice: antes se indexaba con el índice de vértice y leía otro triángulo.
+  return [level.colores[i * 3] / 255, level.colores[i * 3 + 1] / 255, level.colores[i * 3 + 2] / 255];
 }
+let texBake = null; // píxeles de la textura del bus, para muestrear el color exacto de cada partícula
 
 // Horneado único de la textura a color por triángulo para el sistema de partículas.
 {
@@ -298,6 +301,7 @@ function color(i, v) {
   const cx = cv.getContext('2d', { willReadFrequently: true });
   cx.drawImage(img, 0, 0);
   const data = cx.getImageData(0, 0, cv.width, cv.height).data;
+  texBake = { data, w: cv.width, h: cv.height, flipY: busTexture.flipY };
   const uvs = U;
   for (let t = 0; t < triCount; t++) {
     const a = srcIdx[t * 3], b = srcIdx[t * 3 + 1], c = srcIdx[t * 3 + 2];
@@ -318,7 +322,7 @@ busGroup.position.set(BUS_X, BUS_Y, BUS_Z);
 busGroup.rotation.y = BUS_ROT;
 busGroup.scale.setScalar(BUS_SCALE);
 scene.add(busGroup);
-const busUniforms = { uThreshold: { value: minZ - 0.01 }, uMinZ: { value: minZ }, uMaxZ: { value: maxZ }, uWheelAngle: { value: 0 }, uMap: { value: busTexture } };
+const busUniforms = { uThreshold: { value: minZ - 0.01 }, uMinZ: { value: minZ }, uMaxZ: { value: maxZ }, uWheelAngle: { value: 0 }, uMap: { value: busTexture }, uReveal: { value: 0 } };
 {
   const geo = busSourceMesh.geometry;
   const mat = new THREE.ShaderMaterial({
@@ -341,6 +345,7 @@ const busUniforms = { uThreshold: { value: minZ - 0.01 }, uMinZ: { value: minZ }
       uniform float uThreshold;
       uniform float uMinZ;
       uniform float uMaxZ;
+      uniform float uReveal;
       uniform sampler2D uMap;
       varying vec2 vUv;
       varying vec3 vNormal;
@@ -349,6 +354,9 @@ const busUniforms = { uThreshold: { value: minZ - 0.01 }, uMinZ: { value: minZ }
       void main() {
         float ruido = sin(vLocal.x * 23.0 + vLocal.y * 17.0) * 0.012
                     + sin(vLocal.y * 41.0 + vLocal.z * 13.0) * 0.008;
+        // REVELADO: el bus texturizado se abre en dither y deja ver sus tetraedros.
+        float dither = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+        if (dither < uReveal) discard;
         float umbral = uThreshold + ruido;
         if (vLocalZ < umbral) discard;
         float borde = smoothstep(0.045, 0.0, abs(vLocalZ - umbral))
@@ -735,8 +743,19 @@ function sampleBus() {
   const r1 = Math.sqrt(rng()), r2 = rng();
   const u = 1 - r1, v = r1 * (1 - r2), w = r1 * r2;
   const p = [a[0]*u + b[0]*v + c[0]*w, a[1]*u + b[1]*v + c[1]*w, a[2]*u + b[2]*v + c[2]*w];
-  const ca = color(lo,0), cb = color(lo,1), cc = color(lo,2);
-  return { local: p, color: [ca[0]*u + cb[0]*v + cc[0]*w, ca[1]*u + cb[1]*v + cc[1]*w, ca[2]*u + cb[2]*v + cc[2]*w] };
+  const ca = color(lo,0);
+  let col = ca;
+  if (texBake) {
+    // color real de la textura en el punto exacto de la partícula (UV interpolada), no el promedio del triángulo
+    const ia = srcIdx[lo * 3], ib = srcIdx[lo * 3 + 1], ic = srcIdx[lo * 3 + 2];
+    const uu = U[ia*2] * u + U[ib*2] * v + U[ic*2] * w;
+    const vv = U[ia*2+1] * u + U[ib*2+1] * v + U[ic*2+1] * w;
+    const tx = Math.max(0, Math.min(texBake.w - 1, Math.floor(uu * texBake.w)));
+    const ty = Math.max(0, Math.min(texBake.h - 1, Math.floor((texBake.flipY ? 1 - vv : vv) * texBake.h)));
+    const q = (ty * texBake.w + tx) * 4;
+    col = [texBake.data[q] / 255, texBake.data[q+1] / 255, texBake.data[q+2] / 255];
+  }
+  return { local: p, color: col };
 }
 for (let i = 0; i < COUNT; i++) {
   const s = sampleBus();
@@ -802,7 +821,7 @@ const modos = new Float32Array(COUNT);
 for (let i = 0; i < COUNT; i++) modos[i] = h01(i, 3.7);
 tetraGeo.setAttribute('aMode', new THREE.InstancedBufferAttribute(modos, 1));
 const DISPERSION = 1.65;   // PARCHE 9: perilla de apertura de la nube (1.65 = valor aprobado en la V15; probar 1.2 si llena demasiado el cuadro)
-const particleUniforms = { uErode: { value: 0 }, uFront: { value: 0 }, uReform: { value: 0 }, uTime: { value: 0 }, uDispersion: { value: DISPERSION } };
+const particleUniforms = { uErode: { value: 0 }, uFront: { value: 0 }, uReform: { value: 0 }, uTime: { value: 0 }, uDispersion: { value: DISPERSION }, uSurface: { value: 0 } };
 const particleMat = new THREE.ShaderMaterial({
   uniforms: particleUniforms,
   transparent: true,
@@ -821,9 +840,11 @@ const particleMat = new THREE.ShaderMaterial({
     uniform float uReform;   // reloj B (scroll): reintegración
     uniform float uTime;
     uniform float uDispersion;
+    uniform float uSurface;
     varying vec3 vColor;
     varying vec3 vNormal;
     varying float vAlpha;
+    varying vec3 vGlow;
     mat3 rot(vec3 axis, float angle) {
       vec3 a = normalize(axis);
       float s = sin(angle), c = cos(angle), oc = 1.0 - c;
@@ -873,23 +894,32 @@ const particleMat = new THREE.ShaderMaterial({
       mv.xyz += local;
       gl_Position = projectionMatrix * mv;
       vNormal = normalize(normalMatrix * (R * normal));
-      vColor = mix(aColorStart, aColorTarget, lu);
+      // COLOR EN EL TRAYECTO: nace "caliente" (cian) justo donde el frente de erosión pasa y se enfría
+      // hacia el azul de la ciudad durante la deriva; al ser recogida toma el color final de su celda.
+      float tVida = clamp((uErode - eRel) / ${E_DRIFT.toFixed(3)}, 0.0, 1.0);
+      float calor = (1.0 - smoothstep(0.0, 0.22, tVida)) * aparece * (1.0 - lu);
+      vec3 azulCiudad = vec3(0.10, 0.42, 0.92);
+      vec3 enTrayecto = mix(aColorStart, azulCiudad, 0.55 * smoothstep(0.08, 1.0, tVida));
+      vColor = mix(enTrayecto, aColorTarget, lu);
+      vGlow = vec3(0.20, 0.85, 0.95) * calor * 0.9;
 
       // las que se desvanecen se apagan en la deriva y reaparecen como polvo al ser recogidas
       float desv = m < 0.30 ? smoothstep(0.35, 1.0, ld) : 0.0;
       float vis = 1.0 - desv * (1.0 - smoothstep(0.0, 0.6, lu));
       float fin = 1.0 - smoothstep(0.93, 0.99, uReform);
-      vAlpha = aparece * vis * fin * (1.0 - 0.18 * polvo);
+      // El bus de tetraedros existe antes de la erosión; después la misma nube sigue.
+      vAlpha = max(aparece, uSurface) * vis * fin * (1.0 - 0.18 * polvo);
     }
   `,
   fragmentShader: `
     varying vec3 vColor;
     varying vec3 vNormal;
     varying float vAlpha;
+    varying vec3 vGlow;
     void main() {
       if (vAlpha < 0.01) discard;
       float l = 0.55 + 0.55 * abs(dot(normalize(vNormal), normalize(vec3(0.35, 0.8, 0.45))));
-      gl_FragColor = vec4(vColor * (l + 0.2), vAlpha);
+      gl_FragColor = vec4(vColor * (l + 0.2) + vGlow, vAlpha);
     }
   `,
 });
@@ -901,6 +931,49 @@ particles.frustumCulled = false;
   particles.instanceMatrix.needsUpdate = true;
 }
 scene.add(particles);
+
+// --- bus de tetraedros: superficie orientada, no una nube aleatoria ---
+// Se muestrea un triángulo de cada N; cada tetra se orienta por la normal de su cara.
+// Es una capa temporal: se enciende antes de la erosión y se apaga al entrar las partículas.
+const BUS_TETRA_TARGET = 25000;
+const busTetraStep = Math.max(1, Math.ceil(triCount / BUS_TETRA_TARGET));
+const busTetraCount = Math.ceil(triCount / busTetraStep);
+const busTetraGeo = new THREE.TetrahedronGeometry(1, 0);
+const busTetraMat = new THREE.MeshBasicMaterial({
+  transparent: true,
+  opacity: 0,
+  depthWrite: true,
+  side: THREE.DoubleSide,
+});
+const busTetra = new THREE.InstancedMesh(busTetraGeo, busTetraMat, busTetraCount);
+busTetra.frustumCulled = false;
+busTetra.renderOrder = 1;
+const _dummy = new THREE.Object3D();
+const _color = new THREE.Color();
+let busTetraUsed = 0;
+for (let t = 0; t < triCount; t += busTetraStep) {
+  const a = punto(t, 0), b = punto(t, 1), c = punto(t, 2);
+  const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+  const n = cross(ab, ac);
+  const area = length(n);
+  if (area < 1e-8) continue;
+  const normal = new THREE.Vector3(n[0] / area, n[1] / area, n[2] / area);
+  _dummy.position.set((a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3);
+  _dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+  _dummy.scale.setScalar(Math.max(0.0045, Math.sqrt(area) * 1.15));
+  _dummy.updateMatrix();
+  busTetra.setMatrixAt(busTetraUsed, _dummy.matrix);
+  const ca = color(t, 0), cb = color(t, 1), cc = color(t, 2);
+  _color.setRGB((ca[0] + cb[0] + cc[0]) / 3, (ca[1] + cb[1] + cc[1]) / 3, (ca[2] + cb[2] + cc[2]) / 3);
+  busTetra.setColorAt(busTetraUsed, _color);
+  busTetraUsed++;
+}
+busTetra.count = busTetraUsed;
+busTetra.instanceMatrix.needsUpdate = true;
+if (busTetra.instanceColor) busTetra.instanceColor.needsUpdate = true;
+busTetra.visible = false;
+busGroup.add(busTetra);
 
 // --- humo local ---
 const SMOKE = 80;
@@ -1034,12 +1107,21 @@ function updatePhase(value) {
   // frente de erosión (por tiempo): lo comparten la malla y las partículas, así nacen exactamente donde la superficie desaparece
   const frente = clamp01((erode - E_INI) / E_FRENTE);
   busUniforms.uThreshold.value = minZ + frente * (maxZ - minZ) + 0.0001;
-  busGroup.visible = frente < 0.999;
+  const tetraReveal = TETRA_REVEAL ? smooth((erode - 0.01) / 0.08) : 0;
+  const tetraFade = 1 - smooth((erode - 0.14) / 0.06);
+  // Dejamos un fantasma de textura (14%) para conservar la lectura del bus.
+  busUniforms.uReveal.value = TETRA_REVEAL ? tetraReveal * 0.86 : 0;
+  busTetra.material.opacity = TETRA_REVEAL ? tetraReveal * tetraFade : 0;
+  busTetra.visible = busTetra.material.opacity > 0.01;
+  particleUniforms.uSurface.value = TETRA_REVEAL ? smooth((erode - 0.14) / 0.06) : 0;
+  busGroup.visible = frente < 0.98;
   particleUniforms.uErode.value = erode;
   particleUniforms.uFront.value = frente;
   particleUniforms.uReform.value = ur;
   cityUniforms.uPhase.value = ur;
   cityUniforms.uReveal.value = smooth((ur - 0.45) / 0.40);
+  camera.updateMatrixWorld(true);                   // proyecciones de este frame, no del anterior
+  // los hilos decorativos ceden protagonismo cuando aparecen las balizas
   const fondo = 1 - smooth((erode - E_INI) / 0.35);
   laneMaterial.opacity = 0.85 * fondo;
   laneLineMat.opacity = 0.35 * fondo;

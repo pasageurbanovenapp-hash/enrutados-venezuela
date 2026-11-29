@@ -20,6 +20,7 @@ renderer.toneMapping = THREE.NoToneMapping;
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x0a1628, 0.018);
 const MOVIL = window.matchMedia('(max-width: 760px)').matches; // mismo corte que el CSS
+const REDUCIR = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CAM_FINAL = new THREE.Vector3(0, MOVIL ? 3.0 : 2.6, MOVIL ? 9.0 : 10.8);
 const CAM_MIRA = new THREE.Vector3(MOVIL ? 1.6 : 0, MOVIL ? 1.4 : 1.3, MOVIL ? -0.8 : -0.3);
 // PARCHE 6: en pantallas muy anchas (1920×938 → 82° de campo horizontal) los bordes se deforman. Se cierra el campo
@@ -617,20 +618,34 @@ const cityMat = new THREE.ShaderMaterial({
     varying vec3 vColor;
     varying float vAlpha;
     void main() {
+      float seed = fract(sin(dot(position.xyz, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+
       vec4 mv = viewMatrix * vec4(position, 1.0);
       gl_Position = projectionMatrix * mv;
-      // tamaño en el MUNDO (aSize) → píxeles: los píxeles de fachada crecen al acercarse y respetan la densidad de pantalla
-      float seed = fract(sin(dot(position.xyz, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
-      float live = step(0.95, seed);                     // solo una minoría de puntos
-      float speed = 0.12 + fract(seed * 13.7) * 0.20;    // ciclo lento de 5–8 s
-      float cycle = fract(uTime * speed + fract(seed * 7.13));
-      float pulse = smoothstep(0.86, 0.89, cycle)
-                  * (1.0 - smoothstep(0.96, 0.99, cycle))
-                  * uAlive;
-      gl_PointSize = max(1.5 * uDpr, uPx * aSize / max(0.5, -mv.z)) * (1.0 + live * pulse * 0.8);
+
+      // DATOS VIVOS · destello — el punto de datos se enciende un instante:
+      // ataque rápido, caída suave, brillo pleno en el pico. Suficiente para
+      // leerse como "el dato sigue vivo"; nunca un estrobo.
+      float live = step(0.94, seed);
+      float periodo = 6.0 + fract(seed * 13.7) * 10.0;       // un destello cada 6–16 s
+      float t = fract(uTime / periodo + fract(seed * 7.13));
+      float flash = smoothstep(0.0, 0.03, t) * (1.0 - smoothstep(0.05, 0.30, t));
+      float glow = flash * live * uAlive;
+      // la mayoría destella en cian claro; una minoría, en ámbar
+      vec3 tinte = mix(vec3(0.75, 0.97, 1.0), vec3(1.0, 0.8, 0.45), step(0.9, fract(seed * 5.0)));
+
+      // DATOS VIVOS · flujo — un barrido de luz muy suave que recorre las
+      // fachadas: los datos se mueven sin que la silueta se toque.
+      float ola = sin(position.x * 1.3 + position.y * 0.4 - uTime * 0.45) * 0.5 + 0.5;
+      float flujo = 0.93 + 0.07 * ola * uAlive;
+
+      // tamaño en el MUNDO (aSize) → píxeles; el pico del destello lo agranda apenas un 40%
+      gl_PointSize = max(1.5 * uDpr, uPx * aSize / max(0.5, -mv.z)) * (1.0 + glow * 0.4);
+
       // CONSTRUCCIÓN CAUSAL: una celda no existe hasta que su partícula sembradora aterriza.
-      vAlpha = smoothstep(aArrival, aArrival + 0.03, uPhase) * (1.0 + live * pulse * 0.7);
-      vColor = mix(aColor, vec3(0.72, 1.0, 1.0), live * pulse);
+      float base = smoothstep(aArrival, aArrival + 0.03, uPhase);
+      vAlpha = base * flujo * (1.0 - live * 0.15 + glow * 0.9);
+      vColor = mix(aColor * (1.0 - live * 0.18), tinte, glow);
     }
   `,
   fragmentShader: `
@@ -646,73 +661,6 @@ const cityPoints = new THREE.Points(cityGeo, cityMat);
 cityPoints.frustumCulled = false;
 cityPoints.renderOrder = 2;
 scene.add(cityPoints);
-
-// --- Luces vivas: una pequeña selección de puntos de la ciudad que respira ---
-const LIVE_COUNT = 180;
-const livePos = new Float32Array(LIVE_COUNT * 3);
-const livePhase = new Float32Array(LIVE_COUNT);
-const liveSpeed = new Float32Array(LIVE_COUNT);
-const liveSize = new Float32Array(LIVE_COUNT);
-for (let n = 0; n < LIVE_COUNT; n++) {
-  const idx = Math.floor((n + 0.5) * CITY_COUNT / LIVE_COUNT);
-  livePos[n * 3] = cityPos[idx * 3];
-  livePos[n * 3 + 1] = cityPos[idx * 3 + 1];
-  livePos[n * 3 + 2] = cityPos[idx * 3 + 2];
-  livePhase[n] = rng();
-  liveSpeed[n] = 0.10 + rng() * 0.12;   // ciclos lentos de 4,5 a 10 s
-  liveSize[n] = 0.045 + rng() * 0.045;
-}
-const liveGeo = new THREE.BufferGeometry();
-liveGeo.setAttribute('position', new THREE.BufferAttribute(livePos, 3));
-liveGeo.setAttribute('aPhase', new THREE.BufferAttribute(livePhase, 1));
-liveGeo.setAttribute('aSpeed', new THREE.BufferAttribute(liveSpeed, 1));
-liveGeo.setAttribute('aSize', new THREE.BufferAttribute(liveSize, 1));
-const liveUniforms = {
-  uAlive: { value: 0 },
-  uTime: { value: 0 },
-  uDpr: { value: Math.min(window.devicePixelRatio || 1, 2) },
-  uPx: { value: cityUniforms.uPx.value },
-};
-const liveMat = new THREE.ShaderMaterial({
-  uniforms: liveUniforms,
-  transparent: true,
-  depthWrite: false,
-  depthTest: false,
-  blending: THREE.AdditiveBlending,
-  vertexShader: `
-    attribute float aPhase;
-    attribute float aSpeed;
-    attribute float aSize;
-    uniform float uAlive;
-    uniform float uTime;
-    uniform float uDpr;
-    uniform float uPx;
-    varying float vA;
-    void main() {
-      vec4 mv = viewMatrix * vec4(position, 1.0);
-      gl_Position = projectionMatrix * mv;
-      gl_PointSize = max(2.5 * uDpr, uPx * aSize / max(0.5, -mv.z));
-      float cycle = fract(uTime * aSpeed + aPhase);
-      float pulse = smoothstep(0.82, 0.86, cycle)
-                  * (1.0 - smoothstep(0.94, 0.98, cycle))
-                  * uAlive;
-      vA = pulse;
-    }
-  `,
-  fragmentShader: `
-    varying float vA;
-    void main() {
-      if (vA < 0.01) discard;
-      float d = length(gl_PointCoord - vec2(0.5));
-      float halo = smoothstep(0.5, 0.08, d);
-      gl_FragColor = vec4(vec3(0.58, 0.96, 1.0), halo * vA * 1.25);
-    }
-  `,
-});
-const livePoints = new THREE.Points(liveGeo, liveMat);
-livePoints.frustumCulled = false;
-livePoints.renderOrder = 3;
-scene.add(livePoints);
 
 // cuerpo de las torres: oscuro, ocluye lo que queda detrás y se deshace por la base
 {
@@ -1219,7 +1167,6 @@ function updatePhase(value) {
   cityUniforms.uPhase.value = ur;
   cityUniforms.uReveal.value = smooth((ur - 0.45) / 0.40);
   cityUniforms.uAlive.value = smooth((ur - 0.84) / 0.14);
-  liveUniforms.uAlive.value = cityUniforms.uAlive.value;
   camera.updateMatrixWorld(true);                   // proyecciones de este frame, no del anterior
   // los hilos decorativos ceden protagonismo cuando aparecen las balizas
   const fondo = 1 - smooth((erode - E_INI) / 0.35);
@@ -1246,8 +1193,7 @@ function updatePhase(value) {
 }
 function render() {
   particleUniforms.uTime.value = tiempo;
-  cityUniforms.uTime.value = tiempo;
-  liveUniforms.uTime.value = tiempo;
+  cityUniforms.uTime.value = REDUCIR ? 0 : tiempo;  // con movimiento reducido la ciudad queda habitada pero quieta
   renderer.render(scene, camera);
 }
 function loop(now) {
@@ -1291,8 +1237,6 @@ function onResize() {
   camera.updateProjectionMatrix();
   cityUniforms.uDpr.value = renderer.getPixelRatio();
   cityUniforms.uPx.value = renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-  liveUniforms.uDpr.value = cityUniforms.uDpr.value;
-  liveUniforms.uPx.value = cityUniforms.uPx.value;
   render();
 }
 window.addEventListener('scroll', onScroll, { passive: true });
