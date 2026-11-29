@@ -1,0 +1,252 @@
+{
+ "escritorio": {
+  "viewport": "escritorio",
+  "estados": {
+   "0": {
+    "lienzo": {
+     "cssAncho": 1440,
+     "cssAlto": 757,
+     "realAncho": 1440,
+     "realAlto": 757,
+     "dpr": 1
+    },
+    "nivel": "Nivel amplio · 4003 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.5097222222222222,
+     "altoRel": 0.570673712021136,
+     "centroX": 0.5006944444444444,
+     "centroY": 0.49933949801849403,
+     "cobertura": 0.21485395567297813,
+     "altoCss": 432
+    },
+    "borde": {
+     "arriba": 0,
+     "abajo": 0,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   },
+   "1": {
+    "lienzo": {
+     "cssAncho": 1440,
+     "cssAlto": 757,
+     "realAncho": 1440,
+     "realAlto": 757,
+     "dpr": 1
+    },
+    "nivel": "Nivel amplio · 4003 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.7847222222222222,
+     "altoRel": 0.9986789960369881,
+     "centroX": 0.5131944444444444,
+     "centroY": 0.49933949801849403,
+     "cobertura": 0.25846543372963454,
+     "altoCss": 756
+    },
+    "borde": {
+     "arriba": 141,
+     "abajo": 91,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   },
+   "0.25": {
+    "lienzo": {
+     "cssAncho": 1440,
+     "cssAlto": 757,
+     "realAncho": 1440,
+     "realAlto": 757,
+     "dpr": 1
+    },
+    "nivel": "Nivel amplio · 4003 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.5097222222222222,
+     "altoRel": 0.570673712021136,
+     "centroX": 0.5006944444444444,
+     "centroY": 0.49933949801849403,
+     "cobertura": 0.2147438720093938,
+     "altoCss": 432
+    },
+    "borde": {
+     "arriba": 0,
+     "abajo": 0,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   },
+   "0.5": {
+    "lienzo": {
+     "cssAncho": 1440,
+     "cssAlto": 757,
+     "realAncho": 1440,
+     "realAlto": 757,
+     "dpr": 1
+    },
+    "nivel": "Nivel amplio · 4003 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.5375,
+     "altoRel": 0.5891677675033025,
+     "centroX": 0.5145833333333333,
+     "centroY": 0.5006605019815059,
+     "cobertura": 0.20129531777484222,
+     "altoCss": 446
+    },
+    "borde": {
+     "arriba": 0,
+     "abajo": 0,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   },
+   "0.75": {
+    "lienzo": {
+     "cssAncho": 1440,
+     "cssAlto": 757,
+     "realAncho": 1440,
+     "realAlto": 757,
+     "dpr": 1
+    },
+    "nivel": "Nivel amplio · 4003 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.6375,
+     "altoRel": 0.8824306472919419,
+     "centroX": 0.5368055555555555,
+     "centroY": 0.523117569352708,
+     "cobertura": 0.22577792455599588,
+     "altoCss": 668
+    },
+    "borde": {
+     "arriba": 0,
+     "abajo": 0,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   }
+  }
+ },
+ "movil": {
+  "viewport": "movil",
+  "estados": {
+   "0": {
+    "lienzo": {
+     "cssAncho": 390,
+     "cssAlto": 844,
+     "realAncho": 780,
+     "realAlto": 1688,
+     "dpr": 2
+    },
+    "nivel": "Nivel compacto · 2282 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.5692307692307692,
+     "altoRel": 0.15165876777251186,
+     "centroX": 0.5,
+     "centroY": 0.5,
+     "cobertura": 0.06403268926965609,
+     "altoCss": 128
+    },
+    "borde": {
+     "arriba": 0,
+     "abajo": 0,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   },
+   "1": {
+    "lienzo": {
+     "cssAncho": 390,
+     "cssAlto": 844,
+     "realAncho": 780,
+     "realAlto": 1688,
+     "dpr": 2
+    },
+    "nivel": "Nivel compacto · 2282 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.8846153846153846,
+     "altoRel": 0.30924170616113744,
+     "centroX": 0.5115384615384615,
+     "centroY": 0.4982227488151659,
+     "cobertura": 0.0774790375501276,
+     "altoCss": 261
+    },
+    "borde": {
+     "arriba": 0,
+     "abajo": 0,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   },
+   "0.25": {
+    "lienzo": {
+     "cssAncho": 390,
+     "cssAlto": 844,
+     "realAncho": 780,
+     "realAlto": 1688,
+     "dpr": 2
+    },
+    "nivel": "Nivel compacto · 2282 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.5692307692307692,
+     "altoRel": 0.15165876777251186,
+     "centroX": 0.5,
+     "centroY": 0.5,
+     "cobertura": 0.06403876534208287,
+     "altoCss": 128
+    },
+    "borde": {
+     "arriba": 0,
+     "abajo": 0,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   },
+   "0.5": {
+    "lienzo": {
+     "cssAncho": 390,
+     "cssAlto": 844,
+     "realAncho": 780,
+     "realAlto": 1688,
+     "dpr": 2
+    },
+    "nivel": "Nivel compacto · 2282 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.6076923076923076,
+     "altoRel": 0.1552132701421801,
+     "centroX": 0.5192307692307693,
+     "centroY": 0.5017772511848341,
+     "cobertura": 0.06134098918459108,
+     "altoCss": 131
+    },
+    "borde": {
+     "arriba": 0,
+     "abajo": 0,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   },
+   "0.75": {
+    "lienzo": {
+     "cssAncho": 390,
+     "cssAlto": 844,
+     "realAncho": 780,
+     "realAlto": 1688,
+     "dpr": 2
+    },
+    "nivel": "Nivel compacto · 2282 facetas · facetas.bin 81.470 bytes · carga 3.4 ms",
+    "caja": {
+     "anchoRel": 0.735897435897436,
+     "altoRel": 0.235781990521327,
+     "centroX": 0.5166666666666667,
+     "centroY": 0.5017772511848341,
+     "cobertura": 0.0736541499574675,
+     "altoCss": 199
+    },
+    "borde": {
+     "arriba": 0,
+     "abajo": 0,
+     "izquierda": 0,
+     "derecha": 0
+    }
+   }
+  }
+ }
+}

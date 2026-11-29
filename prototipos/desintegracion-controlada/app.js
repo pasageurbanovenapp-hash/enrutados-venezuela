@@ -36,6 +36,8 @@ let perfilMovilActual = null;
 let bytesGeometria = 0;
 let msCarga = 0;
 const puntosProyectados = new Float64Array(9);
+let medirFases = null;
+let dibujosRealizados = 0;
 
 function normalizar(vector) {
   const longitud = Math.hypot(...vector);
@@ -178,8 +180,8 @@ function calcularEncuadre(facetas) {
     for (const punto of faceta.puntos) incluir(...punto);
   }
 
-  const margenX = (limites[1] - limites[0]) * 0.22;
-  const margenY = (limites[3] - limites[2]) * 0.22;
+  const margenX = (limites[1] - limites[0]) * 0.10;
+  const margenY = (limites[3] - limites[2]) * 0.10;
   return {
     minimoX: limites[0] - margenX,
     maximoX: limites[1] + margenX,
@@ -216,13 +218,25 @@ function prepararLienzo() {
   dibujar();
 }
 
+function huellaCanvas() {
+  const datos = contexto.getImageData(0, 0, canvas.width, canvas.height).data;
+  let h = 2166136261;
+  for (let i = 0; i < datos.length; i += 97) {
+    h ^= datos[i];
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
 function dibujar() {
   if (!facetas.length || !ancho || !alto) return;
+  dibujosRealizados += 1;
+  const t0 = medirFases ? performance.now() : 0;
   contexto.clearRect(0, 0, ancho, alto);
   contexto.fillStyle = '#081b26';
   contexto.fillRect(0, 0, ancho, alto);
 
-  const margen = Math.min(ancho, alto) * 0.09;
+  const margen = Math.min(ancho, alto) * 0.05;
   const extensionX = encuadre.maximoX - encuadre.minimoX;
   const extensionY = encuadre.maximoY - encuadre.minimoY;
   const escala = Math.min((ancho - margen * 2) / extensionX, (alto - margen * 2) / extensionY);
@@ -276,7 +290,9 @@ function dibujar() {
     )));
   }
 
+  const t1 = medirFases ? performance.now() : 0;
   facetas.sort((a, b) => a.profundidad - b.profundidad || a.orden - b.orden);
+  const t2 = medirFases ? performance.now() : 0;
   for (const faceta of facetas) {
     if (!faceta.visible) continue;
     for (let vertice = 0; vertice < 3; vertice++) {
@@ -318,6 +334,10 @@ function dibujar() {
     }
   }
   contexto.globalAlpha = 1;
+  if (medirFases) {
+    const t3 = performance.now();
+    medirFases.push([t1 - t0, t2 - t1, t3 - t2]);
+  }
 }
 
 function nombreFase(valor) {
@@ -350,6 +370,135 @@ function configurarMovimientoReducido() {
   } else {
     ayuda.textContent = 'Usa el control para avanzar o retroceder. Cada estado se calcula desde la geometría original; no hay reloj ni acumulación de transformaciones.';
   }
+}
+
+
+function resumen(valores) {
+  const orden = [...valores].sort((a, b) => a - b);
+  const n = orden.length;
+  return {
+    n,
+    mediana: Number(orden[Math.floor(n * 0.5)].toFixed(3)),
+    p95: Number(orden[Math.min(n - 1, Math.floor(n * 0.95))].toFixed(3)),
+    minimo: Number(orden[0].toFixed(3)),
+    maximo: Number(orden[n - 1].toFixed(3)),
+  };
+}
+
+function medirFotogramas(valor, cuadros) {
+  return new Promise((resolver) => {
+    progreso = valor;
+    const tiempos = [];
+    const intervalos = [];
+    let anterior = 0;
+    let n = 0;
+    function paso(t) {
+      if (n > 0) intervalos.push(t - anterior);
+      anterior = t;
+      const a = performance.now();
+      dibujar();
+      tiempos.push(performance.now() - a);
+      n += 1;
+      if (n < cuadros) requestAnimationFrame(paso);
+      else resolver({ tiempos, intervalos });
+    }
+    requestAnimationFrame(paso);
+  });
+}
+
+async function ejecutarBanco() {
+  const datos = {
+    dpr: Math.min(window.devicePixelRatio || 1, 2),
+    lienzo: { ancho: Math.round(ancho), alto: Math.round(alto) },
+    cargaYDecodificacion: { fetch_y_lectura_ms: Number(msCarga.toFixed(2)), bytes: bytesGeometria },
+    niveles: [],
+    determinismo: null,
+  };
+
+  const respuesta = await fetch('../facetas-retexture/facetas.bin');
+  const buffer = await respuesta.arrayBuffer();
+  const tDec0 = performance.now();
+  const decodificados = decodificarFacetas(buffer);
+  datos.cargaYDecodificacion.decodificar_ms = Number((performance.now() - tDec0).toFixed(2));
+  datos.cargaYDecodificacion.niveles = decodificados.length;
+
+  for (const indice of [0, 1]) {
+    const nivel = decodificados[indice];
+    const t0 = performance.now();
+    const preparacion = crearFacetas(nivel);
+    const t1 = performance.now();
+    facetas = preparacion.facetas;
+    encuadre = calcularEncuadre(facetas);
+    const t2 = performance.now();
+    prepararLienzo();
+    for (let i = 0; i < 25; i++) {
+      progreso = i / 24;
+      dibujar();
+    }
+
+    const estados = {};
+    for (const p of [0, 0.25, 0.5, 0.75, 1]) {
+      progreso = p;
+      const totales = [];
+      medirFases = [];
+      for (let i = 0; i < 80; i++) {
+        const a = performance.now();
+        dibujar();
+        totales.push(performance.now() - a);
+      }
+      const fases = medirFases;
+      medirFases = null;
+      estados[p.toFixed(2)] = {
+        total: resumen(totales),
+        preparar: resumen(fases.map((f) => f[0])),
+        ordenar: resumen(fases.map((f) => f[1])),
+        pintar: resumen(fases.map((f) => f[2])),
+      };
+    }
+
+    datos.niveles.push({
+      indice,
+      triangulos: nivel.triangulos,
+      prepararFacetas_ms: Number((t1 - t0).toFixed(2)),
+      encuadre_ms: Number((t2 - t1).toFixed(2)),
+      estados,
+    });
+  }
+
+  facetas = crearFacetas(decodificados[0]).facetas;
+  encuadre = calcularEncuadre(facetas);
+  prepararLienzo();
+  const marcas = [0, 0.25, 0.5, 0.75, 1, 0.5, 0].map((valor) => {
+    progreso = valor;
+    dibujar();
+    return huellaCanvas();
+  });
+  // Medicion acotada con requestAnimationFrame: 40 fotogramas por estado.
+  // Separa el tiempo dentro de dibujar() del intervalo real entre fotogramas.
+  datos.fotogramas = {};
+  for (const indice of [0, 1]) {
+    facetas = crearFacetas(decodificados[indice]).facetas;
+    encuadre = calcularEncuadre(facetas);
+    prepararLienzo();
+    datos.fotogramas[indice] = {};
+    for (const p of [0, 1]) {
+      const muestra = await medirFotogramas(p, 40);
+      datos.fotogramas[indice][p.toFixed(2)] = {
+        dibujar: resumen(muestra.tiempos),
+        intervalo: resumen(muestra.intervalos),
+      };
+    }
+  }
+
+  datos.determinismo = {
+    p05_ida: marcas[2],
+    p05_vuelta: marcas[5],
+    p0_inicio: marcas[0],
+    p0_final: marcas[6],
+    ok: marcas[2] === marcas[5] && marcas[0] === marcas[6],
+  };
+
+  window.__bench = datos;
 }
 
 async function iniciar() {
@@ -396,6 +545,8 @@ async function iniciar() {
     estadoCarga.textContent = `${iguales ? 'Reversibilidad OK' : 'Reversibilidad FALLO'} · p0.5 ${marcas[2] === marcas[5] ? 'coincide' : 'difiere'} · p0 ${marcas[0] === marcas[6] ? 'coincide' : 'difiere'}`;
     document.body.dataset.reversibilidad = iguales ? 'ok' : 'fallo';
   }
+
+  if (new URLSearchParams(location.search).get('bench') === '1') await ejecutarBanco();
 }
 
 iniciar().catch((error) => {
@@ -403,3 +554,14 @@ iniciar().catch((error) => {
   detalleActivo.textContent = 'No se pudo iniciar el experimento; revisa el error de carga.';
   console.error(error);
 });
+
+
+// API mínima para el adaptador de scroll y para las pruebas. No crea una
+// abstracción nueva: expone lo que ya existía dentro del módulo.
+export { establecerProgreso, huellaCanvas };
+export function progresoActual() {
+  return progreso;
+}
+export function dibujosTotales() {
+  return dibujosRealizados;
+}

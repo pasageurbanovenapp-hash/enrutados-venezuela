@@ -15,6 +15,8 @@ Uso:
   python3 v2fun_tarea.py remesh <archivo.glb> [mesh_count]
   python3 v2fun_tarea.py retexture <asset_path|archivo.glb> "<prompt>"
   python3 v2fun_tarea.py descargar <task_uuid> remeshings|textures <destino.glb>
+  python3 v2fun_tarea.py mesh "<prompt>" [--textura]
+  python3 v2fun_tarea.py descargar-todo <task_uuid> meshes <directorio>
 
 NO VERIFICADO EN VIVO: sin clave no se ha ejecutado contra el servicio.
 """
@@ -127,6 +129,29 @@ def main():
         })
         print('tarea', t.get('task_uuid'))
         r = esperar('textures', t['task_uuid'])
+    elif modo == 'mesh':
+        prompt = sys.argv[2]
+        textura = '--textura' in sys.argv
+        print('mesh text-to-3D', 'con textura' if textura else 'sin textura')
+        t = pedir('POST', '/3d_models/meshes', {
+            'prompt': prompt,
+            'model': 'pro',
+            'with_texture': textura,
+            'options': {'block': False},
+        })
+        print('tarea', t.get('task_uuid'))
+        r = esperar('meshes', t['task_uuid'], cada=8, limite=90)
+    elif modo == 'descargar-todo':
+        uuid, tipo, destino_dir = sys.argv[2], sys.argv[3], sys.argv[4]
+        r = pedir('GET', f'/3d_models/{tipo}/{uuid}')
+        lista = enlaces(r)
+        if not lista:
+            sys.exit('La tarea no trae enlaces de descarga.')
+        os.makedirs(destino_dir, exist_ok=True)
+        for ruta, url in lista:
+            nombre = os.path.basename(ruta) or 'archivo'
+            n = descargar(url, os.path.join(destino_dir, nombre))
+            print(f'{nombre}: {n/1024:.0f} kB')
     elif modo == 'descargar':
         # descargar <task_uuid> <tipo> <destino>
         uuid, tipo, destino = sys.argv[2], sys.argv[3], sys.argv[4]
