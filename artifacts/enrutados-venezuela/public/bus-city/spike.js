@@ -177,6 +177,14 @@ const E_INI = 0.15, E_FRENTE = 0.45, E_DRIFT = 0.40;    // fracciones de ERODE_S
 const REFORM_START = 0.30;                              // scroll donde empieza la sección 2 (entre 0.17 y aquí el scroll no hace nada)
 const E_COMPUERTA = 0.75;                               // la reintegración no avanza hasta que la erosión pase de este punto
 const REFORM_SECS = 4.0;                                // reloj B: ensamble automático de la ciudad
+
+// Integración en la landing: el scroll entra y dispara; los relojes hacen
+// el resto. Menos recorrido, más tiempo para leer la nube de partículas.
+const EMBED_ERODE_TRIGGER = 0.24;
+const EMBED_CITY_TRIGGER = 0.56;
+const EMBED_ERODE_SECS = 3.2;
+const EMBED_REFORM_SECS = 3.2;
+const EMBED_REVERSE = 2.2;
 const LLEG0 = 0.45, LLEG1 = 0.40;                       // llegada de materia a la ciudad, en progreso ur: 0.45 … 0.85
 const llegada = (ad) => LLEG0 + ad * LLEG1;
 const COUNT = 10000;
@@ -1073,8 +1081,10 @@ let pausado = false;
 const mira = new THREE.Vector3(0, 1.3, -0.3);
 // PARCHE 8 · reloj A: el scroll solo dispara; la erosión corre sola. Reversa 2.5× más rápida si se sube.
 function avanzarErosion(dt) {
-  const destino = phase >= BUS_ENTRY_END ? 1 : 0;
-  const paso = (dt / ERODE_SECS) * (destino ? 1 : 2.5);
+  const trigger = EMBED ? EMBED_ERODE_TRIGGER : BUS_ENTRY_END;
+  const duration = EMBED ? EMBED_ERODE_SECS : ERODE_SECS;
+  const destino = phase >= trigger ? 1 : 0;
+  const paso = (dt / duration) * (destino ? 1 : (EMBED ? EMBED_REVERSE : 2.5));
   erode += Math.max(-paso, Math.min(paso, destino - erode));
 }
 // Reloj B automático: arranca cuando la sección 2 está en pantalla y la erosión pasó la compuerta.
@@ -1082,9 +1092,12 @@ function avanzarErosion(dt) {
 function avanzarReform(dt) {
   // Reloj B reversible: avanza si la sección 2 está activa y la erosión pasó la compuerta;
   // retrocede si el usuario vuelve a la sección 1 o si la erosión se revierte.
-  const quiere = phase >= REFORM_START && erode >= E_COMPUERTA;
+  const trigger = EMBED ? EMBED_CITY_TRIGGER : REFORM_START;
+  const duration = EMBED ? EMBED_REFORM_SECS : REFORM_SECS;
+  const gate = EMBED ? 0.72 : E_COMPUERTA;
+  const quiere = phase >= trigger && erode >= gate;
   const destino = quiere ? 1 : 0;
-  const paso = (dt / REFORM_SECS) * (destino ? 1 : 2.5);
+  const paso = (dt / duration) * (destino ? 1 : (EMBED ? EMBED_REVERSE : 2.5));
   reform += Math.max(-paso, Math.min(paso, destino - reform));
   reform = clamp01(reform);
 }
@@ -1165,15 +1178,17 @@ function loop(now) {
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     updatePhase(clamp01(scrollY / max));
   }
-  if (EMBED) {
-    // En la landing la fase la manda el scroll de dos secciones: el bus se
-    // erosiona durante el uso y la ciudad se forma durante la evidencia.
-    erode = smooth((phase - 0.12) / 0.18);
-    reform = smooth((phase - 0.30) / 0.65);
+  if (EMBED && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Sin autoanimación: estados discretos, sin relojes.
+    erode = phase >= EMBED_ERODE_TRIGGER ? 1 : 0;
+    reform = phase >= EMBED_CITY_TRIGGER ? 1 : 0;
   } else {
     avanzarErosion(dt);
     avanzarReform(dt);
   }
+  // En modo embebido no hay scroll interno que actualice la escena:
+  // aplicamos el estado resultante a los uniformes en cada frame.
+  if (manual) updatePhase(phase);
   render();
   if (!pausado) raf = requestAnimationFrame(loop);
 }

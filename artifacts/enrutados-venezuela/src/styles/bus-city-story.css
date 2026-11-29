@@ -68,7 +68,7 @@
 .bus-city-story__panel {
   display: flex;
   align-items: center;
-  min-height: 160svh;
+  min-height: 140svh;
 }
 
 /* El texto se apoya sobre un velo del color de fondo; la escena respira
