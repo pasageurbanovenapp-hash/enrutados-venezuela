@@ -29,6 +29,8 @@ export function BusCityStory() {
     if (!story || !usage || !evidence || !frame) return;
 
     let raf = 0;
+    let retryTimer = 0;
+    let retryStopTimer = 0;
 
     const sendPhase = () => {
       const win = frame.contentWindow;
@@ -82,18 +84,54 @@ export function BusCityStory() {
       });
     };
 
-    const handleLoad = () => sendPhase();
+    const stopRetry = () => {
+      if (retryTimer) {
+        window.clearInterval(retryTimer);
+        retryTimer = 0;
+      }
+      if (retryStopTimer) {
+        window.clearTimeout(retryStopTimer);
+        retryStopTimer = 0;
+      }
+    };
+
+    /* El `load` del iframe ocurre antes de que termine de cargar el GLB y de
+       que la escena instale su listener. Si solo se enviara la fase en `load`,
+       la escena podía quedarse en phase 0. Reintentamos hasta que __v4.ready
+       esté disponible; después, el scroll normal toma el control. */
+    const beginSync = () => {
+      stopRetry();
+
+      const trySend = () => {
+        sendPhase();
+        try {
+          const win = frame.contentWindow as (Window & {
+            __v4?: { ready?: boolean };
+          }) | null;
+          if (win?.__v4?.ready) stopRetry();
+        } catch {
+          /* Mientras el iframe no esté listo, seguimos intentando. */
+        }
+      };
+
+      trySend();
+      retryTimer = window.setInterval(trySend, 250);
+      retryStopTimer = window.setTimeout(stopRetry, 12000);
+    };
+
+    const handleLoad = () => beginSync();
 
     frame.addEventListener('load', handleLoad);
     window.addEventListener('scroll', requestSend, { passive: true });
     window.addEventListener('resize', requestSend);
-    sendPhase();
+    beginSync();
 
     return () => {
       frame.removeEventListener('load', handleLoad);
       window.removeEventListener('scroll', requestSend);
       window.removeEventListener('resize', requestSend);
       if (raf) window.cancelAnimationFrame(raf);
+      stopRetry();
     };
   }, []);
 
