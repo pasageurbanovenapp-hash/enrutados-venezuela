@@ -6,3 +6,133 @@
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 /* Asegurar que el contenido quede sobre los efectos de luz */
 .hero .wrap { position: relative; z-index: 6; }
+
+/* ==========================================================================
+   Revelado cinético de textos
+   Una sola coreografía en todo el sitio: eyebrow → líneas del título en
+   máscara → copia. La curva es --ease-out-expo (tokens.css). El hook
+   use-kinetic-text divide los títulos y marca los contenedores; con
+   prefers-reduced-motion nada de esto se aplica y el texto queda estático.
+   ========================================================================== */
+
+/* Máscara de palabra: el padding inferior evita que las descendentes
+   (g, y, p) se corten en reposo; en vuelo el recorte es el efecto buscado. */
+.kt-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+
+.kt-cascade .kt-wi {
+  display: inline-block;
+  transform: translateY(118%);
+  transition: transform 0.85s var(--ease-out-expo);
+  transition-delay: calc(110ms + var(--i, 0) * 65ms);
+  will-change: transform;
+}
+
+.kt-cascade.is-in .kt-wi {
+  transform: translateY(0);
+}
+
+/* El contenedor con título cinético deja de aparecer como bloque: la
+   coreografía pasa a sus hijos. */
+.reveal.kt-host {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.kt-host .eyebrow {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.5s ease 0.05s,
+    transform 0.7s var(--ease-out-expo) 0.05s;
+}
+
+.kt-host .eyebrow::before {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s var(--ease-out-expo) 0.2s;
+}
+
+.kt-host.is-in .eyebrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.kt-host.is-in .eyebrow::before {
+  transform: scaleX(1);
+}
+
+.kt-host .section-copy,
+.kt-host .hero-lede,
+.kt-host .contact-copy {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s ease 0.5s,
+    transform 0.85s var(--ease-out-expo) 0.5s;
+}
+
+.kt-host.is-in .section-copy,
+.kt-host.is-in .hero-lede,
+.kt-host.is-in .contact-copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kt-host .hero-actions {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s ease 0.68s,
+    transform 0.85s var(--ease-out-expo) 0.68s;
+}
+
+.kt-host.is-in .hero-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kt-host .hero-proof {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s ease 0.84s,
+    transform 0.85s var(--ease-out-expo) 0.84s;
+}
+
+.kt-host.is-in .hero-proof {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Wipe: el panel se descubre de arriba hacia abajo. El estado oculto solo
+   existe cuando el hook está activo (.kt-on); sin JS o con movimiento
+   reducido el panel se muestra completo. */
+.wipe {
+  transition: clip-path 1.15s var(--ease-out-expo) 0.1s;
+}
+
+.kt-on .wipe {
+  clip-path: inset(0 0 100% 0);
+}
+
+.kt-on .wipe.is-in {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Stagger entre tarjetas hermanas que comparten el mismo reveal. */
+.audience-card.reveal:nth-child(2),
+.ecosystem-tab.reveal:nth-child(2) {
+  transition-delay: 0.09s;
+}
+
+.audience-card.reveal:nth-child(3),
+.ecosystem-tab.reveal:nth-child(3) {
+  transition-delay: 0.18s;
+}

@@ -1,18 +1,47 @@
 /* ==========================================================================
-   Integración de la escena bus → ciudad con las secciones de uso y evidencia.
-   Primera capa: escena aislada en un iframe, sin capturar scroll ni punteros.
+   Escena bus → ciudad integrada a la landing.
+   El lienzo es el fondo de la sección: ocupa todo el viewport, queda fijo
+   (sticky) y los paneles de texto suben por encima. HowItWorks se lee a la
+   derecha mientras el bus existe a la izquierda; Journey se lee a la
+   izquierda cuando la ciudad se forma a la derecha. Los degradados de los
+   bordes cosen la sección con Ecosystem arriba y Operations abajo.
    ========================================================================== */
 
 .bus-city-story {
   position: relative;
   isolation: isolate;
+  background: var(--bg);
 }
 
+/* Costuras con las secciones vecinas: el velo monta a caballo del límite
+   (empieza 20svh antes y termina 20svh después), así la escena emerge de
+   Ecosystem y se disuelve hacia Operations sin escalón de color. */
+.bus-city-story::before,
+.bus-city-story::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40svh;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bus-city-story::before {
+  top: -20svh;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 50%);
+}
+
+.bus-city-story::after {
+  bottom: -20svh;
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 50%);
+}
+
+/* ── Escena ─────────────────────────────────────────────────────────────── */
 .bus-city-story__stage {
   position: absolute;
-  inset: 0 0 0 auto;
+  inset: 0;
   z-index: 1;
-  width: 60%;
   pointer-events: none;
 }
 
@@ -27,58 +56,77 @@
   width: 100%;
   height: 100%;
   border: 0;
-  background: var(--fondo, #050e15);
+  background: var(--bg);
 }
 
+/* ── Paneles de texto ───────────────────────────────────────────────────── */
 .bus-city-story__content {
   position: relative;
   z-index: 2;
-  width: 40%;
 }
 
-.bus-city-story__content .section {
+.bus-city-story__panel {
+  display: flex;
+  align-items: center;
+  min-height: 160svh;
+}
+
+/* El texto se apoya sobre un velo del color de fondo; la escena respira
+   del lado contrario. Es el mismo recurso que la escena usa en solitario. */
+.bus-city-story__panel--derecha {
+  justify-content: flex-end;
+  background: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 78%, transparent) 34%,
+    color-mix(in srgb, var(--bg) 0%, transparent) 62%
+  );
+}
+
+.bus-city-story__panel--izquierda {
+  justify-content: flex-start;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 78%, transparent) 34%,
+    color-mix(in srgb, var(--bg) 0%, transparent) 62%
+  );
+}
+
+.bus-city-story__panel .section {
+  width: min(560px, 44vw);
   padding-block: clamp(58px, 8vh, 86px);
 }
 
-.bus-city-story__content .section .wrap {
-  width: 100%;
-  padding-inline: clamp(20px, 4vw, 54px);
-}
-
-.bus-city-story__content .section-intro {
+.bus-city-story__panel .section-intro {
   display: block;
   margin-bottom: 32px;
 }
 
+/* Las secciones dentro de la escena no pintan fondo propio: el fondo es la escena. */
+.bus-city-story__panel .journey,
+.bus-city-story__panel .how-it-works {
+  background: transparent;
+}
+
+/* ── Móvil ──────────────────────────────────────────────────────────────── */
 @media (max-width: 760px) {
+  /* La escena queda fija arriba; los textos suben por debajo de ella. */
   .bus-city-story__stage {
-    position: relative;
-    inset: auto;
-    width: 100%;
+    z-index: 3;
   }
 
   .bus-city-story__stage-inner {
-    position: relative;
     height: 44svh;
   }
 
-  .bus-city-story__content {
-    width: 100%;
-    padding-top: 0;
+  .bus-city-story__panel {
+    min-height: 120svh;
+    background: var(--bg);
   }
 
-  .bus-city-story__content .section {
-    padding-block: 44px;
-  }
-
-  .bus-city-story__content .section .wrap {
+  .bus-city-story__panel .section {
     width: min(100% - 30px, 560px);
-    padding-inline: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bus-city-story__stage-inner {
-    scroll-behavior: auto;
+    padding-block: 44px;
   }
 }

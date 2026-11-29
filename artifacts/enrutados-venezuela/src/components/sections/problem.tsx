@@ -10,7 +10,11 @@
           └── GapMarker — marcador de ruptura entre actores (interno a BrokenLine)
 */
 
+import { useScrollWords } from '@/hooks/use-scroll-words';
+
 export function Problem() {
+  const punchRef = useScrollWords<HTMLParagraphElement>();
+
   return (
     <section className="section problem-section" aria-labelledby="problem-title">
       <div className="wrap">
@@ -126,6 +130,7 @@ export function Problem() {
               conexión incompleta
             </p>
             <p
+              ref={punchRef}
               style={{
                 margin: 0,
                 fontSize: '1.15rem',

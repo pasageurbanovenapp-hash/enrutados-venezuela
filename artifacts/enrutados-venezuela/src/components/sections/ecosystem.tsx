@@ -119,7 +119,7 @@ export function Ecosystem() {
           </div>
 
           {/* Columna derecha: phone mockup */}
-          <div className="ecosystem-phone-stage">
+          <div className="ecosystem-phone-stage wipe">
             <PhoneMockup role={activeActor.role} />
           </div>
         </div>

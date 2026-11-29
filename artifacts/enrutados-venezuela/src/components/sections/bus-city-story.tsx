@@ -4,12 +4,13 @@ import { HowItWorks } from '@/components/sections/how-it-works';
 import { Journey } from '@/components/sections/journey';
 
 /**
- * Primera integración de la escena V15 en la landing.
+ * Escena bus → ciudad como fondo de la sección, no como pieza empotrada.
  *
- * El iframe es deliberadamente una pieza aislada: conserva la escena Three.js
- * existente y permite validar el scroll de dos secciones sin reescribir el
- * motor todavía. El iframe no captura punteros ni teclado; el scroll es del
- * documento y la fase se envía por postMessage.
+ * El lienzo ocupa todo el viewport y permanece fijo (sticky) mientras los
+ * dos paneles de texto suben por encima: HowItWorks a la derecha mientras el
+ * bus existe a la izquierda, Journey a la izquierda cuando la ciudad se
+ * forma a la derecha. El scroll del documento sigue siendo el único control;
+ * la fase se envía al iframe por postMessage.
  */
 
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
@@ -33,19 +34,38 @@ export function BusCityStory() {
       const win = frame.contentWindow;
       if (!win || !frame.contentDocument) return;
 
-      const storyRect = story.getBoundingClientRect();
-      const usageRect = usage.getBoundingClientRect();
       const scrollTop = window.scrollY;
+      const vh = window.innerHeight;
+      const docTop = (el: HTMLElement) => scrollTop + el.getBoundingClientRect().top;
 
-      const start = scrollTop + storyRect.top;
-      const usageEnd = scrollTop + usageRect.bottom;
-      const end = Math.max(usageEnd + 1, scrollTop + storyRect.bottom - window.innerHeight);
+      /* La fase se ancla a los momentos de lectura, no a píxeles sueltos:
+         el bus termina de llegar cuando el primer texto se centra, la nube
+         viaja en el hueco entre textos y la ciudad está formada cuando el
+         segundo texto se centra. */
+      const storyTop = docTop(story);
+      const panelUno = docTop(usage) + usage.offsetHeight / 2 - vh / 2;
+      const panelDos = docTop(evidence) + evidence.offsetHeight / 2 - vh / 2;
 
-      let phase: number;
-      if (scrollTop <= usageEnd) {
-        phase = 0.08 + (scrollTop - start) / Math.max(1, usageEnd - start) * 0.22;
+      const anchors: Array<readonly [number, number]> = [
+        [storyTop - vh * 0.75, 0],
+        [panelUno, 0.17],
+        [panelUno + (panelDos - panelUno) * 0.45, 0.55],
+        [panelDos, 0.92],
+        [storyTop + story.offsetHeight - vh, 1],
+      ];
+
+      let phase = 1;
+      if (scrollTop <= anchors[0][0]) {
+        phase = 0;
       } else {
-        phase = 0.30 + ((scrollTop - usageEnd) / Math.max(1, end - usageEnd)) * 0.70;
+        for (let i = 1; i < anchors.length; i += 1) {
+          if (scrollTop <= anchors[i][0]) {
+            const [x0, y0] = anchors[i - 1];
+            const [x1, y1] = anchors[i];
+            phase = y0 + ((scrollTop - x0) / Math.max(1, x1 - x0)) * (y1 - y0);
+            break;
+          }
+        }
       }
 
       win.postMessage(
@@ -93,10 +113,10 @@ export function BusCityStory() {
       </div>
 
       <div className="bus-city-story__content">
-        <div ref={usageRef}>
+        <div className="bus-city-story__panel bus-city-story__panel--derecha" ref={usageRef}>
           <HowItWorks />
         </div>
-        <div ref={evidenceRef}>
+        <div className="bus-city-story__panel bus-city-story__panel--izquierda" ref={evidenceRef}>
           <Journey />
         </div>
       </div>

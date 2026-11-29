@@ -13,12 +13,12 @@ const sonidoBtn = document.getElementById('sonido');
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.setClearColor(0x050e15, 1);
+renderer.setClearColor(0x0a1628, 1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x050e15, 0.018);
+scene.fog = new THREE.FogExp2(0x0a1628, 0.018);
 const MOVIL = window.matchMedia('(max-width: 760px)').matches; // mismo corte que el CSS
 const CAM_FINAL = new THREE.Vector3(0, MOVIL ? 3.0 : 2.6, MOVIL ? 9.0 : 10.8);
 const CAM_MIRA = new THREE.Vector3(MOVIL ? 1.6 : 0, MOVIL ? 1.4 : 1.3, MOVIL ? -0.8 : -0.3);
@@ -1265,7 +1265,7 @@ window.__spike = window.__v4; // alias: test.mjs y README usan __spike
 
 function mostrarError(msg) {
   const div = document.createElement('div');
-  div.style.cssText = 'position:fixed;inset:0;display:grid;place-items:center;background:#050e15;color:#ffb7a8;font:13px ui-monospace,monospace;padding:24px;text-align:center;z-index:10';
+  div.style.cssText = 'position:fixed;inset:0;display:grid;place-items:center;background:#0a1628;color:#ffb7a8;font:13px ui-monospace,monospace;padding:24px;text-align:center;z-index:10';
   div.textContent = msg;
   document.body.appendChild(div);
   window.__v4 = window.__spike = { ready: false, error: msg };

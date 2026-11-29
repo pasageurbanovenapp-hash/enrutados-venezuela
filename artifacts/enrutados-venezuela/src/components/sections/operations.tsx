@@ -26,7 +26,7 @@ export function Operations() {
 
         <div className="operations__stage reveal">
           {/* Panel de cabina */}
-          <div className="cabin">
+          <div className="cabin wipe">
             <header className="cabin__head">
               <span className="cabin__title mono">
                 RESUMEN DE OPERACIÓN
