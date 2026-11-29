@@ -1,0 +1,125 @@
+import { useEffect, useRef } from 'react';
+
+import { HowItWorks } from '@/components/sections/how-it-works';
+import { Journey } from '@/components/sections/journey';
+
+/**
+ * Escena bus → ciudad como fondo de la sección, no como pieza empotrada.
+ *
+ * El lienzo ocupa todo el viewport y permanece fijo (sticky) mientras los
+ * dos paneles de texto suben por encima: HowItWorks a la derecha mientras el
+ * bus existe a la izquierda, Journey a la izquierda cuando la ciudad se
+ * forma a la derecha. El scroll del documento sigue siendo el único control;
+ * la fase se envía al iframe por postMessage.
+ */
+
+const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
+
+export function BusCityStory() {
+  const storyRef = useRef<HTMLDivElement>(null);
+  const usageRef = useRef<HTMLDivElement>(null);
+  const evidenceRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const story = storyRef.current;
+    const usage = usageRef.current;
+    const evidence = evidenceRef.current;
+    const frame = iframeRef.current;
+    if (!story || !usage || !evidence || !frame) return;
+
+    let raf = 0;
+
+    const sendPhase = () => {
+      const win = frame.contentWindow;
+      if (!win || !frame.contentDocument) return;
+
+      const scrollTop = window.scrollY;
+      const vh = window.innerHeight;
+      const docTop = (el: HTMLElement) => scrollTop + el.getBoundingClientRect().top;
+
+      /* La fase se ancla a los momentos de lectura, no a píxeles sueltos:
+         el bus termina de llegar cuando el primer texto se centra, la nube
+         viaja en el hueco entre textos y la ciudad está formada cuando el
+         segundo texto se centra. */
+      const storyTop = docTop(story);
+      const panelUno = docTop(usage) + usage.offsetHeight / 2 - vh / 2;
+      const panelDos = docTop(evidence) + evidence.offsetHeight / 2 - vh / 2;
+
+      const anchors: Array<readonly [number, number]> = [
+        [storyTop - vh * 0.75, 0],
+        [panelUno, 0.17],
+        [panelUno + (panelDos - panelUno) * 0.45, 0.55],
+        [panelDos, 0.92],
+        [storyTop + story.offsetHeight - vh, 1],
+      ];
+
+      let phase = 1;
+      if (scrollTop <= anchors[0][0]) {
+        phase = 0;
+      } else {
+        for (let i = 1; i < anchors.length; i += 1) {
+          if (scrollTop <= anchors[i][0]) {
+            const [x0, y0] = anchors[i - 1];
+            const [x1, y1] = anchors[i];
+            phase = y0 + ((scrollTop - x0) / Math.max(1, x1 - x0)) * (y1 - y0);
+            break;
+          }
+        }
+      }
+
+      win.postMessage(
+        { type: 'bus-city-phase', value: clamp01(phase) },
+        window.location.origin,
+      );
+    };
+
+    const requestSend = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        sendPhase();
+      });
+    };
+
+    const handleLoad = () => sendPhase();
+
+    frame.addEventListener('load', handleLoad);
+    window.addEventListener('scroll', requestSend, { passive: true });
+    window.addEventListener('resize', requestSend);
+    sendPhase();
+
+    return () => {
+      frame.removeEventListener('load', handleLoad);
+      window.removeEventListener('scroll', requestSend);
+      window.removeEventListener('resize', requestSend);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div className="bus-city-story" ref={storyRef}>
+      <div className="bus-city-story__stage" aria-hidden="true">
+        <div className="bus-city-story__stage-inner">
+          <iframe
+            ref={iframeRef}
+            className="bus-city-story__frame"
+            src={`${import.meta.env.BASE_URL}bus-city/index.html?embed=1`}
+            title="Animación del bus que se convierte en ciudad"
+            loading="lazy"
+            tabIndex={-1}
+          />
+        </div>
+      </div>
+
+      <div className="bus-city-story__content">
+        <div className="bus-city-story__panel bus-city-story__panel--derecha" ref={usageRef}>
+          <HowItWorks />
+        </div>
+        <div className="bus-city-story__panel bus-city-story__panel--izquierda" ref={evidenceRef}>
+          <Journey />
+        </div>
+      </div>
+    </div>
+  );
+}

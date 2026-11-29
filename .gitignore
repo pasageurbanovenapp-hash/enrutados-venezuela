@@ -10,3 +10,10 @@ UX-UI del Ecosistema/
 # Los originales maestros (los PNG o JPG pesados de los que salen las versiones
 # optimizadas) viven en artifacts/enrutados-venezuela/fuentes/, tambien
 # versionados, para poder regenerar las versiones web.
+
+# Secretos: nunca versionar
+.env
+.env.*
+!.env.example
+*.key
+.respaldo-*

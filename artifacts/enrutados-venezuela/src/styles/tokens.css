@@ -86,4 +86,8 @@
   /* Ritmo vertical de seccion: un solo valor por punto de quiebre */
   --section-y: 128px;
   --section-y-sm: 80px;
+
+  /* Movimiento: una sola curva para todo el sitio. Entradas rapidas que
+     frenan suave; la misma familia que usa la escena bus → ciudad. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }

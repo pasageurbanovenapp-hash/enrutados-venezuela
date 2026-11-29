@@ -18,15 +18,15 @@ export function Operations() {
             </h2>
           </div>
           <p className="section-copy">
-            No mostramos cifras que no existen. Cuando el primer piloto
-            arranque, esta cabina se llenará de datos reales. Esto es lo que
-            medirá.
+            No mostramos cifras que no existen. Cuando arranque el piloto con
+            una asociación, esta cabina se llenará de datos reales. Esto es lo
+            que medirá.
           </p>
         </div>
 
         <div className="operations__stage reveal">
           {/* Panel de cabina */}
-          <div className="cabin">
+          <div className="cabin wipe">
             <header className="cabin__head">
               <span className="cabin__title mono">
                 RESUMEN DE OPERACIÓN
@@ -73,22 +73,20 @@ export function Operations() {
               title="Viajes por ruta y turno"
               text="Cada abordaje queda asociado a la unidad y a su recorrido."
             />
-            <CapabilityRow
-              icon={TicketCheck}
-              title="Recaudación diaria por unidad"
-              text="Cierre de caja automático a las 7:00 PM, sin planillas."
-            />
-            <CapabilityRow
-              icon={Activity}
-              title="Split 85/10/5 ejecutado"
-              text="La liquidación se calcula sola. Sin conciliaciones manuales."
-            />
+
             <CapabilityRow
               icon={Wifi}
               title="Sincronización offline"
               text="Los viajes se registran localmente y se sincronizan al recuperar señal."
             />
           </ul>
+        </div>
+
+        <div className="how-it-works__note reveal">
+          <p>
+            El detalle de los registros, el efectivo declarado y el recibo del
+            chofer está en «Cada viaje deja registro».
+          </p>
         </div>
       </div>
     </section>

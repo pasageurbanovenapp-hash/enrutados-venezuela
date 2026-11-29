@@ -21,7 +21,8 @@ import { cn } from '@/lib/utils';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Ecosystem — Selector interactivo de las 3 apps
-   Reemplaza Audiences. Paleta alineada al DESIGN.md.
+   Muestra superficies y experiencias. Audiences argumenta el valor.
+   Paleta alineada al DESIGN.md.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const ROTATE_INTERVAL_MS = 6000;
@@ -63,7 +64,8 @@ export function Ecosystem() {
               Un solo sistema. <span className="text-cyan-300">Tres perspectivas.</span>
             </h2>
             <p className="section-copy">
-              Un sistema con tres perspectivas del mismo viaje con registros y métricas de cada detalle de extremo a extremo.
+              El pasajero recarga, el chofer valida y la asociación administra.
+              Enrutados conecta esas acciones en un solo sistema.
             </p>
           </div>
         </div>
@@ -117,9 +119,15 @@ export function Ecosystem() {
           </div>
 
           {/* Columna derecha: phone mockup */}
-          <div className="ecosystem-phone-stage">
+          <div className="ecosystem-phone-stage wipe">
             <PhoneMockup role={activeActor.role} />
           </div>
+        </div>
+
+        <div className="how-it-works__note reveal">
+          <p>
+            Pantallas ilustrativas. Los datos no representan una operación real.
+          </p>
         </div>
       </div>
     </section>
@@ -158,12 +166,12 @@ function PhoneMockup({ role }: { role: EcosystemRole }) {
 
       <div className="ecosystem-phone__badge ecosystem-phone__badge--left">
         <BadgeCheck size={15} className="text-cyan-300" aria-hidden="true" />
-        <span>Validación en segundos</span>
+        <span>Vista ilustrativa</span>
       </div>
 
       <div className="ecosystem-phone__badge ecosystem-phone__badge--right">
         <RefreshCw size={15} className="text-emerald-300" aria-hidden="true" />
-        <span>Offline-first</span>
+        <span>Datos de ejemplo</span>
       </div>
 
       <div className="ecosystem-phone__frame">
@@ -225,9 +233,9 @@ function PassengerScreen() {
           Saldo disponible
         </p>
         <div className="mt-1 flex items-end justify-between">
-          <span className="text-2xl font-extrabold">Bs. 84,00</span>
+          <span className="text-2xl font-extrabold">Bs. 800,00</span>
           <span className="rounded-full bg-slate-950/20 px-2.5 py-1 text-[10px] font-extrabold">
-            5 viajes
+            4 viajes
           </span>
         </div>
       </div>
@@ -237,7 +245,7 @@ function PassengerScreen() {
           <QrCode size={110} className="text-[#0b1120]" strokeWidth={1.4} aria-hidden="true" />
         </div>
         <p className="mt-2 text-center text-[10px] font-bold text-slate-600">
-          Muestra este código al colector
+          Muestra este código al chofer
         </p>
         <p className="text-center text-[9px] font-medium text-slate-400">
           Se renueva automáticamente
@@ -384,7 +392,7 @@ function AdminScreen() {
 
       <div className="mt-3 space-y-2">
         {[
-          { icon: Users, label: '18 conductores activos', sub: 'flota en línea ahora' },
+          { icon: Users, label: '18 choferes activos', sub: 'flota en línea ahora' },
           { icon: TicketCheck, label: '9 recargas acreditadas', sub: 'Pago Móvil + taquilla' },
           { icon: TrendingUp, label: '224 viajes registrados', sub: 'hasta ahora hoy' },
         ].map((row) => {
