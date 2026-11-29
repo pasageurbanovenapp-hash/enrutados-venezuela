@@ -16,7 +16,7 @@ export function Audiences() {
             </h2>
           </div>
           <p className="section-copy">
-            Pasajero, conductor y asociación participan en una misma ruta,
+            Pasajero, chofer y asociación participan en una misma ruta,
             pero cada uno necesita algo distinto para que el recorrido
             funcione mejor.
           </p>
@@ -44,11 +44,13 @@ export function Audiences() {
                 <h3>{card.title}</h3>
                 <p>{card.copy}</p>
 
-                <ul>
-                  {card.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                {card.items.length > 0 && (
+                  <ul>
+                    {card.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
               </article>
             );
           })}
