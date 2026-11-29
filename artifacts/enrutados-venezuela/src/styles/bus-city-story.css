@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Integración de la escena bus → ciudad con las secciones de uso y evidencia.
+   Primera capa: escena aislada en un iframe, sin capturar scroll ni punteros.
+   ========================================================================== */
+
+.bus-city-story {
+  position: relative;
+  isolation: isolate;
+}
+
+.bus-city-story__stage {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 1;
+  width: 60%;
+  pointer-events: none;
+}
+
+.bus-city-story__stage-inner {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+.bus-city-story__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--fondo, #050e15);
+}
+
+.bus-city-story__content {
+  position: relative;
+  z-index: 2;
+  width: 40%;
+}
+
+.bus-city-story__content .section {
+  padding-block: clamp(58px, 8vh, 86px);
+}
+
+.bus-city-story__content .section .wrap {
+  width: 100%;
+  padding-inline: clamp(20px, 4vw, 54px);
+}
+
+.bus-city-story__content .section-intro {
+  display: block;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 760px) {
+  .bus-city-story__stage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+
+  .bus-city-story__stage-inner {
+    position: relative;
+    height: 44svh;
+  }
+
+  .bus-city-story__content {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .bus-city-story__content .section {
+    padding-block: 44px;
+  }
+
+  .bus-city-story__content .section .wrap {
+    width: min(100% - 30px, 560px);
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bus-city-story__stage-inner {
+    scroll-behavior: auto;
+  }
+}

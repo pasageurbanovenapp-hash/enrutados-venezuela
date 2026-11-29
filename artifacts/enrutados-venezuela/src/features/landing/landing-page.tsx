@@ -6,8 +6,7 @@ import { Problem } from '@/components/sections/problem';
 import { ChapterBreak } from '@/components/sections/chapter-break';
 import { Audiences } from '@/components/sections/audiences';
 import { Ecosystem } from '@/components/sections/ecosystem';
-import { Journey } from '@/components/sections/journey';
-import { HowItWorks } from '@/components/sections/how-it-works';
+import { BusCityStory } from '@/components/sections/bus-city-story';
 import { Operations } from '@/components/sections/operations';
 import { Honesty } from '@/components/sections/honesty';
 import { FaqSection } from '@/components/sections/faq-section';
@@ -29,9 +28,7 @@ export function LandingPage() {
         <ChapterBreak />
         <Audiences />
         <Ecosystem />
-        <HowItWorks />
-        {/* Interludio visual: aquí va la animación bus → ciudad. */}
-        <Journey />
+        <BusCityStory />
         <Operations />
         <Honesty />
         <FaqSection />
