@@ -80,8 +80,9 @@ export function Hero() {
             Que moverse sea más <em>claro.</em>
           </h1>
           <p className="hero-lede">
-            Enrutados Venezuela propone una capa digital para el transporte público: registro,
-            validación y trazabilidad del viaje, sin cambiar la realidad de la calle.
+            Enrutados deja por escrito lo que hoy pasa de palabra: cada viaje
+            queda registrado y pasajero, chofer y asociación pueden
+            consultarlo y reclamarlo. El dinero nunca pasa por nosotros.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#piloto" data-testid="button-hero-pilot" onClick={handlePilotClick}>
