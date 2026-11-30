@@ -1,11 +1,52 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    ChapterBreak — Banda visual entre Problem y Audiences
-   Imagen de la ciudad nocturna con overlay obsidiana. Una línea de texto.
+   Imagen de la ciudad nocturna al natural: la banda es puramente visual.
+   La imagen tiene un parallax sutil obediente al scroll (dial 4, D8): se
+   asoma al pasar, con movimiento reducido o en móvil queda fija.
    ═══════════════════════════════════════════════════════════════════════════ */
 
+import { useEffect, useRef } from 'react';
+
 export function ChapterBreak() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(max-width: 680px)').matches) return;
+
+    const section = sectionRef.current;
+    const img = imgRef.current;
+    if (!section || !img) return;
+
+    let raf = 0;
+
+    const pintar = () => {
+      raf = 0;
+      const r = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      /* 0 cuando la banda asoma por abajo; 1 cuando sale por arriba. */
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      img.style.transform = `scale(1.14) translateY(${(p - 0.5) * 8}%)`;
+    };
+
+    const pedir = () => {
+      if (!raf) raf = window.requestAnimationFrame(pintar);
+    };
+
+    pintar();
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+
+    return () => {
+      window.removeEventListener('scroll', pedir);
+      window.removeEventListener('resize', pedir);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section className="chapter-break" aria-label="Pausa visual">
+    <section className="chapter-break" aria-label="Pausa visual" ref={sectionRef}>
       <div className="chapter-break__media" aria-hidden="true">
         {/* Banda decorativa: en movil no tiene sentido descargar 1672px.
             El WebP es el original sin recodificar; el AVIF pesa 22% menos. */}
@@ -21,16 +62,14 @@ export function ChapterBreak() {
             sizes="100vw"
           />
           <img
+            ref={imgRef}
             src={`${import.meta.env.BASE_URL}images/city-night-movil.webp`}
             alt=""
             loading="lazy"
             decoding="async"
           />
         </picture>
-        <div className="chapter-break__overlay" />
       </div>
-
-      <div className="chapter-break__content wrap" />
     </section>
   );
 }

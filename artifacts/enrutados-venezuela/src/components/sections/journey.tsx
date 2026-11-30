@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { RouteLine } from '@/components/ui/route-line';
+import { useScrollWords } from '@/hooks/use-scroll-words';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Journey — "Cada viaje deja registro"
@@ -17,17 +18,17 @@ const MOMENTS: JourneyEvent[] = [
   {
     time: '01',
     label: 'VIAJE DIGITAL',
-    text: 'Unidad, ruta, hora y tarifa quedan asociados a una validación.',
+    text: 'Unidad, ruta, hora y tarifa quedan unidas a una validación: el viaje queda completo o no ocurrió.',
   },
   {
     time: '02',
     label: 'EFECTIVO DECLARADO',
-    text: 'Quien lo recibe y quien lo entrega dejan constancia. Las diferencias quedan visibles.',
+    text: 'Quien entrega y quien recibe firman. Si algo no cuadra, la diferencia queda a la vista.',
   },
   {
     time: '03',
     label: 'CIERRE Y RECIBO',
-    text: 'La asociación revisa. El chofer recibe su comprobante y puede confirmar o reclamar.',
+    text: 'El chofer recibe su recibo del día. Si no le cuadra, reclama con motivo y el recibo se reabre.',
   },
 ];
 
@@ -62,6 +63,7 @@ function useInViewOnce<T extends HTMLElement>(threshold = 0.5) {
 /* ── Componente raíz ───────────────────────────────────────────────────── */
 export function Journey() {
   const [highest, setHighest] = useState(-1);
+  const closeRef = useScrollWords<HTMLParagraphElement>();
 
   const notify = useCallback((index: number) => {
     setHighest((prev) => Math.max(prev, index));
@@ -118,7 +120,7 @@ export function Journey() {
             <span className="journey-close__dot" aria-hidden="true" />
             Registrado
           </span>
-          <p className="journey-close__text">Eso es trazabilidad documental.</p>
+          <p className="journey-close__text" ref={closeRef}>Eso es trazabilidad documental.</p>
         </div>
 
         <div className="how-it-works__note reveal">

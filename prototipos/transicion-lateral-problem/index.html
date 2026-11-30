@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo · El desafío en escena lateral</title>
+<style>
+  :root {
+    --bg: #0a1628;
+    --ink: #ffffff;
+    --ink-soft: #8fa3b3;
+    --cyan: #22d3ee;
+    --orange: #f59e0b;
+    --line: rgba(143, 163, 179, 0.2);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body { color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; }
+
+  /* La escena: 320vh de recorrido, stage pegado arriba. */
+  .escena { position: relative; height: 320vh; }
+  .escena__stage {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  /* Cabecera: se lee, cede el protagonismo y se retira suave. */
+  .escena__cabecera { max-width: 1160px; width: calc(100% - 40px); margin: 0 auto; will-change: transform, opacity; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: var(--cyan); font: 700 11px/1 'Space Mono', monospace;
+    letter-spacing: .13em; text-transform: uppercase;
+  }
+  .eyebrow::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+  h1 { max-width: 720px; margin: 20px 0 0; font-size: clamp(2.25rem, 3.2vw + 1rem, 3.75rem); font-weight: 700; letter-spacing: -.065em; line-height: .96; }
+  .cabecera-copy { max-width: 560px; margin: 28px 0 0; color: var(--ink-soft); font-size: 1.125rem; line-height: 1.7; }
+
+  /* Fila de actores con la línea rota detrás. Al final de la escena las
+     tarjetas quedan estacionadas aquí, en su fila. */
+  .escena__fila { position: relative; margin-top: 8vh; }
+  .linea-rota { position: absolute; top: 32px; left: 0; right: 0; height: 1px; z-index: 0; pointer-events: none; }
+  .linea-rota__seg {
+    position: absolute; height: 1px; transform-origin: left center; transform: scaleX(0);
+    background: linear-gradient(to right, transparent, var(--line) 30%, transparent);
+  }
+  .linea-rota__seg--l { left: 2%; width: calc(33% - 20px); }
+  .linea-rota__seg--m { left: calc(33% + 28px); width: calc(34% - 56px); background: linear-gradient(to right, transparent, var(--line) 30%, var(--line) 70%, transparent); }
+  .linea-rota__seg--r { left: calc(67% + 16px); right: 2%; background: linear-gradient(to right, transparent, var(--line) 30%, transparent); }
+  .linea-rota__marca {
+    position: absolute; top: -4px; width: 9px; height: 9px; transform: rotate(45deg);
+    border: 1px solid rgba(143,163,179,.28); border-radius: 2px; background: var(--bg); opacity: 0;
+  }
+  .linea-rota__marca--a { left: calc(33% + 7px); }
+  .linea-rota__marca--b { left: calc(67% - 9px); }
+
+  .escena__tarjetas {
+    position: relative; z-index: 1;
+    display: flex; gap: 24px; justify-content: center; align-items: stretch;
+  }
+  .tarjeta {
+    width: min(420px, 36vw); min-height: 210px; padding: 28px 24px;
+    border: 1px solid; border-radius: 22px;
+    background: rgba(255,255,255,0.03); box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    will-change: transform, opacity;
+  }
+  .tarjeta--cyan { border-color: rgba(34,211,238,.2); }
+  .tarjeta--orange { border-color: rgba(245,158,11,.2); }
+  .tarjeta--gris { border-color: rgba(143,163,179,.2); }
+  .tarjeta__kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+    font: 700 .68rem 'Space Mono', monospace; letter-spacing: .13em; text-transform: uppercase; }
+  .tarjeta__kicker i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .tarjeta--cyan .tarjeta__kicker { color: var(--cyan); }
+  .tarjeta--cyan .tarjeta__kicker i { background: var(--cyan); }
+  .tarjeta--orange .tarjeta__kicker { color: var(--orange); }
+  .tarjeta--orange .tarjeta__kicker i { background: var(--orange); }
+  .tarjeta--gris .tarjeta__kicker { color: var(--ink-soft); }
+  .tarjeta--gris .tarjeta__kicker i { background: var(--ink-soft); }
+  .tarjeta ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; flex: 1; }
+  .tarjeta li { font-size: .95rem; color: var(--ink-soft); line-height: 1.45; }
+  .tarjeta--cyan li, .tarjeta--gris li { padding-left: 14px; }
+  .tarjeta--cyan li { border-left: 2px solid rgba(34,211,238,.2); }
+  .tarjeta--gris li { border-left: 2px solid rgba(143,163,179,.2); }
+  .tarjeta--orange li { font-family: 'Space Mono', monospace; font-size: .85rem; letter-spacing: .02em; }
+  .tarjeta__nota { margin: 16px 0 0; font: 400 .62rem 'Space Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(143,163,179,.35); }
+
+  /* Cierre: fijo abajo del stage para no depender del alto del contenido. */
+  .escena__cierre { position: absolute; left: 0; right: 0; bottom: 6vh; text-align: center; opacity: 0; transform: translateY(16px); will-change: transform, opacity; }
+  .escena__cierre-label {
+    margin: 0 0 8px; font: 400 .7rem 'Space Mono', monospace; letter-spacing: .16em;
+    text-transform: uppercase; color: rgba(143,163,179,.45);
+  }
+  .escena__cierre-texto { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.4; color: rgba(255,255,255,.75); }
+  .escena__cierre-texto span { color: rgba(143,163,179,.5); font-weight: 400; }
+
+  /* ── Móvil y movimiento reducido: sin escena, contenido en reposo ── */
+  @media (max-width: 760px) {
+    .escena { height: auto; }
+    .escena__stage { position: static; height: auto; overflow: visible; padding: 64px 0; }
+    .escena__fila { margin-top: 48px; }
+    .escena__tarjetas { flex-direction: column; align-items: center; }
+    .tarjeta { width: min(100% - 30px, 560px); }
+    .linea-rota { display: none; }
+    .escena__cierre { position: static; opacity: 1; transform: none; margin-top: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="escena" id="escena">
+  <div class="escena__stage">
+    <div class="escena__cabecera" id="cabecera">
+      <span class="eyebrow">El desafío</span>
+      <h1>Hoy, el transporte público urbano opera sin trazabilidad.</h1>
+      <p class="cabecera-copy">Hay movimiento todos los días, pero poca información para entenderlo. Sin registros consistentes, la operación pierde transparencia, trazabilidad y capacidad de mejora.</p>
+    </div>
+
+    <div class="escena__fila">
+      <div class="linea-rota" aria-hidden="true">
+        <div class="linea-rota__seg linea-rota__seg--l" data-seg="0"></div>
+        <span class="linea-rota__marca linea-rota__marca--a" data-marca="0"></span>
+        <div class="linea-rota__seg linea-rota__seg--m" data-seg="1"></div>
+        <span class="linea-rota__marca linea-rota__marca--b" data-marca="1"></span>
+        <div class="linea-rota__seg linea-rota__seg--r" data-seg="2"></div>
+      </div>
+
+      <div class="escena__tarjetas">
+        <article class="tarjeta tarjeta--cyan" data-card="0">
+          <div class="tarjeta__kicker"><i></i>Pasajero</div>
+          <ul>
+            <li>¿Cuánto falta?</li>
+            <li>¿Ya pasó?</li>
+            <li>¿Viene o no viene?</li>
+          </ul>
+        </article>
+        <article class="tarjeta tarjeta--orange" data-card="1">
+          <div class="tarjeta__kicker"><i></i>Unidad 018 · Ruta 05</div>
+          <ul>
+            <li>— sin registro</li>
+            <li>— sin respaldo</li>
+            <li>— sin evidencia</li>
+          </ul>
+          <p class="tarjeta__nota">Datos ilustrativos</p>
+        </article>
+        <article class="tarjeta tarjeta--gris" data-card="2">
+          <div class="tarjeta__kicker"><i></i>Asociación</div>
+          <ul>
+            <li>¿Cuántas unidades salieron?</li>
+            <li>¿Cuántos viajes hicieron?</li>
+            <li>¿Dónde están los datos?</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="escena__cierre" id="cierre">
+      <p class="escena__cierre-label">conexión incompleta</p>
+      <p class="escena__cierre-texto">Los datos existen. <span>Pero no se conectan.</span></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const movil = matchMedia('(max-width: 760px)').matches;
+  if (reducir || movil) return;   // CSS deja todo en reposo
+
+  const escena = document.getElementById('escena');
+  const cabecera = document.getElementById('cabecera');
+  const cierre = document.getElementById('cierre');
+  const cards = [...document.querySelectorAll('[data-card]')];
+  const segs = [...document.querySelectorAll('[data-seg]')];
+  const marcas = [...document.querySelectorAll('[data-marca]')];
+
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const suave = (t) => t * t * (3 - 2 * t);
+
+  /* Distancia del hueco de cada tarjeta al centro del viewport: durante su
+     turno cada tarjeta ocupa el centro; al terminar, vuelve a su hueco de
+     la fila y queda estacionada (esa fila es el estado final). */
+  let paso = 444;   // ancho + gap, se mide en caliente
+  const medir = () => {
+    if (cards.length > 1) paso = cards[1].offsetLeft - cards[0].offsetLeft;
+  };
+  // tarjeta 0 (izquierda) se mueve a la derecha para centrarse; la 2, a la izquierda
+  const alCentro = (i) => ((cards.length - 1) / 2 - i) * paso;
+
+  /* Ventana de cada tarjeta: entra al centro, se sostiene enfocada y sale
+     por la izquierda. El relevo es continuo: la siguiente llega al centro
+     justo cuando la anterior empieza a salir, así siempre hay una sola
+     tarjeta enfocada y nunca un beat vacío. Al final, las tres regresan
+     juntas y se estacionan en la fila: el estado final de la sección. */
+  const TURNO = 0.20;   // = ENT + SOST: continuidad del relevo
+  const ENT = 0.10, SOST = 0.10, PARK = 0.12;
+  const INI = 0.08;
+
+  let raf = 0;
+  const pintar = () => {
+    raf = 0;
+    const r = escena.getBoundingClientRect();
+    const vh = innerHeight;
+    const p = clamp01(-r.top / (r.height - vh));
+
+    // Cabecera: lee, cede el protagonismo y se retira suave.
+    const deriva = suave(clamp01((p - 0.08) / 0.22));
+    cabecera.style.transform = `translateX(${-8 * deriva}%)`;
+    cabecera.style.opacity = String(1 - 0.85 * deriva);
+
+    // Tarjetas: una sola enfocada a la vez; las que pasan salen por la
+    // izquierda; al final las tres regresan juntas y forman la fila.
+    const fin = INI + 2 * TURNO + ENT + SOST + PARK;
+    cards.forEach((c, i) => {
+      const ini = INI + i * TURNO;
+      const centro = alCentro(i);
+      const vw = innerWidth;
+      let x, op = 1, z = 1;
+      if (p < ini) {                            // aún no: fuera, a la derecha
+        x = centro + 1.1 * vw;
+        op = 0;
+      } else if (p < ini + ENT) {               // entra al centro
+        const t = suave((p - ini) / ENT);
+        x = centro + (1 - t) * 1.1 * vw;
+        z = 2;
+      } else if (p < ini + ENT + SOST) {        // sostenida, enfocada
+        x = centro;
+        z = 2;
+      } else if (p < ini + ENT + SOST + PARK) { // sale por la izquierda
+        const t = suave((p - ini - ENT - SOST) / PARK);
+        x = centro * (1 - t) - t * 1.1 * vw;
+        op = 1 - 0.7 * t;
+      } else if (p < fin) {                     // espera fuera, a la izquierda
+        x = -1.1 * vw;
+        op = 0;
+      } else {                                  // final: la fila se forma
+        const t = suave(clamp01((p - fin) / 0.14));
+        x = -1.1 * vw * (1 - t);
+        op = t;
+      }
+      c.style.transform = `translateX(${x}px)`;
+      c.style.opacity = String(op);
+      c.style.zIndex = z;
+    });
+
+    // Línea rota: se dibuja al ritmo del recorrido, en secuencia.
+    segs.forEach((s, j) => {
+      const ini = 0.15 + j * 0.22;
+      const t = suave(clamp01((p - ini) / 0.16));
+      s.style.transform = `scaleX(${t})`;
+    });
+    marcas.forEach((m, j) => {
+      const ini = 0.15 + j * 0.22 + 0.16;
+      m.style.opacity = String(clamp01((p - ini) / 0.04));
+    });
+
+    // Cierre: cuando la fila ya se está formando.
+    const tc = suave(clamp01((p - (fin + 0.04)) / 0.12));
+    cierre.style.opacity = String(tc);
+    cierre.style.transform = `translateY(${(1 - tc) * 16}px)`;
+  };
+
+  const pedir = () => { if (!raf) raf = requestAnimationFrame(pintar); };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', () => { medir(); pedir(); });
+  medir();
+  pintar();
+})();
+</script>
+</body>
+</html>

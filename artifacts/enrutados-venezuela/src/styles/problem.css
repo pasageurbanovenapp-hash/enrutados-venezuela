@@ -1,9 +1,118 @@
 /* ==========================================================================
-   Seccion del problema.
+   El desafío — escena lateral (D8): las tarjetas cruzan como unidades,
+   una sola enfocada a la vez; la línea rota se dibuja con el scroll y al
+   final las tres se estacionan en la fila. Sin JS, con movimiento reducido
+   o en móvil: la fila completa en reposo.
    ========================================================================== */
 
 .problem-section { background: rgba(10, 28, 40, 0.62); }
-.problem-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 90px; align-items: center; }
-.problem-copy { max-width: 540px; }
-.problem-points { display: grid; gap: 12px; margin-top: 28px; }
-.problem-points span { padding: 15px 18px; border-left: 2px solid var(--orange); background: rgba(255,255,255,0.035); color: var(--ink); font-size: var(--fs-sm); }
+
+/* ── Estado en reposo (también el estado final de la escena) ──────────── */
+.escena-problem__stage { position: relative; }
+
+.escena-problem__cabecera { padding-top: clamp(58px, 8vh, 86px); }
+
+.escena-problem__fila { position: relative; margin-top: 56px; }
+
+/* Línea rota entre actores. */
+.linea-rota {
+  position: absolute; top: 32px; left: 0; right: 0; height: 1px;
+  z-index: 0; pointer-events: none;
+}
+.linea-rota__seg {
+  position: absolute; height: 1px;
+  transform-origin: left center; transform: scaleX(1);
+  background: linear-gradient(to right, transparent, var(--line) 30%, transparent);
+}
+.linea-rota__seg--m { background: linear-gradient(to right, transparent, var(--line) 30%, var(--line) 70%, transparent); }
+.linea-rota__seg--l { left: 2%; width: calc(33% - 20px); }
+.linea-rota__seg--m { left: calc(33% + 28px); width: calc(34% - 56px); }
+.linea-rota__seg--r { left: calc(67% + 16px); right: 2%; }
+.linea-rota__marca {
+  position: absolute; top: -4px; width: 9px; height: 9px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(143, 163, 179, 0.28); border-radius: 2px;
+  background: var(--bg); opacity: 1;
+}
+.linea-rota__marca--a { left: calc(33% + 7px); }
+.linea-rota__marca--b { left: calc(67% - 9px); }
+
+/* Tarjetas de actor. */
+.escena-problem__tarjetas {
+  position: relative; z-index: 1;
+  display: flex; gap: 24px; justify-content: center; align-items: stretch;
+}
+.escena-problem__tarjeta {
+  width: min(420px, 36vw); min-height: 210px; padding: 28px 24px;
+  border: 1px solid; border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.escena-problem__tarjeta--cyan { border-color: rgba(34, 211, 238, 0.2); }
+.escena-problem__tarjeta--orange { border-color: rgba(245, 158, 11, 0.2); }
+.escena-problem__tarjeta--gris { border-color: rgba(143, 163, 179, 0.2); }
+.escena-problem__tarjeta-kicker {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  font: 700 var(--fs-label) 'Space Mono', monospace;
+  letter-spacing: 0.13em; text-transform: uppercase;
+}
+.escena-problem__tarjeta-kicker i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.escena-problem__tarjeta--cyan .escena-problem__tarjeta-kicker { color: var(--cyan); }
+.escena-problem__tarjeta--cyan .escena-problem__tarjeta-kicker i { background: var(--cyan); }
+.escena-problem__tarjeta--orange .escena-problem__tarjeta-kicker { color: var(--orange); }
+.escena-problem__tarjeta--orange .escena-problem__tarjeta-kicker i { background: var(--orange); }
+.escena-problem__tarjeta--gris .escena-problem__tarjeta-kicker { color: var(--ink-soft); }
+.escena-problem__tarjeta--gris .escena-problem__tarjeta-kicker i { background: var(--ink-soft); }
+.escena-problem__tarjeta ul {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; gap: 10px; flex: 1;
+}
+.escena-problem__tarjeta li { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.45; }
+.escena-problem__tarjeta--cyan li { padding-left: 14px; border-left: 2px solid rgba(34, 211, 238, 0.2); }
+.escena-problem__tarjeta--gris li { padding-left: 14px; border-left: 2px solid rgba(143, 163, 179, 0.2); }
+.escena-problem__tarjeta--orange li {
+  font-family: 'Space Mono', monospace; font-size: 0.85rem; letter-spacing: 0.02em;
+}
+.escena-problem__tarjeta-nota {
+  margin: 16px 0 0;
+  font: 400 0.62rem 'Space Mono', monospace; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(143, 163, 179, 0.35);
+}
+
+/* Cierre. */
+.escena-problem__cierre { text-align: center; margin-top: 48px; padding-bottom: clamp(58px, 8vh, 86px); }
+.escena-problem__cierre-label {
+  margin: 0 0 8px;
+  font: 400 0.7rem 'Space Mono', monospace; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(143, 163, 179, 0.45);
+}
+.escena-problem__cierre-texto {
+  margin: 0; font-size: 1.15rem; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1.4; color: rgba(255, 255, 255, 0.75);
+}
+.escena-problem__cierre-texto span { color: rgba(143, 163, 179, 0.5); font-weight: 400; }
+
+/* ── Escena activa (JS + escritorio + movimiento permitido) ───────────── */
+.escena-problem.escena-on { height: 320vh; }
+.escena-problem.escena-on .escena-problem__stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.escena-problem.escena-on .escena-problem__cabecera { will-change: transform, opacity; }
+.escena-problem.escena-on .escena-problem__fila { margin-top: 8vh; }
+.escena-problem.escena-on .escena-problem__tarjeta { will-change: transform, opacity; }
+.escena-problem.escena-on .linea-rota__seg { transform: scaleX(0); }
+.escena-problem.escena-on .linea-rota__marca { opacity: 0; }
+.escena-problem.escena-on .escena-problem__cierre {
+  position: absolute; left: 0; right: 0; bottom: 6vh;
+  margin-top: 0; padding-bottom: 0;
+  opacity: 0; transform: translateY(16px);
+  will-change: transform, opacity;
+}
+
+/* ── Móvil ────────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .escena-problem__tarjetas { flex-direction: column; align-items: center; }
+  .escena-problem__tarjeta { width: min(100% - 30px, 560px); }
+  .linea-rota { display: none; }
+}

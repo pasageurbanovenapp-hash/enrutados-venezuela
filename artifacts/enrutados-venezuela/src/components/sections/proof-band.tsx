@@ -12,8 +12,8 @@ export function ProofBand() {
           <span>validación sin detener la ruta</span>
         </div>
         <div className="proof-stat">
-          <strong>Piloto</strong>
-          <span>primera asociación en preparación</span>
+          <strong>+1.100</strong>
+          <span>pruebas automáticas con base de datos real</span>
         </div>
       </div>
     </section>

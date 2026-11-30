@@ -1,5 +1,7 @@
 import { Handshake, Route, TrendingUp, Wrench } from 'lucide-react';
 
+import { useScrollWords } from '@/hooks/use-scroll-words';
+
 interface HonestyPoint {
   icon: typeof Route;
   title: string;
@@ -9,27 +11,29 @@ interface HonestyPoint {
 const POINTS: HonestyPoint[] = [
   {
     icon: Route,
-    title: 'Prototipo funcional',
-    text: 'El flujo de cobro, reparto y cierre está implementado. Falta medirlo con carga real.',
+    title: 'El efectivo se queda',
+    text: 'No lo eliminamos: lo sacamos del vehículo, no de la economía. Se declara al subir y se firma al entregar.',
   },
   {
     icon: Handshake,
     title: 'Pensado para la calle',
-    text: 'Funciona sin señal: datos caros y conexión inestable son la regla, no la excepción.',
+    text: 'Datos caros y señal inestable son la regla. Los cobros sin conexión se sincronizan solos, sin duplicar ni perder uno.',
   },
   {
     icon: TrendingUp,
-    title: 'Gradual',
-    text: 'El efectivo no desaparece: sale del vehículo, no de la economía.',
+    title: 'Sin custodia de dinero',
+    text: 'Recargas, pasajes y pago móvil van directo a la cuenta de la asociación. Nosotros lo registramos; no tocamos un bolívar.',
   },
   {
     icon: Wrench,
     title: 'Lo que falta',
-    text: 'Que choferes y asociación lo adopten. Eso lo mide el piloto, no el software.',
+    text: 'Todavía no opera una ruta real. Eso solo lo hace el piloto, con una asociación que quiera intentarlo.',
   },
 ];
 
 export function Honesty() {
+  const copyRef = useScrollWords<HTMLParagraphElement>();
+
   return (
     <section className="honesty section" aria-labelledby="honesty-title">
       <div className="wrap honesty-grid">
@@ -41,10 +45,11 @@ export function Honesty() {
         </div>
 
         <div className="reveal">
-          <p className="honesty-copy">
-            Enrutados está en <strong>etapa de prototipo</strong>. El sistema
-            funciona y estamos buscando una asociación para probarlo en una
-            ruta real.
+          <p className="honesty-copy" ref={copyRef}>
+            Enrutados es un <strong>prototipo funcional</strong>: cobro con QR,
+            cobros sin señal, efectivo declarado, cierre diario y liquidación
+            con reclamo están implementados y probados con más de 1.100
+            pruebas automáticas y en teléfonos reales.
           </p>
           <p className="honesty-copy" style={{ marginTop: 20 }}>
             No buscamos cambiar la operación de un día para otro; buscamos

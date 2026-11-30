@@ -1,4 +1,4 @@
-import { Activity, Route, TicketCheck, Wifi } from 'lucide-react';
+import { Activity, ClipboardList, Route, TicketCheck, Wifi } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Operations — Cabina de Operación
@@ -77,7 +77,13 @@ export function Operations() {
             <CapabilityRow
               icon={Wifi}
               title="Sincronización offline"
-              text="Los viajes se registran localmente y se sincronizan al recuperar señal."
+              text="Los viajes se registran localmente y se sincronizan al recuperar señal, sin duplicar ni perder uno."
+            />
+
+            <CapabilityRow
+              icon={ClipboardList}
+              title="Cierre con dos vistas"
+              text="Lo que ocurrió ese día y lo que se acreditó ese día, con verificación de coherencia entre ambas."
             />
           </ul>
         </div>

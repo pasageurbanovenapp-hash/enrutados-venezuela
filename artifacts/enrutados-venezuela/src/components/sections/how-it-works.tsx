@@ -19,19 +19,19 @@ const STEPS: Step[] = [
     index: '01',
     label: 'RECARGAR',
     title: 'El saldo queda disponible',
-    text: 'El pasajero carga saldo por Pago Móvil a la asociación o en taquilla. El saldo queda disponible en su aplicación.',
+    text: 'El pasajero carga saldo por Pago Móvil a la asociación o en taquilla. El dinero va directo a la cuenta de la asociación, sin pasar por Enrutados.',
   },
   {
     index: '02',
     label: 'PRESENTAR',
     title: 'Muestra su QR al chofer',
-    text: 'Al abordar, presenta su código. No necesita transferirle dinero al chofer.',
+    text: 'Al abordar, presenta su código. Si no hay señal, sus códigos precargados funcionan igual.',
   },
   {
     index: '03',
     label: 'VALIDAR',
     title: 'El viaje queda procesado',
-    text: 'El chofer escanea desde su teléfono autorizado. El viaje se procesa y el pasajero continúa.',
+    text: 'El chofer escanea desde su teléfono autorizado. El viaje se procesa completo o no ocurrió: nada queda a medias.',
   },
 ];
 

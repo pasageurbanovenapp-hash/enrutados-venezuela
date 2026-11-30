@@ -23,6 +23,7 @@
 | D5 | `chapter-break` es una transición narrativa, no una sección de contenido | **Vigente** | No registrada | Confirmación documental en esta reconciliación: 2026-10-15; el texto ya constaba sin fecha en §8 | §8, §13 |
 | D6 | Estructura de nueve secciones: fusionar `audiences` con `ecosystem`, fusionar `journey` con `how-it-works` y retirar `proof-band` | **Propuesta histórica descartada; no aprobada** | No aplica: no hay aprobación | Registro del archivo de propuesta: 2026-10-15 | `paquete-reconciliacion-enrutados/03-docs-propuestas/PROPUESTA-estructura-nueve-secciones.md` |
 | D7 | Actualización documental de esta constitución (encabezado, §8, §13 y este registro) | **Aprobada formalmente** | 2026-10-16 | Registro documental inicial de la propuesta: 2026-10-15; aprobación formal por el responsable del proyecto: 2026-10-16 | Encabezado, §8, §13 |
+| D8 | Elevación del dial `MOTION_INTENSITY` de 3 a 4: se permite coreografía de escena atada al scroll vertical (traducción lateral obediente; el scroll jamás se secuestra). Los bucles decorativos siguen prohibidos y cada movimiento sigue justificándose en una frase | **Aprobada formalmente** | 2026-11-30 | Aprobación en conversación de trabajo; constancia en esta reconciliación | §3 |
 
 Cada columna acredita una cosa distinta. **«Fecha de aprobación»** es la fecha del
 acuerdo; figura como «No registrada» o «Pendiente» cuando el repositorio no la
@@ -94,7 +95,7 @@ día. Esa realidad pesa más que cualquier preferencia estética:
 | Dial | Valor | Significado |
 |---|---|---|
 | Variación (`DESIGN_VARIANCE`) | **5** | Asimetría moderada. Las secciones se distinguen entre sí, sin caos |
-| Movimiento (`MOTION_INTENSITY`) | **3** | Movimiento sobrio y funcional. Nada compite con el contenido |
+| Movimiento (`MOTION_INTENSITY`) | **4** | Movimiento narrativo y de transición. Las escenas atadas al scroll expresan la metáfora de cada sección (D8) |
 | Densidad (`VISUAL_DENSITY`) | **3** | Aire. Una idea por pantalla |
 
 ### Qué se deriva de estos diales
@@ -102,9 +103,11 @@ día. Esa realidad pesa más que cualquier preferencia estética:
 - **Variación 5:** prohibido repetir la misma familia de composición en secciones
   consecutivas. Cada sección debe ser reconocible por su estructura, no solo por
   su color.
-- **Movimiento 3:** todo movimiento tiene que poder justificarse en una frase
+- **Movimiento 4 (D8):** todo movimiento tiene que poder justificarse en una frase
   (jerarquía, secuencia narrativa, respuesta a una acción o cambio de estado). Si
   no se puede justificar, se retira. Prohibido el bucle infinito decorativo.
+  El scroll del documento jamás se secuestra: las coreografías son traducciones
+  obedientes del progreso vertical (precedente: la escena bus → ciudad).
 - **Densidad 3:** una idea por sección. Si una sección defiende dos ideas, se
   parte o se recorta.
 
