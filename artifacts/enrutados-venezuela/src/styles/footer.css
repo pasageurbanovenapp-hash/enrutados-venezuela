@@ -2,7 +2,27 @@
    Pie de pagina.
    ========================================================================== */
 
-.footer { padding: 24px 0 34px; background: rgba(9,18,27,0.9); color: rgba(255,255,255,0.7); }
+.footer { padding: 72px 0 34px; background: rgba(9,18,27,0.9); color: rgba(255,255,255,0.7); overflow: hidden; }
+
+/* Cierre tipográfico: se descubre de abajo hacia arriba al entrar al footer. */
+.footer-reveal-wrap { margin-bottom: clamp(36px, 6vw, 72px); }
+.footer-reveal {
+  margin: 0;
+  max-width: 13ch;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 7vw, 6.25rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-reveal { clip-path: none; will-change: auto; }
+}
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.08); font-size: var(--fs-label); }
 .footer .brand { color: var(--paper); }
 .footer-links { display: flex; gap: 20px; }
