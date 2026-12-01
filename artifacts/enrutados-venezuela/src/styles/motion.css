@@ -21,6 +21,11 @@
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
+  /* El letter-spacing negativo del hero puede hacer que el último glifo
+     sobresalga del inline-block. La holgura se compensa con margen negativo:
+     la línea no se mueve, pero la máscara ya no corta el borde derecho. */
+  padding-right: 0.08em;
+  margin-right: -0.08em;
   padding-bottom: 0.09em;
   margin-bottom: -0.09em;
 }
