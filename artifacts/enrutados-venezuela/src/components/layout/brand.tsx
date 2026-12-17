@@ -3,7 +3,6 @@ export function Brand() {
     <a
       className="brand"
       href="#inicio"
-      aria-label="Enrutados Venezuela, volver al inicio"
       data-testid="link-brand"
     >
       <span className="brand-mark" aria-hidden="true">

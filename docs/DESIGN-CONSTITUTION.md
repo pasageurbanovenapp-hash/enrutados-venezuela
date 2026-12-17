@@ -4,7 +4,8 @@
 > asistente o una línea de código contradice este documento, gana este documento.
 >
 > **Estado:** vigente. **Alcance:** `artifacts/enrutados-venezuela`.
-> **Última revisión:** Fase 1 del plan de modernización.
+> **Última revisión:** Fase 1 del plan de modernización; D9 de paleta aplicada a
+> la landing (2026-12-17).
 
 > **Actualización documental aprobada formalmente — 2026-10-16.**
 > Registra por escrito las decisiones aprobadas por el responsable del proyecto
@@ -24,6 +25,7 @@
 | D6 | Estructura de nueve secciones: fusionar `audiences` con `ecosystem`, fusionar `journey` con `how-it-works` y retirar `proof-band` | **Propuesta histórica descartada; no aprobada** | No aplica: no hay aprobación | Registro del archivo de propuesta: 2026-10-15 | `paquete-reconciliacion-enrutados/03-docs-propuestas/PROPUESTA-estructura-nueve-secciones.md` |
 | D7 | Actualización documental de esta constitución (encabezado, §8, §13 y este registro) | **Aprobada formalmente** | 2026-10-16 | Registro documental inicial de la propuesta: 2026-10-15; aprobación formal por el responsable del proyecto: 2026-10-16 | Encabezado, §8, §13 |
 | D8 | Elevación del dial `MOTION_INTENSITY` de 3 a 4: se permite coreografía de escena atada al scroll vertical (traducción lateral obediente; el scroll jamás se secuestra). Los bucles decorativos siguen prohibidos y cada movimiento sigue justificándose en una frase | **Aprobada formalmente** | 2026-11-30 | Aprobación en conversación de trabajo; constancia en esta reconciliación | §3 |
+| D9 | Paleta del hero híbrido: adoptar **Asfalto cálido** (fondo y superficies cálidas, acción naranja, cyan como marca y énfasis). Cobalto vivo queda como segunda opción. | **Aprobada y aplicada a la landing** | 2026-12-17 | Aprobación en conversación de trabajo (2026-12-17); tokens, capturas y comparativa en `prototipos/hero-hibrido/paletas/` | §2, §4, `artifacts/enrutados-venezuela` y `prototipos/hero-hibrido` |
 
 Cada columna acredita una cosa distinta. **«Fecha de aprobación»** es la fecha del
 acuerdo; figura como «No registrada» o «Pendiente» cuando el repositorio no la
@@ -76,7 +78,7 @@ día. Esa realidad pesa más que cualquier preferencia estética:
 - La arquitectura de información: orden de secciones, anclas (`#piloto`,
   `#como-funciona`, `#inicio`, etc.).
 - Los `data-testid` existentes (hay analítica y pruebas que dependen de ellos).
-- Los colores de marca: cyan, naranja y el azul petróleo de fondo.
+- Los colores de marca: cyan, naranja y el asfalto cálido de fondo.
 - Las dos tipografías: DM Sans y Space Mono.
 - El principio editorial de honestidad.
 
@@ -115,28 +117,35 @@ día. Esa realidad pesa más que cualquier preferencia estética:
 
 ## 4. Tokens
 
-Los tokens viven en `src/index.css` y son el único origen de color y medida.
+Los tokens viven en `src/styles/tokens.css` (importado por `src/index.css`) y son
+el único origen de color y medida.
 **Ninguna sección inventa un color propio.**
 
 | Token | Valor | Rol | Regla de uso |
 |---|---|---|---|
-| `--bg` | `#0a1628` | Fondo principal | Base de toda la página |
-| `--bg-soft` | `#0d2438` | Fondo alterno | Solo para diferenciar bloques |
-| `--panel` | `rgba(13,26,38,.84)` | Superficies | Paneles sobre fondo |
-| `--ink` | `#ffffff` | Texto principal | Títulos y texto de lectura |
-| `--ink-soft` | `#8fa3b3` | Texto secundario | Cuerpo y apoyos. Nunca para títulos |
-| `--cyan` | `#22d3ee` | **Acento de interacción** | Enlaces, foco, acción, énfasis de marca |
-| `--orange` | `#f59e0b` | **Señal de calle y acción** | Uso escaso. Foco visible y el actor conductor |
+| `--bg` | `#13100d` | Fondo principal | Base de toda la página |
+| `--bg-soft` | `#1c1712` | Fondo alterno | Solo para diferenciar bloques |
+| `--panel` | `rgba(28,23,18,.84)` | Superficies | Paneles sobre fondo |
+| `--surface-light` | `#f5ecdf` | Superficie clara | Formulario de contacto y piezas claras; no es texto |
+| `--ink` | `#fff8ef` | Texto principal | Títulos y texto de lectura |
+| `--ink-soft` | `#c9b9a7` | Texto secundario | Cuerpo y apoyos. Nunca para títulos |
+| `--ink-on-image` | `#efe5d8` | Texto sobre foto | Entradilla y roles sobre el hero, solo con velo oscuro |
+| `--cyan` | `#22d3ee` | **Marca y énfasis** | Enlaces, etiquetas, Línea de Ruta y énfasis de marca |
+| `--orange` | `#ff8a3c` | **Marca, calle y foco** | Símbolo, foco visible, actores y señales de calle |
+| `--action` | `#ff9a4f` | **Acción primaria** | Extremo claro del relleno de los botones primarios |
+| `--action-strong` | `#ff7a26` | **Acción primaria** | Extremo oscuro del relleno de los botones primarios |
 | `--violet` | `#8b5cf6` | Tecnología | **Uso reducido.** No compite con el cyan |
-| `--line` | `rgba(143,163,179,.2)` | Bordes y separadores | Un solo grosor en todo el sitio |
+| `--line` | `rgba(241,226,207,.16)` | Bordes y separadores | Un solo grosor en todo el sitio |
 | `--success` `--warning` `--error` | | Estados | Solo con significado real, jamás decorativos |
 
 ### Reglas de color
 
-1. **Un solo acento de interacción.** El cyan marca lo que se puede accionar. Si
-   todo brilla, nada destaca.
-2. **El cyan actual está saturado.** Al reconstruir la tipografía se evalúa
-   rebajarlo ligeramente para que descanse mejor sobre el azul petróleo.
+1. **Un solo relleno de acción.** Los botones primarios se rellenan con naranja
+   (`--action`). El cyan queda para la marca, los enlaces, las etiquetas y la
+   Línea de Ruta; no compite como relleno de una acción principal.
+2. **Los neutros de la interfaz son cálidos.** Fondos, paneles y bordes usan la
+   familia del asfalto; no se mezclan grises azulados con grises cálidos. Las
+   maquetas ilustrativas conservan su lenguaje de producto.
 3. **Nada de negro puro (`#000000`)** ni de blanco puro en bloques grandes.
 4. **Nada de brillos exteriores** (`box-shadow` de color difuso) como decoración.
    Los bordes internos y las sombras tintadas son el recurso correcto.
@@ -564,8 +573,8 @@ la variante más pequeña.
 
 ### Resuelto: accesibilidad
 
-Primera medición objetiva, con axe-core sobre las reglas WCAG 2.1 AA más las de
-buenas prácticas:
+Primera medición objetiva (antes de la migración de paleta), con axe-core sobre
+las reglas WCAG 2.1 AA más las de buenas prácticas:
 
 | Ancho | Reglas superadas | Incumplidas |
 |---|---|---|
@@ -589,11 +598,18 @@ siguen leyéndose.
 resultaron falsas y una de mis herramientas tenía un fallo que subestimaba el
 problema. Nada de esto se sostiene sin medirlo.
 
+**Actualización — migración de paleta (2026-12-17).** La auditoría con axe-core
+sobre 390, 768 y 1440 da **43 reglas superadas y 0 incumplidas**. Se corrigieron
+los contrastes de la maqueta del teléfono y el nombre accesible de la marca (se
+quitó un `aria-label` que no contenía la letra visible «e»). Siguen abiertos los
+desbordes y recortes de la maqueta, que son de layout y ya estaban en esta
+lista.
+
 ### Abierto
 
 | Hallazgo | Ubicación | Acción |
 |---|---|---|
-| La tarjeta social usa una paleta antigua (crema, menta y morado) | `public/social-card.svg` | Rediseñar en la fase de marca |
+| La tarjeta social usa una paleta antigua (crema, menta y morado) | `public/social-card.svg` | **Resuelta en la migración de paleta (2026-12-17).** Rediseñada en Asfalto cálido y PNG regenerado |
 | Imagen del hero: 1809 kB en PNG | **Optimizada.** AVIF de 83 kB y WebP de 138 kB en escritorio; 30 y 48 kB en móvil. El artefacto de despliegue pasa de 2.81 a 1.04 MB |
 | Las tipografías pesan 68.5 kB por visita (subconjunto latino) | `src/assets/fonts/` | Los grosores 500 y 600 se usan 3 y 2 veces. Mapearlos a 400 y 700 ahorraría peso en la fase de tipografía |
 | La página 404 es un resto en inglés y en tema claro, con clases Tailwind de otro sistema | `src/pages/not-found.tsx` | Restilizar o retirar el enrutador. Casi inalcanzable en producción |

@@ -30,7 +30,7 @@
 }
 
 .audience-card[data-role='asociacion']:hover .audience-card__num {
-  color: #8892a6;
+  color: var(--ink-soft);
 }
 
 /* Ajuste: el kicker ya no necesita tanto margen superior */

@@ -12,7 +12,7 @@
 }
 /* Estado inicial: escena oscura, contenido oculto, sin animaciones */
 .hero[data-hero-state='initial'] {
-  background: #010509;
+  background: var(--bg);
 }
 .hero[data-hero-state='initial'] .hero-visual {
   opacity: 0.35;
@@ -29,7 +29,7 @@
   opacity: 0;
 }
 .hero[data-hero-state='initial'] .bus-scene-overlay {
-  background: rgba(1, 5, 9, .92);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
 }
 .hero[data-hero-state='initial'] .bus-scene-overlay::before,
 .hero[data-hero-state='initial'] .bus-scene-overlay::after {
@@ -42,7 +42,7 @@
 
 /* Entrada etapa 1: NEGRO → SILUETA DEL AUTOBÚS */
 .hero[data-hero-state='entering'] {
-  background: #010509;
+  background: var(--bg);
 }
 .hero[data-hero-state='entering'] .hero-visual {
   opacity: 1;
@@ -56,7 +56,7 @@
     hero-headlight-activation .6s ease-out 1s both;
 }
 .hero[data-hero-state='entering'] .bus-scene-overlay {
-  background: rgba(1, 5, 9, .88);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
 }
 .hero[data-hero-state='entering'] .bus-scene-overlay::before {
   content: '';
@@ -134,7 +134,7 @@
   filter: brightness(.95);
 }
 .hero[data-hero-state='ready'] .bus-scene-overlay {
-  background: rgba(1, 5, 9, .0);
+  background: transparent;
 }
 .hero[data-hero-state='ready'] .bus-scene-overlay::before {
   content: '';
@@ -195,7 +195,7 @@
 .hero-transition-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(1, 5, 9, 0.96);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   opacity: 0;
   pointer-events: none;
   z-index: 20;
@@ -300,14 +300,14 @@
 .hero h1 {
   max-width: 680px;
   margin: 22px 0 25px;
-  color: #f0f9ff;
+  color: var(--ink);
   font-size: var(--fs-hero);
   font-weight: 700;
   letter-spacing: -.085em;
   line-height: .86;
 }
 .hero h1 em { color: var(--cyan); font-style: normal; }
-.hero-lede { max-width: 520px; color: #b8c9d9; font-size: var(--fs-md); line-height: var(--lh-relaxed); }
+.hero-lede { max-width: 520px; color: var(--ink-on-image); font-size: var(--fs-md); line-height: var(--lh-relaxed); }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 .button {
   display: inline-flex;
@@ -325,11 +325,11 @@
 }
 .button:hover { transform: translateY(-3px); }
 .button-primary {
-  background: linear-gradient(135deg, var(--cyan), var(--cyan-strong));
-  color: #021019;
-  box-shadow: 0 14px 30px rgba(94, 228, 255, 0.25);
+  background: linear-gradient(135deg, var(--action), var(--action-strong));
+  color: var(--bg);
+  box-shadow: 0 14px 30px rgba(255, 122, 38, 0.28);
 }
-.button-primary:hover { box-shadow: 0 18px 34px rgba(94, 228, 255, 0.35); }
+.button-primary:hover { box-shadow: 0 18px 34px rgba(255, 122, 38, 0.34); }
 .button-quiet { border-color: var(--line); background: rgba(255,255,255,0.03); color: var(--ink); }
 .button-quiet:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); }
 .hero-proof {
@@ -349,7 +349,7 @@
   letter-spacing: -.05em;
 }
 .hero-proof span {
-  color: #b8c9d9;
+  color: var(--ink-on-image);
   font-size: var(--fs-label);
 }
 .hero-visual {
@@ -387,7 +387,39 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(5, 8, 13, 0.16) 0%, rgba(5, 8, 13, 0.16) 38%, rgba(5, 8, 13, 0.72) 100%),
-    linear-gradient(180deg, rgba(5, 8, 13, 0.1), rgba(5, 8, 13, 0.38));
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg) 16%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 16%, transparent) 38%,
+      color-mix(in srgb, var(--bg) 72%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg) 10%, transparent),
+      color-mix(in srgb, var(--bg) 38%, transparent)
+    );
   border-radius: 0;
+}
+
+/* En escritorio el copy comparte el haz de luz del autobús: el velo se
+   concentra en la mitad derecha para que la entradilla y los roles conserven
+   contraste sin apagar el bus. Medido en 1440px. */
+@media (min-width: 681px) {
+  .hero[data-hero-state='ready'] .bus-scene-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--bg) 16%, transparent) 0%,
+        color-mix(in srgb, var(--bg) 16%, transparent) 34%,
+        color-mix(in srgb, var(--bg) 78%, transparent) 58%,
+        color-mix(in srgb, var(--bg) 92%, transparent) 80%,
+        color-mix(in srgb, var(--bg) 96%, transparent) 100%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--bg) 14%, transparent) 0%,
+        color-mix(in srgb, var(--bg) 28%, transparent) 42%,
+        color-mix(in srgb, var(--bg) 66%, transparent) 100%
+      );
+  }
 }

@@ -241,19 +241,19 @@ function PassengerScreen() {
       </div>
 
       <div className="mt-4 rounded-2xl bg-white p-3 shadow-lg">
-        <div className="flex aspect-square items-center justify-center rounded-lg border-4 border-[#0b1120] bg-white">
-          <QrCode size={110} className="text-[#0b1120]" strokeWidth={1.4} aria-hidden="true" />
+        <div className="flex aspect-square items-center justify-center rounded-lg border-4 border-[var(--bg)] bg-white">
+          <QrCode size={110} className="text-[var(--bg)]" strokeWidth={1.4} aria-hidden="true" />
         </div>
         <p className="mt-2 text-center text-[10px] font-bold text-slate-600">
           Muestra este código al chofer
         </p>
-        <p className="text-center text-[9px] font-medium text-slate-400">
+        <p className="text-center text-[9px] font-medium text-slate-600">
           Se renueva automáticamente
         </p>
       </div>
 
       <div className="mt-auto space-y-2 pt-4">
-        <p className="px-1 text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500">
+        <p className="px-1 text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">
           Últimos viajes
         </p>
         {[
@@ -269,7 +269,7 @@ function PassengerScreen() {
             </span>
             <div className="flex-1">
               <p className="text-[11px] font-bold text-white">{v.ruta}</p>
-              <p className="text-[9px] text-slate-500">1 viaje · {v.hora}</p>
+              <p className="text-[9px] text-slate-400">1 viaje · {v.hora}</p>
             </div>
             <span className="text-[9px] font-bold text-emerald-400">−1</span>
           </div>
@@ -314,13 +314,13 @@ function ConductorScreen() {
 
       <div className="mt-4 grid grid-cols-2 gap-2.5">
         <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
-          <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+          <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400">
             Viajes hoy
           </p>
           <p className="mt-1 text-xl font-extrabold text-white">34</p>
         </div>
         <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
-          <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">
+          <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400">
             Recaudación
           </p>
           <p className="mt-1 text-xl font-extrabold text-white">Bs. 5.040</p>
@@ -385,7 +385,7 @@ function AdminScreen() {
             />
           ))}
         </div>
-        <p className="mt-1.5 text-[9px] text-slate-500">
+        <p className="mt-1.5 text-[9px] text-slate-400">
           Recaudación por día · última semana
         </p>
       </div>
@@ -407,7 +407,7 @@ function AdminScreen() {
               </span>
               <div className="flex-1">
                 <p className="text-[11px] font-bold text-white">{row.label}</p>
-                <p className="text-[9px] text-slate-500">{row.sub}</p>
+                <p className="text-[9px] text-slate-400">{row.sub}</p>
               </div>
             </div>
           );

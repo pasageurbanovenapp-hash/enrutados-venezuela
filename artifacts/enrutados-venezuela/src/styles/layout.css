@@ -10,6 +10,22 @@
   z-index: 10;
   padding: 25px 0;
 }
+/* Velo superior para que la marca y la navegación no compitan con la luz del
+   bus. Viene del prototipo aprobado y usa el fondo de la paleta. */
+.topbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 170px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg) 92%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 58%, transparent) 45%,
+    color-mix(in srgb, var(--bg) 0%, transparent) 100%
+  );
+}
 .nav-row { display: flex; align-items: center; justify-content: space-between; }
 .brand {
   display: inline-flex;

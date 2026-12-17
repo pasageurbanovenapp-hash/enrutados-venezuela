@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .operations {
-  background: rgba(7, 17, 25, 0.88);
+  background: rgba(28, 23, 18, 0.88);
 }
 
 /* ── Stage: cabina + capacidades ─────────────────────────────────────── */
@@ -27,8 +27,8 @@
   padding: 26px;
   border: 1px solid var(--line);
   border-radius: 22px;
-  background: rgba(9, 18, 27, 0.9);
-  box-shadow: 0 25px 40px rgba(1, 8, 17, 0.3);
+  background: rgba(23, 19, 15, 0.92);
+  box-shadow: 0 25px 40px rgba(11, 8, 6, 0.3);
 }
 
 .cabin__head {

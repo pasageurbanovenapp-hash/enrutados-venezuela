@@ -8,38 +8,42 @@
 }
 
 :root {
-  /* Fondo principal - azul petróleo muy oscuro */
-  --bg: #0a1628;
-  --bg-soft: #0d2438;
+  /* Fondo principal - asfalto cálido muy oscuro */
+  --bg: #13100d;
+  --bg-soft: #1c1712;
 
   /* Superficies y paneles */
-  --panel: rgba(13, 26, 38, 0.84);
-  --panel-strong: #1c3549;
-  --panel-alt: rgba(18, 32, 46, 0.92);
-  --surface: #142838;
-  --surface-soft: #1c3549;
+  --panel: rgba(28, 23, 18, 0.84);
+  --panel-strong: #2e241c;
+  --panel-alt: rgba(36, 28, 22, 0.92);
+  --surface: #241c16;
+  --surface-soft: #2e241c;
+  --surface-light: #f5ecdf;
 
   /* Texto */
-  --ink: #ffffff;
-  --ink-soft: #8fa3b3;
+  --ink: #fff8ef;
+  --ink-soft: #c9b9a7;
+  --ink-on-image: #efe5d8;
 
   /* Primario - Cyan (movilidad digital) */
   --cyan: #22d3ee;
   --cyan-strong: #0ea5e9;
   --cyan-soft: rgba(34, 211, 238, 0.12);
 
-  /* Secundario - Orange (calle/acción) */
-  --orange: #f59e0b;
-  --orange-strong: #d97706;
-  --orange-soft: rgba(245, 158, 11, 0.12);
+  /* Acción y calle - Orange */
+  --orange: #ff8a3c;
+  --orange-strong: #ff7a26;
+  --orange-soft: rgba(255, 138, 60, 0.12);
+  --action: #ff9a4f;
+  --action-strong: #ff7a26;
 
   /* Terciario - Violet (tecnología/producto) - reducir protagonismo */
   --violet: #8b5cf6;
   --violet-soft: rgba(139, 92, 246, 0.08);
 
   /* Elementos de UI */
-  --line: rgba(143, 163, 179, 0.2);
-  --shadow: rgba(1, 8, 18, 0.5);
+  --line: rgba(241, 226, 207, 0.16);
+  --shadow: rgba(5, 3, 2, 0.5);
 
   /* Colores adicionales para consistencia */
   --success: #34d399;

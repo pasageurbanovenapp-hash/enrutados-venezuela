@@ -28,7 +28,7 @@
 
   /* Glow */
   --route-glow-soft: 0 0 10px rgba(34, 211, 238, 0.28);
-  --route-glow-strong: 0 0 20px rgba(34, 211, 238, 0.5), 0 0 40px rgba(245, 158, 11, 0.25);
+  --route-glow-strong: 0 0 20px rgba(34, 211, 238, 0.5), 0 0 40px rgba(255, 138, 60, 0.25);
   --route-glow-success: 0 0 16px rgba(52, 211, 153, 0.6);
 
   /* Velocidades */

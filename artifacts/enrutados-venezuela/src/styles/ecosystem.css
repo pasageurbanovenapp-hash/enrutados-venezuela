@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .ecosystem {
-  background: rgba(7, 17, 25, 0.88);
+  background: rgba(28, 23, 18, 0.88);
 }
 
 .ecosystem__grid {
@@ -228,14 +228,14 @@
   padding: 10px;
   border-radius: 46px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  background: #0d1526;
-  box-shadow: 0 50px 90px -24px rgba(0, 0, 0, 0.75);
+  background: var(--surface);
+  box-shadow: 0 50px 90px -24px rgba(5, 3, 2, 0.75);
 }
 
 .ecosystem-phone__screen {
   position: relative;
   border-radius: 38px;
-  background: #0b1120;
+  background: var(--bg-soft);
   overflow: hidden;
   aspect-ratio: 9 / 19.2;
 }
@@ -249,7 +249,7 @@
   width: 92px;
   height: 20px;
   border-radius: 999px;
-  background: #000;
+  background: var(--bg);
   border: 1px solid rgba(255, 255, 255, 0.1);
   z-index: 20;
 }

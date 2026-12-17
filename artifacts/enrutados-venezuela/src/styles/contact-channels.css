@@ -15,7 +15,7 @@
 
 .contact-alt__label {
   flex: 1;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--ink-soft);
   font-size: var(--fs-sm);
 }
 
