@@ -1,0 +1,42 @@
+{
+  "source": "https://github.com/jakubkrehel/skills",
+  "sourceType": "github",
+  "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+  "tarballSha256": "a048d03fe8922bf294b3faf2c66b3cb417120c1c2fdb2d52888cad1b2c902e9e",
+  "downloadedAt": "2026-12-17",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Jakub Krehel",
+  "selected": [
+    "better-interface",
+    "better-accessibility",
+    "better-layout",
+    "better-writing",
+    "better-typography",
+    "better-colors",
+    "better-ui",
+    "better-motion"
+  ],
+  "notInstalled": [
+    "afk",
+    "break",
+    "build-design",
+    "explain-interface",
+    "interface-review",
+    "state-machine",
+    "upskill",
+    "variant",
+    "viewport-audit"
+  ],
+  "fileCount": 62,
+  "treeSha256": "25c85be05f224a0af78479518aafe2b3a1737ff4cc9927e34af34370383b8639",
+  "skillSha256": {
+    "better-interface": "a2a33cad3cd3d9192fcf959a83af09d933f468e166825d8b9ea99f05e6e27120",
+    "better-accessibility": "61e2d7a619c3f9dcc8377fff0b7a4052e96e9e1307b75af0343f6da6105a2602",
+    "better-layout": "1678ef28c62e5d915fc216f318d629ca48cc213be24e3adad0a56ce25625506e",
+    "better-writing": "1dee72c6b813789811fd17b635b0e9ee398babf33d5a1768c5a3964e86455af1",
+    "better-typography": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4",
+    "better-colors": "2cf6ea56e3dd6acae58f4d87c738ef1c636d37cc49e74544da5995f15c9f2889",
+    "better-ui": "6e1d613ee9f8fd03cbfb9eb321252855779e88cff2c941e18f84b31f35faaff1",
+    "better-motion": "9a8057a10f43feea51acb720122d8c4100c922ede0a65fd8ed966c931a5e4c3c"
+  }
+}
