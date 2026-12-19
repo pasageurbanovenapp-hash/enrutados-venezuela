@@ -105,6 +105,28 @@ Los cometidos narrativos de cada bloque están reconciliados en la constitución
 
 Se define en `src/features/landing/landing-page.tsx`.
 
+
+### Documentos legales (privacidad y términos)
+
+Las páginas públicas están en `public/legal/privacidad.html` y
+`public/legal/terminos.html` y se sirven desde el dominio de GitHub Pages de esta
+landing (nunca enlaces al repositorio privado del código). Se generan con:
+
+```bash
+pnpm legales   # node scripts/generar-legales.mjs
+```
+
+La fuente canónica está en `docs/legal/01-documentos/` del workspace, **sin
+trackear en este repo público**. **No hagas `git add docs/legal` jamás**:
+`02-expediente/`, `03-interno/` y `99-historico/` contienen auditorías y
+faltantes que no deben salir al público. El script solo copia las cláusulas
+públicas y aborta si detecta referencias internas.
+
+Mientras los canónicos contengan la palabra `BORRADOR`, el script pone en las
+páginas un aviso de revisión jurídica, `noindex` y etiqueta los enlaces del
+footer como borrador. Cuando el abogado apruebe y se quite ese marcador del
+canónico, volver a correr `pnpm legales` deja todo en modo definitivo.
+
 ### Los estilos están partidos en módulos
 
 `src/index.css` solo contiene sentencias `@import`. Cada módulo vive en

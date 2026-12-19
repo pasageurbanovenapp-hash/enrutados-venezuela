@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { Brand } from '@/components/layout/brand';
 import { CONTACT_EMAIL, LEGAL_PRIVACY_URL, LEGAL_TERMS_URL, RIF_NUMBER } from '@/data/contact';
+import { LEGAL_ES_BORRADOR } from '@/data/legal-status';
 
 export function Footer() {
   const revealWrapRef = useRef<HTMLDivElement>(null);
@@ -70,10 +71,10 @@ export function Footer() {
             Preguntas frecuentes
           </a>
           <a href={LEGAL_PRIVACY_URL} target="_blank" rel="noreferrer" data-testid="link-footer-privacy">
-            Privacidad
+            {LEGAL_ES_BORRADOR ? 'Privacidad (borrador)' : 'Privacidad'}
           </a>
           <a href={LEGAL_TERMS_URL} target="_blank" rel="noreferrer" data-testid="link-footer-terms">
-            Términos
+            {LEGAL_ES_BORRADOR ? 'Términos (borrador)' : 'Términos'}
           </a>
           <a href={`mailto:${CONTACT_EMAIL}`} data-testid="link-footer-contact">
             Contacto

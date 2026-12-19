@@ -27,17 +27,15 @@ export const CONTACT_WHATSAPP_NUMBER = '584144719804';
 export const RIF_NUMBER = 'V-16502533-0';
 
 /**
- * Documentos legales canónicos (borradores 2.0 en `docs/legal/01-documentos/`
- * del repo principal). Destino provisional: sustituir por la versión
- * publicada cuando el abogado cierre los dos puntos abiertos (fecha y
- * correo definitivo). El corpus .docx v1.0 fue archivado el 2026-12-18
- * a `docs/legal/99-historico/` — no enlazarlo jamás.
+ * Documentos legales servidos desde esta propia landing (dominio público del sitio).
+ * El enlace anterior apuntaba al repositorio privado de código y daba 404 a los
+ * visitantes externos. Estas páginas las genera `scripts/generar-legales.mjs`
+ * desde los canónicos 2.0, sin exponer auditorías internas ni el repo privado.
+ * Mientras los canónicos tengan el marcador BORRADOR, las páginas y los enlaces
+ * del footer se identifican explícitamente como borradores en revisión.
  */
-const LEGAL_DOCS_BASE =
-  'https://github.com/erikayakelin26092000-rgb/Venezuela-en-Ruta-2026/blob/Server-V5.0B/docs/legal/01-documentos';
-
-export const LEGAL_PRIVACY_URL = `${LEGAL_DOCS_BASE}/POLITICA-DE-PRIVACIDAD.md`;
-export const LEGAL_TERMS_URL = `${LEGAL_DOCS_BASE}/TERMINOS-Y-CONDICIONES.md`;
+export const LEGAL_PRIVACY_URL = `${import.meta.env.BASE_URL}legal/privacidad.html`;
+export const LEGAL_TERMS_URL = `${import.meta.env.BASE_URL}legal/terminos.html`;
 
 /* ── Mensajes pre-armados ─────────────────────────────────────────────── */
 
