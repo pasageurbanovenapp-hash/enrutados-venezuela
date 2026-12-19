@@ -27,15 +27,17 @@ export const CONTACT_WHATSAPP_NUMBER = '584144719804';
 export const RIF_NUMBER = 'V-16502533-0';
 
 /**
- * Documentos legales canónicos (.docx en el repo principal). Destino
- * provisional — la publicación definitiva se decide con la migración del
- * dominio y la landing (filas 6.40/6.41 del repo principal).
+ * Documentos legales canónicos (borradores 2.0 en `docs/legal/01-documentos/`
+ * del repo principal). Destino provisional: sustituir por la versión
+ * publicada cuando el abogado cierre los dos puntos abiertos (fecha y
+ * correo definitivo). El corpus .docx v1.0 fue archivado el 2026-12-18
+ * a `docs/legal/99-historico/` — no enlazarlo jamás.
  */
 const LEGAL_DOCS_BASE =
-  'https://github.com/erikayakelin26092000-rgb/Venezuela-en-Ruta-2026/blob/Server-V5.0B/docs/legales/Politicas%20de%20Privacidad%20Enrutados';
+  'https://github.com/erikayakelin26092000-rgb/Venezuela-en-Ruta-2026/blob/Server-V5.0B/docs/legal/01-documentos';
 
-export const LEGAL_PRIVACY_URL = `${LEGAL_DOCS_BASE}/Enrutados_Politica_Privacidad.docx`;
-export const LEGAL_TERMS_URL = `${LEGAL_DOCS_BASE}/Enrutados_Terminos_Condiciones.docx`;
+export const LEGAL_PRIVACY_URL = `${LEGAL_DOCS_BASE}/POLITICA-DE-PRIVACIDAD.md`;
+export const LEGAL_TERMS_URL = `${LEGAL_DOCS_BASE}/TERMINOS-Y-CONDICIONES.md`;
 
 /* ── Mensajes pre-armados ─────────────────────────────────────────────── */
 
