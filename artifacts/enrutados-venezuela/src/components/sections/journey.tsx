@@ -120,7 +120,7 @@ export function Journey() {
             <span className="journey-close__dot" aria-hidden="true" />
             Registrado
           </span>
-          <p className="journey-close__text" ref={closeRef}>Eso es trazabilidad documental.</p>
+          <p className="journey-close__text" ref={closeRef}>El registro no es para ganar: es para entenderse.</p>
         </div>
 
         <div className="how-it-works__note reveal">
