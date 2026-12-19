@@ -194,7 +194,11 @@ export function Problem() {
               <ActorNode
                 tone="cyan"
                 kicker="Pasajero"
-                questions={['¿Cuánto falta?', '¿Ya pasó?', '¿Viene o no viene?']}
+                questions={[
+                  '¿Dónde consigo efectivo?',
+                  '¿Cuánto pierdo en el cambio?',
+                  '¿Quedó registrado mi pago?',
+                ]}
               />
               <ActorNode
                 tone="orange"

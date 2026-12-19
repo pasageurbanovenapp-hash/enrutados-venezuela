@@ -417,7 +417,7 @@ function AdminScreen() {
       <div className="mt-auto flex items-center gap-2 rounded-xl border border-violet-400/25 bg-violet-400/[0.07] px-3 py-2.5">
         <Split size={14} className="text-violet-300" aria-hidden="true" />
         <p className="text-[10px] font-bold text-violet-200">
-          85/10/5 · liquidación automática
+          100% al chofer · sin comisión
         </p>
       </div>
     </div>
