@@ -4,7 +4,7 @@
 > asistente o una línea de código contradice este documento, gana este documento.
 >
 > **Estado:** vigente. **Alcance:** `artifacts/enrutados-venezuela`.
-> **Última revisión:** Fase 1 del plan de modernización; decisiones D10 a D13
+> **Última revisión:** Fase 1 del plan de modernización; decisiones D10 a D14
 > registradas (2026-12-19).
 
 > **Actualización documental aprobada formalmente — 2026-10-16.**
@@ -30,6 +30,7 @@
 | D11 | Paleta vigente: adoptar **Cobalto vivo** (segunda opción documentada en D9), sustituyendo a Asfalto cálido. Fondo y superficies azules del cobalto (`--bg: #0a1138`), acción primaria naranja (`--action` / `--action-strong`), cyan (`#38e2ff`) como marca y énfasis | **Aprobada formalmente** | 2026-12-19 | Aprobación explícita del responsable en conversación de trabajo (2026-12-19), rama `experimento/footer-reveal`; valores de `prototipos/hero-hibrido/paletas/README.md` | §2, §4, `artifacts/enrutados-venezuela` (tokens, estilos, escena bus-city, `theme-color` y tarjeta social) |
 | D12 | Precisión de cometido de `proof-band` en §13 (evidencia de madurez del producto) y ajuste de `ecosystem` por responsabilidad narrativa: deja de rotar solo, pasa a pestañas manuales con teclado y presenta una Línea de Ruta con las relaciones entre actores (pasajero paga, chofer valida/declara, asociación cuadra) | **Aprobada formalmente** | 2026-12-19 | Luz verde explícita del responsable en conversación de trabajo («Luz verde...»), rama `experimento/footer-reveal` | §13, `proof-band` (doc) y `ecosystem.tsx` / `ecosystem.css` |
 | D13 | Adoptar el símbolo de la propuesta de identidad como **favicon oficial**: placa cobalto con el símbolo vectorial, más `favicon.svg`, `favicon-32.png` y `apple-touch-icon.png`. El wordmark y la marca de cabecera no cambian con esta decisión | **Aprobada formalmente** | 2026-12-19 | Luz verde explícita del responsable en conversación de trabajo («me gusta lo que has traido. Luz verde»), rama `experimento/footer-reveal` | `public/favicon.svg`, `public/favicon-32.png`, `public/apple-touch-icon.png`, `index.html` |
+| D14 | Adoptar la **identidad completa** de la propuesta: símbolo en cabecera y footer, wordmark «enrutados» en minúsculas con «VENEZUELA» espaciado, y tarjeta social con la nueva marca. El símbolo conserva sus colores propios (azul `#028CDD` y turquesa `#03C6CD`); los tokens de la interfaz siguen en Cobalto vivo. Esta decisión amplía D13 y sustituye la «e» anterior en cabecera, footer y tarjeta social | **Aprobada formalmente** | 2026-12-19 | Luz verde explícita del responsable en conversación de trabajo («luz verde...») tras ver la captura de la marca vieja, rama `experimento/footer-reveal` | `brand.tsx`, `layout.css`, `src/assets/brand/enrutados-symbol.svg`, `public/social-card.svg`, `public/social-card.png` |
 
 Cada columna acredita una cosa distinta. **«Fecha de aprobación»** es la fecha del
 acuerdo; figura como «No registrada» o «Pendiente» cuando el repositorio no la

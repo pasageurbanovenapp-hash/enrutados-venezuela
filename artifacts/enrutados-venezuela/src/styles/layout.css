@@ -31,35 +31,36 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: var(--fs-md);
-  font-weight: 700;
-  letter-spacing: -.04em;
   color: var(--ink);
 }
 .brand-mark {
-  position: relative;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 10px 10px 10px 3px;
-  background: linear-gradient(135deg, var(--cyan), var(--orange));
-  color: #071521;
-  transform: rotate(-5deg);
-  box-shadow: 0 0 24px rgba(78, 232, 255, 0.28);
+  display: block;
+  width: 42px;
+  height: auto;
+  flex: none;
 }
-.brand-mark::after {
-  content: '';
-  position: absolute;
-  right: -5px;
-  bottom: 2px;
-  width: 9px;
-  height: 9px;
-  border-radius: 1px 1px 8px 1px;
-  background: linear-gradient(135deg, var(--cyan), var(--cyan-strong));
-  transform: rotate(13deg);
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  line-height: 1;
 }
-.brand-mark span { position: relative; z-index: 1; font: 700 var(--fs-sm) 'Space Mono', monospace; }
+.brand-name {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .9;
+}
+.brand-country {
+  color: var(--ink-soft);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: .42em;
+  line-height: 1;
+  padding-left: .42em;
+  text-transform: uppercase;
+}
 .nav-links { display: flex; align-items: center; gap: 30px; color: var(--ink-soft); font-size: var(--fs-sm); }
 .nav-links a { transition: color .2s ease; }
 .nav-links a:hover { color: var(--cyan); }
