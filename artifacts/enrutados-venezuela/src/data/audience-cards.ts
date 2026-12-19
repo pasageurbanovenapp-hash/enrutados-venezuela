@@ -18,27 +18,27 @@ export const audienceCards: AudienceCard[] = [
   {
     icon: Smartphone,
     kicker: 'PASAJERO',
-    title: 'Su QR funciona sin señal.',
+    title: 'Pagar sin buscar cambio.',
     copy:
-      'Precarga sus códigos cuando tiene cobertura y paga igual cuando no. El viaje queda registrado completo o no ocurrió: nunca un cobro a medias.',
+      'Viaja con saldo en su teléfono y respaldo de cada pago. Si algo no cuadra, puede reclamarlo.',
     items: [],
     role: 'pasajero',
   },
   {
     icon: ClipboardCheck,
     kicker: 'CHOFER',
-    title: 'Cobrar sin frenar.',
+    title: 'Cobrar y seguir ruta.',
     copy:
-      'Escanea el código al abordar y sigue manejando. Si no hay señal, el cobro espera en una cola segura y se envía solo al volver la cobertura.',
+      'Menos cuentas de mano en cada parada y un recibo del día que puede confirmar o reclamar.',
     items: [],
     role: 'conductor',
   },
   {
     icon: LayoutDashboard,
     kicker: 'ASOCIACIÓN',
-    title: 'Cerrar el día con la foto completa.',
+    title: 'Saber qué pasó en la ruta.',
     copy:
-      'Un cierre con dos vistas —lo que pasó y lo que se acreditó— que detecta lo que llegó tarde. Reabrirlo exige un motivo, por escrito.',
+      'La operación del día sin reconstruirla de planillas: unidades, efectivo declarado y saldos por confirmar.',
     items: [],
     role: 'asociacion',
   },

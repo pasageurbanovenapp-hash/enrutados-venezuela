@@ -1,5 +1,3 @@
-import { CONTACT_EMAIL } from './contact';
-
 export interface Faq {
   question: string;
   answer: string;
@@ -14,17 +12,17 @@ export const faqs: Faq[] = [
   {
     question: '¿Esto elimina el pago en efectivo?',
     answer:
-      'No. Enrutados no parte de esa promesa. El piloto puede convivir con las formas de pago que ya usa cada asociación; la prioridad es registrar y validar mejor el viaje.',
+      'No. El piloto convive con el efectivo que ya se usa en la ruta. El objetivo es dejar constancia de lo declarado, no prohibirlo.',
   },
   {
-    question: '¿El dinero pasa por Enrutados?',
+    question: '¿Necesito tener cuenta bancaria para pagar?',
     answer:
-      'No. Recargas y pasajes van a la cuenta de la asociación; el pago móvil directo al chofer, a la suya; el efectivo se entrega de mano a mano. Nada pasa por cuentas de la plataforma: Enrutados deja constancia; no custodia dinero.',
+      'Para recargar saldo se usa Pago Móvil a la asociación. Si pagas en efectivo no necesitas ninguna, y quien no tiene la app paga de mano a mano.',
   },
   {
-    question: '¿Y si el pasajero paga por pago móvil directo al chofer?',
+    question: '¿Qué pasa si el monto declarado no coincide con el banco?',
     answer:
-      'También queda registrado como declaración: el pasajero la hace con la referencia de su comprobante y el chofer la revisa al cerrar su día — confirma lo que reconoce en su banco o la rechaza con motivo. El sistema no valida el pago: da constancia de lo que cada parte declaró. La verdad la tiene el banco del chofer.',
+      'La app muestra los dos montos y no los une. El chofer revisa su banco al cerrar el día y confirma lo que reconoce o lo rechaza con motivo.',
   },
   {
     question: '¿Necesito un teléfono especial o internet perfecto?',
@@ -40,10 +38,5 @@ export const faqs: Faq[] = [
     question: '¿Y si un dato no se pudo verificar?',
     answer:
       'El sistema lo declara «no verificado» y muestra el hueco. Jamás presenta un dato faltante como cero, ni como si estuviera bien. Preferimos un vacío honesto que una cifra bonita.',
-  },
-  {
-    question: '¿Cómo conversamos sobre un piloto?',
-    answer:
-      `Escríbenos desde el formulario o directamente a ${CONTACT_EMAIL}. Cuéntanos tu ciudad, la ruta y cómo trabajan hoy. Te responderemos para coordinar una conversación sin compromiso.`,
   },
 ];

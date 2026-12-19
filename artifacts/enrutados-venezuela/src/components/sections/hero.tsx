@@ -80,9 +80,9 @@ export function Hero() {
             Que moverse sea más <em>claro.</em>
           </h1>
           <p className="hero-lede">
-            Enrutados deja por escrito lo que pasa de palabra: pasajero,
-            chofer y asociación pueden consultarlo y reclamar con motivo. El
-            dinero nunca pasa por nosotros.
+            Enrutados deja registro de cada viaje en el transporte público:
+            pasajero, chofer y asociación lo consultan y pueden reclamar.
+            El dinero nunca pasa por nosotros.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#piloto" data-testid="button-hero-pilot" onClick={handlePilotClick}>

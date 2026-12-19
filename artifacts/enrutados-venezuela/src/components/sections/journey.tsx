@@ -27,6 +27,11 @@ const MOMENTS: JourneyEvent[] = [
   },
   {
     time: '03',
+    label: 'PAGO MÓVIL DIRECTO',
+    text: 'El pasajero declara la referencia y el chofer la revisa al cerrar su día. El registro conserva lo que declaró cada parte.',
+  },
+  {
+    time: '04',
     label: 'CIERRE Y RECIBO',
     text: 'El chofer recibe su recibo del día. Si no le cuadra, reclama con motivo y el recibo se reabre.',
   },

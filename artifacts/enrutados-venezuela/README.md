@@ -94,8 +94,14 @@ artifacts/enrutados-venezuela/
 
 ### Orden de las secciones
 
-Hero, ProofBand, Problem, ChapterBreak, Audiences, Ecosystem, Journey,
-HowItWorks, Operations, Honesty, FaqSection, Contact.
+Orden montado en `landing-page.tsx`:
+
+Hero, ProofBand, Problem, ChapterBreak, Audiences, Ecosystem, **BusCityStory**
+(que monta, en este orden interno: HowItWorks → Journey), Operations, Honesty,
+FaqSection, Contact.
+
+Los cometidos narrativos de cada bloque están reconciliados en la constitución,
+§13 (decisión D10).
 
 Se define en `src/features/landing/landing-page.tsx`.
 

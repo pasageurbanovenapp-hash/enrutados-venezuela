@@ -1,4 +1,4 @@
-import { Activity, ClipboardList, Route, TicketCheck, Wifi } from 'lucide-react';
+import { Activity, ClipboardList, MapPin, Route, TicketCheck } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Operations — Cabina de Operación
@@ -75,23 +75,23 @@ export function Operations() {
             />
 
             <CapabilityRow
-              icon={Wifi}
-              title="Sincronización offline"
-              text="Los viajes se registran localmente y se sincronizan al recuperar señal, sin duplicar ni perder uno."
+              icon={MapPin}
+              title="Flota y operación del día"
+              text="Unidades en el mapa y actividad del turno en una sola vista."
             />
 
             <CapabilityRow
               icon={ClipboardList}
-              title="Cierre con dos vistas"
-              text="Lo que ocurrió ese día y lo que se acreditó ese día, con verificación de coherencia entre ambas."
+              title="Cuadre de la asociación"
+              text="Lo que ocurrió ese día frente a lo que se acreditó. Si llega algo tarde, el sistema lo muestra."
             />
           </ul>
         </div>
 
         <div className="how-it-works__note reveal">
           <p>
-            El detalle de los registros, el efectivo declarado y el recibo del
-            chofer está en «Cada viaje deja registro».
+            La cabina registra la actividad del turno. No reemplaza la
+            revisión de la asociación ni certifica pagos bancarios.
           </p>
         </div>
       </div>

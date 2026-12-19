@@ -26,6 +26,7 @@
 | D7 | Actualización documental de esta constitución (encabezado, §8, §13 y este registro) | **Aprobada formalmente** | 2026-10-16 | Registro documental inicial de la propuesta: 2026-10-15; aprobación formal por el responsable del proyecto: 2026-10-16 | Encabezado, §8, §13 |
 | D8 | Elevación del dial `MOTION_INTENSITY` de 3 a 4: se permite coreografía de escena atada al scroll vertical (traducción lateral obediente; el scroll jamás se secuestra). Los bucles decorativos siguen prohibidos y cada movimiento sigue justificándose en una frase | **Aprobada formalmente** | 2026-11-30 | Aprobación en conversación de trabajo; constancia en esta reconciliación | §3 |
 | D9 | Paleta del hero híbrido: adoptar **Asfalto cálido** (fondo y superficies cálidas, acción naranja, cyan como marca y énfasis). Cobalto vivo queda como segunda opción. | **Aprobada y aplicada a la landing** | 2026-12-17 | Aprobación en conversación de trabajo (2026-12-17); tokens, capturas y comparativa en `prototipos/hero-hibrido/paletas/` | §2, §4, `artifacts/enrutados-venezuela` y `prototipos/hero-hibrido` |
+| D10 | Reconciliación de cometidos de `how-it-works`, `journey` y `operations` con la composición montada en `BusCityStory`: la escena presenta primero la experiencia del pasajero (`how-it-works`) y luego la evidencia que queda (`journey`), seguida del control de la asociación (`operations`). No cambia el orden de montaje ni fusiona bloques; se corrigen los cometidos documentados y el copy fronterizo | **Aprobada formalmente** | 2026-12-19 | Aprobación en conversación de trabajo («vamos por tu recomenacion»), rama `experimento/footer-reveal` | §13, `README.md` de la landing y copy de secciones |
 
 Cada columna acredita una cosa distinta. **«Fecha de aprobación»** es la fecha del
 acuerdo; figura como «No registrada» o «Pendiente» cuando el repositorio no la
@@ -447,9 +448,9 @@ reordenar bloques.
 | 4 | `chapter-break` | Transición cinematográfica entre `problem` y `audiences`. **No es una sección de contenido independiente.** |
 | 5 | `audiences` | Argumenta el valor para pasajeros, conductores/colectores y asociaciones. |
 | 6 | `ecosystem` | Demuestra visualmente las experiencias del producto, diferenciando capacidades reales, ilustrativas, futuras y pendientes de validación. |
-| 7 | `journey` | Presenta la experiencia y el recorrido del usuario. |
-| 8 | `how-it-works` | Explica el mecanismo de funcionamiento del sistema. |
-| 9 | `operations` | Presenta la visibilidad y las capacidades operativas disponibles. |
+| 7 (primero en escena) | `how-it-works` | **Experiencia cotidiana del pasajero**: recargar, presentar y validar (primer panel de `BusCityStory`, D10). |
+| 8 (segundo en escena) | `journey` | **Evidencia que deja cada viaje**: registro digital, efectivo declarado, pago directo declarado y recibo reclamable (segundo panel de `BusCityStory`, D10). |
+| 9 | `operations` | **Visibilidad y control para la asociación**: cabina operativa, flota y cuadre del turno (no remite hacia atrás a `journey`). |
 | 10 | `honesty` | Comunica el estado real del producto, sus límites y lo que todavía no está validado. |
 | 11 | `faq-section` | Responde objeciones y preguntas. |
 | 12 | `contact` | Propone la siguiente acción. |
@@ -458,8 +459,9 @@ reordenar bloques.
 
 - **`audiences` ≠ `ecosystem`.** Uno argumenta el valor; el otro demuestra el
   producto. No se fusionan.
-- **`journey` ≠ `how-it-works`.** Uno cuenta la experiencia; el otro, el mecanismo
-  que la hace posible. No se fusionan.
+- **`how-it-works` ≠ `journey`.** Uno cuenta la experiencia del pasajero (qué
+  hace); el otro, la evidencia que queda registrada (qué queda). Permanecen
+  separados y en ese orden dentro de `BusCityStory` (D10).
 - **`proof-band` se conserva.** Es el puente entre la promesa del `hero` y la
   realidad humana del transporte; no se retira.
 - **`chapter-break` no es contenido.** Es la transición entre `problem` y
