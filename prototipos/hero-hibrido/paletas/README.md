@@ -1,7 +1,9 @@
 # Paleta del hero híbrido
 
-Fecha: 2026-12-17. **Estado: Asfalto cálido aprobada y aplicada a la landing y
-al prototipo.** **Cobalto vivo queda como segunda opción.**
+Fecha: 2026-12-17. **Estado (actualizado 2026-12-19): Cobalto vivo es la paleta
+vigente aplicada a la landing (decisión D11).** Asfalto cálido (D9) quedó como
+antecedente histórico; los tokens de Cobalto son los de la tabla de abajo, con
+`--surface-light: #f4f7ff` para el formulario.
 
 ## Decisión (2026-12-17)
 

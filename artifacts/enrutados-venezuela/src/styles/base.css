@@ -8,8 +8,8 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at top left, rgba(34, 211, 238, 0.07), transparent 30%),
-    radial-gradient(circle at bottom right, rgba(255, 138, 60, 0.07), transparent 35%),
+    radial-gradient(circle at top left, rgba(56, 226, 255, 0.07), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255, 162, 74, 0.07), transparent 35%),
     var(--bg);
   color: var(--ink);
   font-family: 'DM Sans', sans-serif;

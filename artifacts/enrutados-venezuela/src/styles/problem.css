@@ -5,7 +5,7 @@
    o en móvil: la fila completa en reposo.
    ========================================================================== */
 
-.problem-section { background: rgba(36, 28, 22, 0.62); }
+.problem-section { background: rgba(22, 35, 95, 0.62); }
 
 /* ── Estado en reposo (también el estado final de la escena) ──────────── */
 .escena-problem__stage { position: relative; }
@@ -31,7 +31,7 @@
 .linea-rota__marca {
   position: absolute; top: -4px; width: 9px; height: 9px;
   transform: rotate(45deg);
-  border: 1px solid rgba(201, 185, 167, 0.28); border-radius: 2px;
+  border: 1px solid rgba(169, 182, 224, 0.28); border-radius: 2px;
   background: var(--bg); opacity: 1;
 }
 .linea-rota__marca--a { left: calc(33% + 7px); }
@@ -48,9 +48,9 @@
   background: rgba(255, 255, 255, 0.03);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
-.escena-problem__tarjeta--cyan { border-color: rgba(34, 211, 238, 0.2); }
-.escena-problem__tarjeta--orange { border-color: rgba(255, 138, 60, 0.2); }
-.escena-problem__tarjeta--gris { border-color: rgba(201, 185, 167, 0.2); }
+.escena-problem__tarjeta--cyan { border-color: rgba(56, 226, 255, 0.2); }
+.escena-problem__tarjeta--orange { border-color: rgba(255, 162, 74, 0.2); }
+.escena-problem__tarjeta--gris { border-color: rgba(169, 182, 224, 0.2); }
 .escena-problem__tarjeta-kicker {
   display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
   font: 700 var(--fs-label) 'Space Mono', monospace;
@@ -68,15 +68,15 @@
   display: grid; gap: 10px; flex: 1;
 }
 .escena-problem__tarjeta li { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.45; }
-.escena-problem__tarjeta--cyan li { padding-left: 14px; border-left: 2px solid rgba(34, 211, 238, 0.2); }
-.escena-problem__tarjeta--gris li { padding-left: 14px; border-left: 2px solid rgba(201, 185, 167, 0.2); }
+.escena-problem__tarjeta--cyan li { padding-left: 14px; border-left: 2px solid rgba(56, 226, 255, 0.2); }
+.escena-problem__tarjeta--gris li { padding-left: 14px; border-left: 2px solid rgba(169, 182, 224, 0.2); }
 .escena-problem__tarjeta--orange li {
   font-family: 'Space Mono', monospace; font-size: 0.85rem; letter-spacing: 0.02em;
 }
 .escena-problem__tarjeta-nota {
   margin: 16px 0 0;
   font: 400 0.62rem 'Space Mono', monospace; letter-spacing: 0.1em;
-  text-transform: uppercase; color: rgba(201, 185, 167, 0.35);
+  text-transform: uppercase; color: rgba(169, 182, 224, 0.35);
 }
 
 /* Cierre. */
@@ -84,13 +84,13 @@
 .escena-problem__cierre-label {
   margin: 0 0 8px;
   font: 400 0.7rem 'Space Mono', monospace; letter-spacing: 0.16em;
-  text-transform: uppercase; color: rgba(201, 185, 167, 0.45);
+  text-transform: uppercase; color: rgba(169, 182, 224, 0.45);
 }
 .escena-problem__cierre-texto {
   margin: 0; font-size: 1.15rem; font-weight: 600;
   letter-spacing: -0.02em; line-height: 1.4; color: var(--ink-soft);
 }
-.escena-problem__cierre-texto span { color: rgba(201, 185, 167, 0.5); font-weight: 400; }
+.escena-problem__cierre-texto span { color: rgba(169, 182, 224, 0.5); font-weight: 400; }
 
 /* ── Escena activa (JS + escritorio + movimiento permitido) ───────────── */
 .escena-problem.escena-on { height: 320vh; }

@@ -8,42 +8,42 @@
 }
 
 :root {
-  /* Fondo principal - asfalto cálido muy oscuro */
-  --bg: #13100d;
-  --bg-soft: #1c1712;
+  /* Fondo principal - cobalto vivo muy oscuro (D11) */
+  --bg: #0a1138;
+  --bg-soft: #101a52;
 
   /* Superficies y paneles */
-  --panel: rgba(28, 23, 18, 0.84);
-  --panel-strong: #2e241c;
-  --panel-alt: rgba(36, 28, 22, 0.92);
-  --surface: #241c16;
-  --surface-soft: #2e241c;
-  --surface-light: #f5ecdf;
+  --panel: rgba(16, 26, 82, 0.84);
+  --panel-strong: color-mix(in srgb, var(--surface) 88%, var(--ink));
+  --panel-alt: rgba(22, 35, 95, 0.92);
+  --surface: #16235f;
+  --surface-soft: color-mix(in srgb, var(--surface) 88%, var(--ink));
+  --surface-light: #f4f7ff;
 
   /* Texto */
-  --ink: #fff8ef;
-  --ink-soft: #c9b9a7;
-  --ink-on-image: #efe5d8;
+  --ink: #f4f7ff;
+  --ink-soft: #a9b6e0;
+  --ink-on-image: #dbe4ff;
 
-  /* Primario - Cyan (movilidad digital) */
-  --cyan: #22d3ee;
+  /* Primario - Cyan (marca y enfasis) */
+  --cyan: #38e2ff;
   --cyan-strong: #0ea5e9;
-  --cyan-soft: rgba(34, 211, 238, 0.12);
+  --cyan-soft: rgba(56, 226, 255, 0.12);
 
-  /* Acción y calle - Orange */
-  --orange: #ff8a3c;
-  --orange-strong: #ff7a26;
-  --orange-soft: rgba(255, 138, 60, 0.12);
-  --action: #ff9a4f;
-  --action-strong: #ff7a26;
+  /* Accion y calle - Orange (accion primaria y foco, D9/D11) */
+  --orange: #ffa24a;
+  --orange-strong: #ff8a2e;
+  --orange-soft: rgba(255, 162, 74, 0.12);
+  --action: #ffb463;
+  --action-strong: #ff8a2e;
 
-  /* Terciario - Violet (tecnología/producto) - reducir protagonismo */
+  /* Terciario - Violet (tecnologia/producto) - reducir protagonismo */
   --violet: #8b5cf6;
   --violet-soft: rgba(139, 92, 246, 0.08);
 
   /* Elementos de UI */
-  --line: rgba(241, 226, 207, 0.16);
-  --shadow: rgba(5, 3, 2, 0.5);
+  --line: rgba(166, 185, 230, 0.2);
+  --shadow: rgba(4, 8, 28, 0.5);
 
   /* Colores adicionales para consistencia */
   --success: #34d399;

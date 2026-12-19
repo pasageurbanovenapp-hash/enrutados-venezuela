@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .journey {
-  background: rgba(28, 23, 18, 0.72);
+  background: rgba(16, 26, 82, 0.72);
 }
 
 /* ── Stage (contenedor de la línea + momentos) ──────────────────────── */
@@ -91,7 +91,7 @@
   background: var(--cyan);
   box-shadow:
     inset 0 0 0 2px var(--cyan),
-    0 0 14px rgba(34, 211, 238, 0.45);
+    0 0 14px rgba(56, 226, 255, 0.45);
 }
 
 /* ── Cuerpo del momento ──────────────────────────────────────────────── */
@@ -140,7 +140,7 @@
   gap: 8px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(34, 211, 238, 0.1);
+  background: rgba(56, 226, 255, 0.1);
   color: var(--cyan);
   font: 700 var(--fs-label) 'Space Mono', monospace;
   letter-spacing: 0.14em;
@@ -152,7 +152,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+  box-shadow: 0 0 8px rgba(56, 226, 255, 0.7);
   animation: journey-pulse 2400ms ease-in-out infinite;
 }
 

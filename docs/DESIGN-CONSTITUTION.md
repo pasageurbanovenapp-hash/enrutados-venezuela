@@ -4,8 +4,8 @@
 > asistente o una línea de código contradice este documento, gana este documento.
 >
 > **Estado:** vigente. **Alcance:** `artifacts/enrutados-venezuela`.
-> **Última revisión:** Fase 1 del plan de modernización; D9 de paleta aplicada a
-> la landing (2026-12-17).
+> **Última revisión:** Fase 1 del plan de modernización; D10 (cometidos
+> narrativos) y D11 (paleta Cobalto vivo) registradas (2026-12-19).
 
 > **Actualización documental aprobada formalmente — 2026-10-16.**
 > Registra por escrito las decisiones aprobadas por el responsable del proyecto
@@ -25,8 +25,9 @@
 | D6 | Estructura de nueve secciones: fusionar `audiences` con `ecosystem`, fusionar `journey` con `how-it-works` y retirar `proof-band` | **Propuesta histórica descartada; no aprobada** | No aplica: no hay aprobación | Registro del archivo de propuesta: 2026-10-15 | `paquete-reconciliacion-enrutados/03-docs-propuestas/PROPUESTA-estructura-nueve-secciones.md` |
 | D7 | Actualización documental de esta constitución (encabezado, §8, §13 y este registro) | **Aprobada formalmente** | 2026-10-16 | Registro documental inicial de la propuesta: 2026-10-15; aprobación formal por el responsable del proyecto: 2026-10-16 | Encabezado, §8, §13 |
 | D8 | Elevación del dial `MOTION_INTENSITY` de 3 a 4: se permite coreografía de escena atada al scroll vertical (traducción lateral obediente; el scroll jamás se secuestra). Los bucles decorativos siguen prohibidos y cada movimiento sigue justificándose en una frase | **Aprobada formalmente** | 2026-11-30 | Aprobación en conversación de trabajo; constancia en esta reconciliación | §3 |
-| D9 | Paleta del hero híbrido: adoptar **Asfalto cálido** (fondo y superficies cálidas, acción naranja, cyan como marca y énfasis). Cobalto vivo queda como segunda opción. | **Aprobada y aplicada a la landing** | 2026-12-17 | Aprobación en conversación de trabajo (2026-12-17); tokens, capturas y comparativa en `prototipos/hero-hibrido/paletas/` | §2, §4, `artifacts/enrutados-venezuela` y `prototipos/hero-hibrido` |
+| D9 | Paleta del hero híbrido: adoptar **Asfalto cálido** (fondo y superficies cálidas, acción naranja, cyan como marca y énfasis). Cobalto vivo queda como segunda opción. | **Sustituida por D11** (aplicada del 2026-12-17 al 2026-12-19) | 2026-12-17 | Aprobación en conversación de trabajo (2026-12-17); tokens, capturas y comparativa en `prototipos/hero-hibrido/paletas/` | §2, §4, `artifacts/enrutados-venezuela` y `prototipos/hero-hibrido` |
 | D10 | Reconciliación de cometidos de `how-it-works`, `journey` y `operations` con la composición montada en `BusCityStory`: la escena presenta primero la experiencia del pasajero (`how-it-works`) y luego la evidencia que queda (`journey`), seguida del control de la asociación (`operations`). No cambia el orden de montaje ni fusiona bloques; se corrigen los cometidos documentados y el copy fronterizo | **Aprobada formalmente** | 2026-12-19 | Aprobación en conversación de trabajo («vamos por tu recomenacion»), rama `experimento/footer-reveal` | §13, `README.md` de la landing y copy de secciones |
+| D11 | Paleta vigente: adoptar **Cobalto vivo** (segunda opción documentada en D9), sustituyendo a Asfalto cálido. Fondo y superficies azules del cobalto (`--bg: #0a1138`), acción primaria naranja (`--action` / `--action-strong`), cyan (`#38e2ff`) como marca y énfasis | **Aprobada formalmente** | 2026-12-19 | Aprobación explícita del responsable en conversación de trabajo (2026-12-19), rama `experimento/footer-reveal`; valores de `prototipos/hero-hibrido/paletas/README.md` | §2, §4, `artifacts/enrutados-venezuela` (tokens, estilos, escena bus-city, `theme-color` y tarjeta social) |
 
 Cada columna acredita una cosa distinta. **«Fecha de aprobación»** es la fecha del
 acuerdo; figura como «No registrada» o «Pendiente» cuando el repositorio no la
@@ -79,7 +80,7 @@ día. Esa realidad pesa más que cualquier preferencia estética:
 - La arquitectura de información: orden de secciones, anclas (`#piloto`,
   `#como-funciona`, `#inicio`, etc.).
 - Los `data-testid` existentes (hay analítica y pruebas que dependen de ellos).
-- Los colores de marca: cyan, naranja y el asfalto cálido de fondo.
+- Los colores de marca: cyan, naranja y el cobalto vivo de fondo.
 - Las dos tipografías: DM Sans y Space Mono.
 - El principio editorial de honestidad.
 
@@ -124,19 +125,20 @@ el único origen de color y medida.
 
 | Token | Valor | Rol | Regla de uso |
 |---|---|---|---|
-| `--bg` | `#13100d` | Fondo principal | Base de toda la página |
-| `--bg-soft` | `#1c1712` | Fondo alterno | Solo para diferenciar bloques |
-| `--panel` | `rgba(28,23,18,.84)` | Superficies | Paneles sobre fondo |
-| `--surface-light` | `#f5ecdf` | Superficie clara | Formulario de contacto y piezas claras; no es texto |
-| `--ink` | `#fff8ef` | Texto principal | Títulos y texto de lectura |
-| `--ink-soft` | `#c9b9a7` | Texto secundario | Cuerpo y apoyos. Nunca para títulos |
-| `--ink-on-image` | `#efe5d8` | Texto sobre foto | Entradilla y roles sobre el hero, solo con velo oscuro |
-| `--cyan` | `#22d3ee` | **Marca y énfasis** | Enlaces, etiquetas, Línea de Ruta y énfasis de marca |
-| `--orange` | `#ff8a3c` | **Marca, calle y foco** | Símbolo, foco visible, actores y señales de calle |
-| `--action` | `#ff9a4f` | **Acción primaria** | Extremo claro del relleno de los botones primarios |
-| `--action-strong` | `#ff7a26` | **Acción primaria** | Extremo oscuro del relleno de los botones primarios |
+| `--bg` | `#0a1138` | Fondo principal | Base de toda la página (Cobalto vivo, D11) |
+| `--bg-soft` | `#101a52` | Fondo alterno | Solo para diferenciar bloques |
+| `--panel` | `rgba(16,26,82,.84)` | Superficies | Paneles sobre fondo |
+| `--surface` | `#16235f` | Superficie | Tarjetas y piezas sobre el fondo |
+| `--surface-light` | `#f4f7ff` | Superficie clara | Formulario de contacto y piezas claras; no es texto |
+| `--ink` | `#f4f7ff` | Texto principal | Títulos y texto de lectura |
+| `--ink-soft` | `#a9b6e0` | Texto secundario | Cuerpo y apoyos. Nunca para títulos |
+| `--ink-on-image` | `#dbe4ff` | Texto sobre foto | Entradilla y roles sobre el hero, solo con velo oscuro |
+| `--cyan` | `#38e2ff` | **Marca y énfasis** | Enlaces, etiquetas, Línea de Ruta y énfasis de marca |
+| `--orange` | `#ffa24a` | **Marca, calle y foco** | Símbolo, foco visible, actores y señales de calle |
+| `--action` | `#ffb463` | **Acción primaria** | Extremo claro del relleno de los botones primarios |
+| `--action-strong` | `#ff8a2e` | **Acción primaria** | Extremo oscuro del relleno de los botones primarios |
 | `--violet` | `#8b5cf6` | Tecnología | **Uso reducido.** No compite con el cyan |
-| `--line` | `rgba(241,226,207,.16)` | Bordes y separadores | Un solo grosor en todo el sitio |
+| `--line` | `rgba(166,185,230,.2)` | Bordes y separadores | Un solo grosor en todo el sitio |
 | `--success` `--warning` `--error` | | Estados | Solo con significado real, jamás decorativos |
 
 ### Reglas de color
@@ -144,9 +146,10 @@ el único origen de color y medida.
 1. **Un solo relleno de acción.** Los botones primarios se rellenan con naranja
    (`--action`). El cyan queda para la marca, los enlaces, las etiquetas y la
    Línea de Ruta; no compite como relleno de una acción principal.
-2. **Los neutros de la interfaz son cálidos.** Fondos, paneles y bordes usan la
-   familia del asfalto; no se mezclan grises azulados con grises cálidos. Las
-   maquetas ilustrativas conservan su lenguaje de producto.
+2. **Los neutros de la interfaz son los del cobalto vivo.** Fondos, paneles y
+   bordes usan la familia azul del cobalto; no se mezclan superficies cálidas
+   del antiguo asfalto ni grises verdosos. Las maquetas ilustrativas conservan
+   su lenguaje de producto.
 3. **Nada de negro puro (`#000000`)** ni de blanco puro en bloques grandes.
 4. **Nada de brillos exteriores** (`box-shadow` de color difuso) como decoración.
    Los bordes internos y las sombras tintadas son el recurso correcto.
@@ -611,7 +614,7 @@ lista.
 
 | Hallazgo | Ubicación | Acción |
 |---|---|---|
-| La tarjeta social usa una paleta antigua (crema, menta y morado) | `public/social-card.svg` | **Resuelta en la migración de paleta (2026-12-17).** Rediseñada en Asfalto cálido y PNG regenerado |
+| La tarjeta social usa una paleta antigua (crema, menta y morado) | `public/social-card.svg` | **Resuelta.** Actualizada a Cobalto vivo con D11 (2026-12-19) y PNG regenerado con las tipografías del proyecto |
 | Imagen del hero: 1809 kB en PNG | **Optimizada.** AVIF de 83 kB y WebP de 138 kB en escritorio; 30 y 48 kB en móvil. El artefacto de despliegue pasa de 2.81 a 1.04 MB |
 | Las tipografías pesan 68.5 kB por visita (subconjunto latino) | `src/assets/fonts/` | Los grosores 500 y 600 se usan 3 y 2 veces. Mapearlos a 400 y 700 ahorraría peso en la fase de tipografía |
 | La página 404 es un resto en inglés y en tema claro, con clases Tailwind de otro sistema | `src/pages/not-found.tsx` | Restilizar o retirar el enrutador. Casi inalcanzable en producción |

@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .ecosystem {
-  background: rgba(28, 23, 18, 0.88);
+  background: rgba(16, 26, 82, 0.88);
 }
 
 .ecosystem__grid {
@@ -72,8 +72,8 @@
 }
 
 .ecosystem-tab[data-active='true'][data-role='pasajero'] {
-  border-color: rgba(34, 211, 238, 0.45);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.2), var(--route-glow-soft);
+  border-color: rgba(56, 226, 255, 0.45);
+  box-shadow: 0 0 0 1px rgba(56, 226, 255, 0.2), var(--route-glow-soft);
 }
 
 .ecosystem-tab[data-active='true'][data-role='conductor'] {
@@ -144,7 +144,7 @@
 }
 
 .ecosystem-tab[data-active='true'][data-role='pasajero'] .ecosystem-tab__badge {
-  background: rgba(34, 211, 238, 0.14);
+  background: rgba(56, 226, 255, 0.14);
   color: var(--cyan);
 }
 
@@ -211,7 +211,7 @@
 }
 
 .ecosystem-phone[data-role='pasajero'] .ecosystem-phone__glow {
-  background: rgba(34, 211, 238, 0.35);
+  background: rgba(56, 226, 255, 0.35);
 }
 
 .ecosystem-phone[data-role='conductor'] .ecosystem-phone__glow {
@@ -229,7 +229,7 @@
   border-radius: 46px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: var(--surface);
-  box-shadow: 0 50px 90px -24px rgba(5, 3, 2, 0.75);
+  box-shadow: 0 50px 90px -24px rgba(4, 8, 28, 0.75);
 }
 
 .ecosystem-phone__screen {

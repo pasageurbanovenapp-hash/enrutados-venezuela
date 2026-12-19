@@ -2,7 +2,7 @@
    Pie de pagina.
    ========================================================================== */
 
-.footer { padding: 72px 0 34px; background: rgba(23,19,15,0.92); color: var(--ink-soft); overflow: hidden; }
+.footer { padding: 72px 0 34px; background: rgba(10,17,56,0.92); color: var(--ink-soft); overflow: hidden; }
 
 /* Cierre tipográfico: se descubre de abajo hacia arriba al entrar al footer. */
 .footer-reveal-wrap { margin-bottom: clamp(36px, 6vw, 72px); }

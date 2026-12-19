@@ -185,7 +185,7 @@
   width: 300px;
   height: 300px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.04), transparent 60%);
+  background: radial-gradient(circle, rgba(56, 226, 255, 0.04), transparent 60%);
   transform: translateX(-10%);
   pointer-events: none;
   opacity: 0;
@@ -259,7 +259,7 @@
   width: 300px;
   height: 300px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.04), transparent 60%);
+  background: radial-gradient(circle, rgba(56, 226, 255, 0.04), transparent 60%);
   transform: translateX(-10%);
   pointer-events: none;
 }
@@ -327,9 +327,9 @@
 .button-primary {
   background: linear-gradient(135deg, var(--action), var(--action-strong));
   color: var(--bg);
-  box-shadow: 0 14px 30px rgba(255, 122, 38, 0.28);
+  box-shadow: 0 14px 30px rgba(255, 138, 46, 0.28);
 }
-.button-primary:hover { box-shadow: 0 18px 34px rgba(255, 122, 38, 0.34); }
+.button-primary:hover { box-shadow: 0 18px 34px rgba(255, 138, 46, 0.34); }
 .button-quiet { border-color: var(--line); background: rgba(255,255,255,0.03); color: var(--ink); }
 .button-quiet:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); }
 .hero-proof {
