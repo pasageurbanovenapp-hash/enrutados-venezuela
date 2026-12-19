@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 import { Brand } from '@/components/layout/brand';
+import { CONTACT_EMAIL, LEGAL_PRIVACY_URL, LEGAL_TERMS_URL, RIF_NUMBER } from '@/data/contact';
 
 export function Footer() {
   const revealWrapRef = useRef<HTMLDivElement>(null);
@@ -57,7 +58,10 @@ export function Footer() {
 
       <div className="wrap footer-row">
         <Brand />
-        <span>Prototipo venezolano para movernos mejor.</span>
+        <div className="footer-identity">
+          <span>Prototipo venezolano para movernos mejor.</span>
+          <span>RIF {RIF_NUMBER}</span>
+        </div>
         <div className="footer-links">
           <a href="#inicio" data-testid="link-footer-home">
             Inicio
@@ -65,7 +69,13 @@ export function Footer() {
           <a href="#preguntas" data-testid="link-footer-faq">
             Preguntas frecuentes
           </a>
-          <a href="mailto:pilotos@enrutados.ve" data-testid="link-footer-contact">
+          <a href={LEGAL_PRIVACY_URL} target="_blank" rel="noreferrer" data-testid="link-footer-privacy">
+            Privacidad
+          </a>
+          <a href={LEGAL_TERMS_URL} target="_blank" rel="noreferrer" data-testid="link-footer-terms">
+            Términos
+          </a>
+          <a href={`mailto:${CONTACT_EMAIL}`} data-testid="link-footer-contact">
             Contacto
           </a>
         </div>

@@ -15,6 +15,28 @@ export const CONTACT_EMAIL = 'urbanpassage.mvp2025@gmail.com';
  */
 export const CONTACT_WHATSAPP_NUMBER = '584144719804';
 
+/* ── Identificación fiscal y documentos legales ────────────────────────── */
+
+/**
+ * RIF del responsable, visible en publicidad digital (Providencia
+ * SNAT/2026/00080, G.O. 43.435). CANDIDATO calculado desde la cédula del
+ * responsable con el algoritmo del SENIAT (V-16502533 → verificador 4):
+ * EL RESPONSABLE DEBE CONFIRMARLO contra su documento antes de publicar.
+ * Un RIF equivocado es peor que ninguno.
+ */
+export const RIF_NUMBER = 'V-16502533-0';
+
+/**
+ * Documentos legales canónicos (.docx en el repo principal). Destino
+ * provisional — la publicación definitiva se decide con la migración del
+ * dominio y la landing (filas 6.40/6.41 del repo principal).
+ */
+const LEGAL_DOCS_BASE =
+  'https://github.com/erikayakelin26092000-rgb/Venezuela-en-Ruta-2026/blob/Server-V5.0B/docs/legales/Politicas%20de%20Privacidad%20Enrutados';
+
+export const LEGAL_PRIVACY_URL = `${LEGAL_DOCS_BASE}/Enrutados_Politica_Privacidad.docx`;
+export const LEGAL_TERMS_URL = `${LEGAL_DOCS_BASE}/Enrutados_Terminos_Condiciones.docx`;
+
 /* ── Mensajes pre-armados ─────────────────────────────────────────────── */
 
 export const EMAIL_SUBJECT = 'Quiero conversar sobre un piloto';

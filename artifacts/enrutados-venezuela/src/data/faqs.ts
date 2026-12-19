@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from './contact';
+
 export interface Faq {
   question: string;
   answer: string;
@@ -17,7 +19,12 @@ export const faqs: Faq[] = [
   {
     question: '¿El dinero pasa por Enrutados?',
     answer:
-      'No. Ni las recargas, ni los pasajes, ni el efectivo pasan por cuentas de la plataforma: van directo a la cuenta de la asociación. Enrutados deja constancia; no custodia dinero.',
+      'No. Recargas y pasajes van a la cuenta de la asociación; el pago móvil directo al chofer, a la suya; el efectivo se entrega de mano a mano. Nada pasa por cuentas de la plataforma: Enrutados deja constancia; no custodia dinero.',
+  },
+  {
+    question: '¿Y si el pasajero paga por pago móvil directo al chofer?',
+    answer:
+      'También queda registrado como declaración: el pasajero la hace con la referencia de su comprobante y el chofer la revisa al cerrar su día — confirma lo que reconoce en su banco o la rechaza con motivo. El sistema no valida el pago: da constancia de lo que cada parte declaró. La verdad la tiene el banco del chofer.',
   },
   {
     question: '¿Necesito un teléfono especial o internet perfecto?',
@@ -37,6 +44,6 @@ export const faqs: Faq[] = [
   {
     question: '¿Cómo conversamos sobre un piloto?',
     answer:
-      'Escríbenos desde el formulario o directamente a pilotos@enrutados.ve. Cuéntanos tu ciudad, la ruta y cómo trabajan hoy. Te responderemos para coordinar una conversación sin compromiso.',
+      `Escríbenos desde el formulario o directamente a ${CONTACT_EMAIL}. Cuéntanos tu ciudad, la ruta y cómo trabajan hoy. Te responderemos para coordinar una conversación sin compromiso.`,
   },
 ];

@@ -1,4 +1,4 @@
-import { Handshake, Route, TrendingUp, Wrench } from 'lucide-react';
+import { Handshake, Receipt, Route, TrendingUp, Wrench } from 'lucide-react';
 
 import { useScrollWords } from '@/hooks/use-scroll-words';
 
@@ -22,7 +22,12 @@ const POINTS: HonestyPoint[] = [
   {
     icon: TrendingUp,
     title: 'Sin custodia de dinero',
-    text: 'Recargas, pasajes y pago móvil van directo a la cuenta de la asociación. Nosotros lo registramos; no tocamos un bolívar.',
+    text: 'Recargas y pasajes van directo a la cuenta de la asociación; el pago móvil directo, a la del chofer. En ningún caso pasa por nosotros: lo registramos; no tocamos un bolívar.',
+  },
+  {
+    icon: Receipt,
+    title: 'El pago directo también queda escrito',
+    text: 'Cuando el pasajero paga por pago móvil directo al chofer, puede declararlo con la referencia de su comprobante. El chofer lo revisa al cerrar su día y confirma lo que reconoce en su banco — o lo rechaza con motivo. El sistema no valida el pago: da constancia de lo que cada parte declaró.',
   },
   {
     icon: Wrench,
