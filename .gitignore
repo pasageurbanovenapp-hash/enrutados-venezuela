@@ -4,6 +4,10 @@ dist/
 .kilo/
 UX-UI del Ecosistema/
 
+# Herramientas y tienda locales del entorno (pnpm aislado, no se versionan)
+.tools/
+.pnpm-store/
+
 # Los assets que se sirven desde public/ SIEMPRE se versionan: si no, el
 # despliegue saldria sin ellos. Aqui no se ignora nada de public/.
 #
