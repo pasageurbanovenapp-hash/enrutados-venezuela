@@ -16,13 +16,13 @@
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: 170px;
+  height: 140px;
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--bg) 92%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 58%, transparent) 45%,
+    color-mix(in srgb, var(--bg) 66%, transparent) 60%,
     color-mix(in srgb, var(--bg) 0%, transparent) 100%
   );
 }

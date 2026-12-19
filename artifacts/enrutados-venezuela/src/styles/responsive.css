@@ -23,22 +23,29 @@
   .hero[data-hero-state='initial'] .bus-image,
   .hero[data-hero-state='entering'] .bus-image {
     opacity: 1;
-    filter: brightness(.95);
+    filter: none !important;
     animation: none !important;
   }
-  .hero[data-hero-state='initial'] .bus-scene-overlay,
-  .hero[data-hero-state='entering'] .bus-scene-overlay {
-    background: transparent;
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero-copy { width: min(500px, 54%); }
+  .hero .bus-scene-overlay {
+    background: linear-gradient(90deg, transparent 0%, transparent 43%, color-mix(in srgb, var(--bg) 30%, transparent) 46%, color-mix(in srgb, var(--bg) 84%, transparent) 52%, color-mix(in srgb, var(--bg) 84%, transparent) 100%);
   }
 }
 @media (max-width: 900px) {
   .problem-grid, .honesty-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr; gap: 45px; }
   .hero { min-height: auto; padding-top: 145px; }
   .hero-grid { min-height: 520px; }
-  .hero-copy { width: min(600px, 68%); }
+  .hero-copy { width: min(420px, 58%); }
   .audience-grid { grid-template-columns: repeat(2, 1fr); }
   .audience-card:first-child { grid-column: span 2; min-height: 270px; }
   .honesty-grid { gap: 25px; }
+}
+@media (min-width: 681px) and (max-width: 900px) {
+  .hero .bus-scene-overlay {
+    background: linear-gradient(90deg, transparent 0%, transparent 36%, color-mix(in srgb, var(--bg) 35%, transparent) 40%, color-mix(in srgb, var(--bg) 86%, transparent) 47%, color-mix(in srgb, var(--bg) 86%, transparent) 100%);
+  }
 }
 @media (max-width: 680px) {
   .wrap { width: min(100% - 30px, 560px); }
@@ -50,21 +57,30 @@
   .nav-links a:hover { background: rgba(255,255,255,0.02); }
   .nav-links .nav-cta { justify-content: center; margin: 5px; padding: 12px; }
   .menu-toggle { display: grid; place-items: center; width: 40px; height: 40px; }
-  .hero { padding: 125px 0 75px; }
-  .hero-grid { min-height: 650px; padding-top: 24px; }
+  .hero { padding: 0 0 64px; min-height: 0; }
+  .hero-visual { position: relative; inset: auto; width: 100%; left: auto; }
+  .bus-scene { height: auto; aspect-ratio: 5 / 4; max-height: min(340px, 36svh); }
+  .bus-image { object-position: 38% center; }
+  .hero .bus-scene-overlay {
+    background: linear-gradient(180deg, transparent 58%, var(--bg) 100%);
+  }
+  .topbar::before { height: 105px; }
+  .hero-grid { min-height: 0; padding-top: 26px; }
   .hero-copy {
     width: 100%;
-    padding: 28px 22px;
+    margin-left: 0;
+    padding: 0;
     text-align: left;
-    background: rgba(16, 26, 82, 0.7);
+    background: none;
   }
+  .hero h1 { margin: 18px 0 16px; max-width: 100%; }
   .hero-copy .eyebrow,
   .hero-copy .hero-actions,
   .hero-copy .hero-proof { justify-content: flex-start; }
   .hero-copy .eyebrow::before { order: 0; }
   .hero-copy .hero-lede { margin-left: 0; }
   .hero-lede { font-size: var(--fs-base); }
-  .hero-actions { align-items: stretch; flex-direction: column; }
+  .hero-actions { align-items: stretch; flex-direction: column; gap: 12px; margin-top: 26px; }
   .button { width: 100%; }
   .hero-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero-proof div { min-width: 0; }
