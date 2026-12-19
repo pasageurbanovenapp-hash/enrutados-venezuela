@@ -4,8 +4,8 @@
 > asistente o una línea de código contradice este documento, gana este documento.
 >
 > **Estado:** vigente. **Alcance:** `artifacts/enrutados-venezuela`.
-> **Última revisión:** Fase 1 del plan de modernización; D10 (cometidos
-> narrativos) y D11 (paleta Cobalto vivo) registradas (2026-12-19).
+> **Última revisión:** Fase 1 del plan de modernización; decisiones D10 a D13
+> registradas (2026-12-19).
 
 > **Actualización documental aprobada formalmente — 2026-10-16.**
 > Registra por escrito las decisiones aprobadas por el responsable del proyecto
@@ -29,6 +29,7 @@
 | D10 | Reconciliación de cometidos de `how-it-works`, `journey` y `operations` con la composición montada en `BusCityStory`: la escena presenta primero la experiencia del pasajero (`how-it-works`) y luego la evidencia que queda (`journey`), seguida del control de la asociación (`operations`). No cambia el orden de montaje ni fusiona bloques; se corrigen los cometidos documentados y el copy fronterizo | **Aprobada formalmente** | 2026-12-19 | Aprobación en conversación de trabajo («vamos por tu recomenacion»), rama `experimento/footer-reveal` | §13, `README.md` de la landing y copy de secciones |
 | D11 | Paleta vigente: adoptar **Cobalto vivo** (segunda opción documentada en D9), sustituyendo a Asfalto cálido. Fondo y superficies azules del cobalto (`--bg: #0a1138`), acción primaria naranja (`--action` / `--action-strong`), cyan (`#38e2ff`) como marca y énfasis | **Aprobada formalmente** | 2026-12-19 | Aprobación explícita del responsable en conversación de trabajo (2026-12-19), rama `experimento/footer-reveal`; valores de `prototipos/hero-hibrido/paletas/README.md` | §2, §4, `artifacts/enrutados-venezuela` (tokens, estilos, escena bus-city, `theme-color` y tarjeta social) |
 | D12 | Precisión de cometido de `proof-band` en §13 (evidencia de madurez del producto) y ajuste de `ecosystem` por responsabilidad narrativa: deja de rotar solo, pasa a pestañas manuales con teclado y presenta una Línea de Ruta con las relaciones entre actores (pasajero paga, chofer valida/declara, asociación cuadra) | **Aprobada formalmente** | 2026-12-19 | Luz verde explícita del responsable en conversación de trabajo («Luz verde...»), rama `experimento/footer-reveal` | §13, `proof-band` (doc) y `ecosystem.tsx` / `ecosystem.css` |
+| D13 | Adoptar el símbolo de la propuesta de identidad como **favicon oficial**: placa cobalto con el símbolo vectorial, más `favicon.svg`, `favicon-32.png` y `apple-touch-icon.png`. El wordmark y la marca de cabecera no cambian con esta decisión | **Aprobada formalmente** | 2026-12-19 | Luz verde explícita del responsable en conversación de trabajo («me gusta lo que has traido. Luz verde»), rama `experimento/footer-reveal` | `public/favicon.svg`, `public/favicon-32.png`, `public/apple-touch-icon.png`, `index.html` |
 
 Cada columna acredita una cosa distinta. **«Fecha de aprobación»** es la fecha del
 acuerdo; figura como «No registrada» o «Pendiente» cuando el repositorio no la
