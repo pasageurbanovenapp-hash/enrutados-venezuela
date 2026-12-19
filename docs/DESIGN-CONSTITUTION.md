@@ -28,6 +28,7 @@
 | D9 | Paleta del hero híbrido: adoptar **Asfalto cálido** (fondo y superficies cálidas, acción naranja, cyan como marca y énfasis). Cobalto vivo queda como segunda opción. | **Sustituida por D11** (aplicada del 2026-12-17 al 2026-12-19) | 2026-12-17 | Aprobación en conversación de trabajo (2026-12-17); tokens, capturas y comparativa en `prototipos/hero-hibrido/paletas/` | §2, §4, `artifacts/enrutados-venezuela` y `prototipos/hero-hibrido` |
 | D10 | Reconciliación de cometidos de `how-it-works`, `journey` y `operations` con la composición montada en `BusCityStory`: la escena presenta primero la experiencia del pasajero (`how-it-works`) y luego la evidencia que queda (`journey`), seguida del control de la asociación (`operations`). No cambia el orden de montaje ni fusiona bloques; se corrigen los cometidos documentados y el copy fronterizo | **Aprobada formalmente** | 2026-12-19 | Aprobación en conversación de trabajo («vamos por tu recomenacion»), rama `experimento/footer-reveal` | §13, `README.md` de la landing y copy de secciones |
 | D11 | Paleta vigente: adoptar **Cobalto vivo** (segunda opción documentada en D9), sustituyendo a Asfalto cálido. Fondo y superficies azules del cobalto (`--bg: #0a1138`), acción primaria naranja (`--action` / `--action-strong`), cyan (`#38e2ff`) como marca y énfasis | **Aprobada formalmente** | 2026-12-19 | Aprobación explícita del responsable en conversación de trabajo (2026-12-19), rama `experimento/footer-reveal`; valores de `prototipos/hero-hibrido/paletas/README.md` | §2, §4, `artifacts/enrutados-venezuela` (tokens, estilos, escena bus-city, `theme-color` y tarjeta social) |
+| D12 | Precisión de cometido de `proof-band` en §13 (evidencia de madurez del producto) y ajuste de `ecosystem` por responsabilidad narrativa: deja de rotar solo, pasa a pestañas manuales con teclado y presenta una Línea de Ruta con las relaciones entre actores (pasajero paga, chofer valida/declara, asociación cuadra) | **Aprobada formalmente** | 2026-12-19 | Luz verde explícita del responsable en conversación de trabajo («Luz verde...»), rama `experimento/footer-reveal` | §13, `proof-band` (doc) y `ecosystem.tsx` / `ecosystem.css` |
 
 Cada columna acredita una cosa distinta. **«Fecha de aprobación»** es la fecha del
 acuerdo; figura como «No registrada» o «Pendiente» cuando el repositorio no la
@@ -446,7 +447,7 @@ reordenar bloques.
 | # | Bloque | Cometido |
 |---:|---|---|
 | 1 | `hero` | Presenta la propuesta de valor. |
-| 2 | `proof-band` | Conecta la promesa con la realidad humana del transporte. |
+| 2 | `proof-band` | Evidencia de producto construido: señales comprensibles de madurez (apps, QR, pruebas realizadas) (precisión D12). |
 | 3 | `problem` | Expone la brecha y cierra con «Los datos existen. Pero no se conectan». |
 | 4 | `chapter-break` | Transición cinematográfica entre `problem` y `audiences`. **No es una sección de contenido independiente.** |
 | 5 | `audiences` | Argumenta el valor para pasajeros, conductores/colectores y asociaciones. |
@@ -620,7 +621,7 @@ lista.
 | La página 404 es un resto en inglés y en tema claro, con clases Tailwind de otro sistema | `src/pages/not-found.tsx` | Restilizar o retirar el enrutador. Casi inalcanzable en producción |
 | 40 utilidades de tamaño de Tailwind se saltan la escala: **34 dentro de la maqueta del teléfono** (con cuatro tamaños fijos: 9, 10, 11 y 13 px) y 6 en restos del andamiaje inicial (`error-boundary`, `card`, `not-found`) | `ecosystem.tsx`, `error-boundary.tsx`, `not-found.tsx` | Fase 4 para la maqueta; los restos se limpian o se retiran |
 | El contenido inventado de la maqueta se anunciaba a los lectores de pantalla como si fueran datos reales | `ecosystem.tsx` | **Corregido.** Ver "Resuelto: accesibilidad" |
-| El carrusel de pestañas del ecosistema avanza solo y **solo se detiene al pasar el ratón por encima**: quien navega con teclado o toca la pantalla no puede pausarlo. Además ignora `prefers-reduced-motion`, que el CSS sí respeta en siete lugares | `ecosystem.tsx` | Fase 5 o 6. Es una incoherencia del código consigo mismo |
+| El carrusel de pestañas del ecosistema avanza solo sin pausa por teclado, toque ni `prefers-reduced-motion` | `ecosystem.tsx` | **Resuelto en D12 (2026-12-19).** Ya no rota solo; pestañas manuales con flechas de teclado, `Home`/`End` y foco itinerante |
 | Sección Ecosistema muestra cifras inventadas y maqueta de `div` | `ecosystem.tsx` | Fase 4, con capturas reales |
 | **El sitio se contradice a sí mismo.** La sección Operación dice "No mostramos cifras que no existen" y usa guiones como marcadores, mientras Ecosistema, justo encima, muestra "34 viajes hoy" y "Bs. 5.040" | `operations.tsx` frente a `ecosystem.tsx` | Fase 4. Es el argumento más fuerte para sustituir la maqueta por capturas reales |
 | Alturas de línea: 12 valores sueltos | `src/styles/` | Fase 4, componente por componente |

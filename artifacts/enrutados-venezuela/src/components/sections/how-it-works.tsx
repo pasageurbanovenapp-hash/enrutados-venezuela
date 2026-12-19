@@ -118,8 +118,9 @@ export function HowItWorks() {
 
         <div className="how-it-works__note reveal">
           <p>
-            El piloto se adapta a la ruta y a la forma de trabajo de cada
-            asociación. Primero escuchamos; después configuramos.
+            Detrás del gesto, el servidor registra el viaje completo o no lo
+            guarda; sin señal, el teléfono lo envía al volver la cobertura.
+            El piloto se adapta a cada asociación.
           </p>
         </div>
       </div>

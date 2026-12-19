@@ -307,3 +307,109 @@
     transition: none;
   }
 }
+
+
+/* ── Flujo de relaciones entre actores (D12) ─────────────────────────── */
+.ecosystem-flow {
+  position: relative;
+  margin: 0 0 48px;
+}
+
+.ecosystem-flow__line {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ecosystem-flow__line--desktop {
+  /* De la primera al tercer punto: columnas 1fr con gap de 32px y punto de 14px */
+  top: 6px;
+  left: 7px;
+  right: calc(33.333% - 28px);
+  height: 2px;
+}
+
+.ecosystem-flow__line--desktop .route-line-wrap,
+.ecosystem-flow__line--mobile .route-line-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.ecosystem-flow__line--mobile { display: none; }
+
+/* responsive.css desplaza .route-line a left:12px para la línea global; aquí la nuestra ya va en su caja */
+.ecosystem-flow__line--mobile .route-line { left: 50%; }
+
+.ecosystem-flow__steps {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.ecosystem-flow__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.ecosystem-flow__dot {
+  width: 14px;
+  height: 14px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--cyan);
+  flex: none;
+}
+
+.ecosystem-flow__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ecosystem-flow__role {
+  color: var(--cyan);
+  font: 700 var(--fs-label) 'Space Mono', monospace;
+  letter-spacing: 0.08em;
+}
+
+.ecosystem-flow__text {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .ecosystem-flow__line--desktop { display: none; }
+
+  .ecosystem-flow__line--mobile {
+    display: block;
+    top: 7px;
+    bottom: 20px;
+    left: 6px;
+    width: 2px;
+  }
+
+  .ecosystem-flow__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .ecosystem-flow__step {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .ecosystem-flow__dot {
+    margin-bottom: 0;
+    margin-top: 3px;
+  }
+}

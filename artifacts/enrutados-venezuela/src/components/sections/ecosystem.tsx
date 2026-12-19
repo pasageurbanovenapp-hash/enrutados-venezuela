@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import {
   BadgeCheck,
   BatteryFull,
@@ -18,6 +18,7 @@ import {
 
 import { ecosystemActors, type EcosystemRole } from '@/data/ecosystem-actors';
 import { cn } from '@/lib/utils';
+import { RouteLine } from '@/components/ui/route-line';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Ecosystem — Selector interactivo de las 3 apps
@@ -25,29 +26,49 @@ import { cn } from '@/lib/utils';
    Paleta alineada al DESIGN.md.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-const ROTATE_INTERVAL_MS = 6000;
+const FLOW_STEPS = [
+  {
+    role: 'PASAJERO',
+    text: 'Paga por QR, en efectivo o por Pago Móvil.',
+  },
+  {
+    role: 'CHOFER',
+    text: 'Cobra, valida y declara el efectivo.',
+  },
+  {
+    role: 'ASOCIACIÓN',
+    text: 'Cuadra el día y liquida con recibo.',
+  },
+] as const;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Ecosystem — Cómo se relacionan las 3 apps y sus experiencias
+   Muestra superficies y experiencias. Audiences argumenta el valor.
+   Las pestañas no rotan solas: el usuario cambia a mano (D12).
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 export function Ecosystem() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const userInteracted = useRef(false);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeActor = ecosystemActors[activeIndex];
 
-  // Auto-rotate hasta que el usuario interactúa
-  useEffect(() => {
-    if (userInteracted.current || paused) return;
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((i) => (i + 1) % ecosystemActors.length);
-    }, ROTATE_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [paused]);
-
   const select = (index: number) => {
-    userInteracted.current = true;
     setActiveIndex(index);
+  };
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const last = ecosystemActors.length - 1;
+    let next: number | null = null;
+    if (event.key === 'ArrowRight') next = activeIndex === last ? 0 : activeIndex + 1;
+    if (event.key === 'ArrowLeft') next = activeIndex === 0 ? last : activeIndex - 1;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = last;
+    if (next === null) return;
+
+    event.preventDefault();
+    select(next);
+    tabRefs.current[next]?.focus();
   };
 
   return (
@@ -70,18 +91,42 @@ export function Ecosystem() {
           </div>
         </div>
 
+        <div className="ecosystem-flow reveal">
+          <div className="ecosystem-flow__line ecosystem-flow__line--desktop" aria-hidden="true">
+            <RouteLine variant="brand" orientation="horizontal" thickness="strong" />
+          </div>
+          <div className="ecosystem-flow__line ecosystem-flow__line--mobile" aria-hidden="true">
+            <RouteLine variant="brand" orientation="vertical" thickness="strong" />
+          </div>
+          <ol className="ecosystem-flow__steps">
+            {FLOW_STEPS.map((step) => (
+              <li className="ecosystem-flow__step" key={step.role}>
+                <span className="ecosystem-flow__dot" aria-hidden="true" />
+                <span className="ecosystem-flow__body">
+                  <span className="ecosystem-flow__role">{step.role}</span>
+                  <span className="ecosystem-flow__text">{step.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
         <div className="ecosystem__grid">
           {/* Columna izquierda: tabs + detalle */}
-          <div
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            <div className="ecosystem__tabs" role="tablist" aria-label="Apps del ecosistema">
+          <div>
+            <div
+              className="ecosystem__tabs"
+              role="tablist"
+              aria-label="Apps del ecosistema"
+              onKeyDown={handleTabKeyDown}
+            >
               {ecosystemActors.map((actor, index) => (
                 <button
                   key={actor.role}
+                  ref={(el) => { tabRefs.current[index] = el; }}
                   type="button"
                   role="tab"
+                  tabIndex={index === activeIndex ? 0 : -1}
                   aria-selected={index === activeIndex}
                   aria-controls={`ecosystem-panel-${actor.role}`}
                   id={`ecosystem-tab-${actor.role}`}
