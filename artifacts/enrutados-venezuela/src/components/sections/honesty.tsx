@@ -53,8 +53,8 @@ export function Honesty() {
           <p className="honesty-copy" ref={copyRef}>
             Enrutados es un <strong>prototipo funcional</strong>: cobro con QR,
             cobros sin señal, efectivo declarado, cierre diario y liquidación
-            con reclamo están implementados y probados con más de 1.100
-            pruebas automáticas y en teléfonos reales.
+            con reclamo están implementados y probados. Los respaldan más de
+            1.100 pruebas automáticas y pruebas en teléfonos reales.
           </p>
           <p className="honesty-copy" style={{ marginTop: 20 }}>
             No buscamos cambiar la operación de un día para otro; buscamos

@@ -14,7 +14,7 @@ export function Operations() {
           <div>
             <span className="eyebrow">La cabina</span>
             <h2 className="section-title" id="operations-title">
-              Lo que verás cuando la ruta esté en marcha.
+              Lo que verás con la ruta en marcha.
             </h2>
           </div>
           <p className="section-copy">
