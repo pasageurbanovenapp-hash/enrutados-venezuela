@@ -2,9 +2,88 @@
    Banda de datos bajo el hero.
    ========================================================================== */
 
-.proof-band { background: rgba(10, 17, 56, 0.92); color: var(--ink); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
-.proof-inner { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 24px; align-items: center; padding: 22px 0; }
+.proof-band {
+  position: relative;
+  overflow: clip;
+  background: rgba(10, 17, 56, 0.92);
+  color: var(--ink);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.proof-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 22px 0;
+}
 .proof-lead { color: var(--cyan); font: 700 var(--fs-label) 'Space Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
-.proof-stat { border-left: 1px solid rgba(255,255,255,0.1); padding-left: 22px; }
+.proof-stat { position: relative; padding-left: 22px; }
+/* Separador propio para poder dibujarlo de arriba abajo. */
+.proof-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: rgba(255,255,255,0.1);
+  transform-origin: top center;
+}
 .proof-stat strong { display: block; font-size: var(--fs-lg); letter-spacing: -.05em; }
 .proof-stat span { color: var(--ink-soft); font-size: var(--fs-label); }
+
+/* Pulso que recorre la banda al entrar en viewport. Un solo gesto, una vez. */
+.proof-inner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan) 50%, transparent);
+  opacity: 0;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+@keyframes proof-pulse {
+  0% { transform: translateX(-100%); opacity: 0; }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(400%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Oculto hasta que la banda entra en viewport: is-lit lo pone el observer. */
+  .proof-band:not(.is-lit) .proof-lead,
+  .proof-band:not(.is-lit) .proof-stat {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .proof-band:not(.is-lit) .proof-stat::before {
+    transform: scaleY(0);
+  }
+
+  .proof-lead {
+    transition:
+      opacity .45s var(--ease-out-expo) 160ms,
+      transform .45s var(--ease-out-expo) 160ms;
+  }
+  .proof-stat {
+    transition:
+      opacity .5s var(--ease-out-expo) var(--proof-delay, 0ms),
+      transform .5s var(--ease-out-expo) var(--proof-delay, 0ms);
+  }
+  .proof-stat::before {
+    transition: transform .45s var(--ease-out-expo) calc(var(--proof-delay, 0ms) - 60ms);
+  }
+  /* Los datos se encienden a medida que el pulso cruza su columna. */
+  .proof-inner > .proof-stat:nth-child(2) { --proof-delay: 360ms; }
+  .proof-inner > .proof-stat:nth-child(3) { --proof-delay: 540ms; }
+  .proof-inner > .proof-stat:nth-child(4) { --proof-delay: 700ms; }
+
+  .proof-band.is-lit .proof-inner::after {
+    animation: proof-pulse 800ms linear;
+  }
+}
