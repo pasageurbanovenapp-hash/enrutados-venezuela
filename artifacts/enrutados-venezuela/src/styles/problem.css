@@ -1,8 +1,7 @@
 /* ==========================================================================
-   El desafío — escena lateral (D8): las tarjetas cruzan como unidades,
-   una sola enfocada a la vez; la línea rota se dibuja con el scroll y al
-   final las tres se estacionan en la fila. Sin JS, con movimiento reducido
-   o en móvil: la fila completa en reposo.
+   El desafío — entrada calmada: las tarjetas se asientan en cascada y la
+   línea rota se traza después. Una sola vez al entrar en viewport.
+   Sin JS, con movimiento reducido o en móvil: la fila completa en reposo.
    ========================================================================== */
 
 .problem-section { background: rgba(22, 35, 95, 0.62); }
@@ -92,22 +91,42 @@
 }
 .escena-problem__cierre-texto span { color: rgba(169, 182, 224, 0.5); font-weight: 400; }
 
-/* ── Escena activa (JS + escritorio + movimiento permitido) ───────────── */
-.escena-problem.escena-on { height: 320vh; }
-.escena-problem.escena-on .escena-problem__stage {
-  position: sticky; top: 0; height: 100vh; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: center;
-}
-.escena-problem.escena-on .escena-problem__cabecera { will-change: transform, opacity; }
-.escena-problem.escena-on .escena-problem__fila { margin-top: 8vh; }
-.escena-problem.escena-on .escena-problem__tarjeta { will-change: transform, opacity; }
-.escena-problem.escena-on .linea-rota__seg { transform: scaleX(0); }
-.escena-problem.escena-on .linea-rota__marca { opacity: 0; }
-.escena-problem.escena-on .escena-problem__cierre {
-  position: absolute; left: 0; right: 0; bottom: 6vh;
-  margin-top: 0; padding-bottom: 0;
-  opacity: 0; transform: translateY(16px);
-  will-change: transform, opacity;
+/* ── Entrada en cascada (JS + movimiento permitido) ───────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .escena-problem:not(.is-in) .escena-problem__tarjeta {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .escena-problem:not(.is-in) .linea-rota__seg {
+    transform: scaleX(0);
+  }
+  .escena-problem:not(.is-in) .linea-rota__marca,
+  .escena-problem:not(.is-in) .escena-problem__cierre {
+    opacity: 0;
+  }
+  .escena-problem:not(.is-in) .escena-problem__cierre {
+    transform: translateY(12px);
+  }
+
+  .escena-problem__tarjeta {
+    transition:
+      opacity .5s var(--ease-out-expo),
+      transform .6s var(--ease-out-expo);
+  }
+  .escena-problem__tarjeta:nth-child(2) { transition-delay: 90ms; }
+  .escena-problem__tarjeta:nth-child(3) { transition-delay: 180ms; }
+
+  /* La línea rota se escribe después: cada tramo y su rombo, en orden. */
+  .linea-rota__seg { transition: transform .42s var(--ease-out-expo) 520ms; }
+  .linea-rota__seg--m { transition-delay: 900ms; }
+  .linea-rota__seg--r { transition-delay: 1280ms; }
+  .linea-rota__marca { transition: opacity .22s ease-out 900ms; }
+  .linea-rota__marca--b { transition-delay: 1280ms; }
+  .escena-problem__cierre {
+    transition:
+      opacity .5s var(--ease-out-expo) 1600ms,
+      transform .5s var(--ease-out-expo) 1600ms;
+  }
 }
 
 /* ── Móvil ────────────────────────────────────────────────────────────── */

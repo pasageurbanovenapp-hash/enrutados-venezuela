@@ -3,168 +3,51 @@
 
   Arquitectura interna (no exportada):
 
-    Problem            — escena lateral (D8): una tarjeta enfocada a la vez
+    Problem            — entrada calmada al entrar en viewport
     ├── ActorNode      — tarjeta por actor (Pasajero, Unidad, Asociación)
-    └── línea rota     — conexión rota entre actores, dibujada por el scroll
+    └── línea rota     — conexión rota entre actores, se dibuja después
 
-  El scroll jamás se secuestra: la escena traduce el progreso vertical.
-  Con movimiento reducido, en móvil o sin JS: la fila completa en reposo.
+  Un solo gesto, una sola vez: las tarjetas se asientan en cascada y la
+  línea rota se traza. Sin scroll ligado. Con movimiento reducido: la fila
+  completa en reposo.
 */
 
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Tone = 'cyan' | 'orange' | 'gris';
 
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const suave = (t: number) => t * t * (3 - 2 * t);
-
-/* Ventana de cada tarjeta: entra al centro, se sostiene enfocada y sale
-   por la izquierda. TURNO = ENT + SOST mantiene el relevo continuo. */
-const TURNO = 0.20;
-const ENT = 0.1;
-const SOST = 0.1;
-const PARK = 0.12;
-const INI = 0.08;
-
 export function Problem() {
   const escenaRef = useRef<HTMLDivElement>(null);
+  const [isIn, setIsIn] = useState(false);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const escena = escenaRef.current;
     if (!escena) return;
 
-    const reducirMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const movilMQ = window.matchMedia('(max-width: 760px)');
-    const cabecera = escena.querySelector<HTMLElement>('.escena-problem__cabecera');
-    const cierre = escena.querySelector<HTMLElement>('.escena-problem__cierre');
-    const cards = Array.from(escena.querySelectorAll<HTMLElement>('[data-card]'));
-    const segs = Array.from(escena.querySelectorAll<HTMLElement>('[data-seg]'));
-    const marcas = Array.from(escena.querySelectorAll<HTMLElement>('[data-marca]'));
-    if (!cabecera || !cierre) return;
+    if (!('IntersectionObserver' in window)) {
+      setIsIn(true);
+      return;
+    }
 
-    let activa = false;
-    let raf = 0;
-    let paso = 444;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setIsIn(true);
+        observer.disconnect();
+      },
+      { threshold: 0.25 },
+    );
 
-    const medir = () => {
-      if (cards.length > 1) paso = cards[1].offsetLeft - cards[0].offsetLeft;
-    };
-    const alCentro = (i: number) => ((cards.length - 1) / 2 - i) * paso;
-
-    const pintar = () => {
-      raf = 0;
-      const r = escena.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = clamp01(-r.top / Math.max(1, r.height - vh));
-
-      // Cabecera: lee, cede el protagonismo y se retira suave.
-      const deriva = suave(clamp01((p - 0.08) / 0.22));
-      cabecera.style.transform = `translateX(${-8 * deriva}%)`;
-      cabecera.style.opacity = String(1 - 0.85 * deriva);
-
-      // Tarjetas: una sola enfocada a la vez; al final, las tres en fila.
-      const fin = INI + 2 * TURNO + ENT + SOST + PARK;
-      cards.forEach((c, i) => {
-        const ini = INI + i * TURNO;
-        const centro = alCentro(i);
-        const vw = window.innerWidth;
-        let x = 0;
-        let op = 1;
-        let z = 1;
-        if (p < ini) {
-          x = centro + 1.1 * vw;
-          op = 0;
-        } else if (p < ini + ENT) {
-          const t = suave((p - ini) / ENT);
-          x = centro + (1 - t) * 1.1 * vw;
-          z = 2;
-        } else if (p < ini + ENT + SOST) {
-          x = centro;
-          z = 2;
-        } else if (p < ini + ENT + SOST + PARK) {
-          const t = suave((p - ini - ENT - SOST) / PARK);
-          x = centro * (1 - t) - t * 1.1 * vw;
-          op = 1 - 0.7 * t;
-        } else if (p < fin) {
-          x = -1.1 * vw;
-          op = 0;
-        } else {
-          const t = suave(clamp01((p - fin) / 0.14));
-          x = -1.1 * vw * (1 - t);
-          op = t;
-        }
-        c.style.transform = `translateX(${x}px)`;
-        c.style.opacity = String(op);
-        c.style.zIndex = String(z);
-      });
-
-      // Línea rota: se dibuja al ritmo del recorrido, en secuencia.
-      segs.forEach((s, j) => {
-        const ini = 0.15 + j * 0.2;
-        s.style.transform = `scaleX(${suave(clamp01((p - ini) / 0.16))})`;
-      });
-      marcas.forEach((m, j) => {
-        m.style.opacity = String(clamp01((p - (0.15 + j * 0.2 + 0.16)) / 0.04));
-      });
-
-      // Cierre: cuando la fila ya se está formando.
-      const tc = suave(clamp01((p - (fin + 0.04)) / 0.12));
-      cierre.style.opacity = String(tc);
-      cierre.style.transform = `translateY(${(1 - tc) * 16}px)`;
-    };
-
-    const pedir = () => {
-      if (!raf) raf = window.requestAnimationFrame(pintar);
-    };
-
-    const limpiar = () => {
-      [...cards, ...segs, ...marcas, cabecera, cierre].forEach((el) => {
-        el.style.transform = '';
-        el.style.opacity = '';
-        el.style.zIndex = '';
-      });
-    };
-
-    const activar = () => {
-      if (activa) return;
-      activa = true;
-      escena.classList.add('escena-on');
-      medir();
-      pintar();
-      window.addEventListener('scroll', pedir, { passive: true });
-      window.addEventListener('resize', pedir);
-    };
-
-    const desactivar = () => {
-      if (!activa) return;
-      activa = false;
-      escena.classList.remove('escena-on');
-      window.removeEventListener('scroll', pedir);
-      window.removeEventListener('resize', pedir);
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-      limpiar();
-    };
-
-    const evaluar = () => {
-      if (reducirMQ.matches || movilMQ.matches) desactivar();
-      else activar();
-    };
-
-    evaluar();
-    reducirMQ.addEventListener('change', evaluar);
-    movilMQ.addEventListener('change', evaluar);
-
-    return () => {
-      desactivar();
-      reducirMQ.removeEventListener('change', evaluar);
-      movilMQ.removeEventListener('change', evaluar);
-    };
+    observer.observe(escena);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section className="section problem-section" aria-labelledby="problem-title">
-      <div className="escena-problem" ref={escenaRef}>
+      <div
+        ref={escenaRef}
+        className={`escena-problem${isIn ? ' is-in' : ''}`}
+      >
         <div className="escena-problem__stage">
           <div className="escena-problem__cabecera wrap">
             <span className="eyebrow">El desafío</span>
@@ -180,14 +63,14 @@ export function Problem() {
 
           {/* ── Metáfora visual: nodos desconectados ─────────────────── */}
           <div className="escena-problem__fila">
-            {/* La línea atraviesa la fila por detrás; cada segmento se
-                dibuja con el scroll. Los rombos marcan las rupturas. */}
+            {/* La línea atraviesa la fila por detrás; sus tramos se dibujan
+                después de las tarjetas. Los rombos marcan las rupturas. */}
             <div className="linea-rota" aria-hidden="true">
-              <div className="linea-rota__seg linea-rota__seg--l" data-seg="0" />
-              <span className="linea-rota__marca linea-rota__marca--a" data-marca="0" />
-              <div className="linea-rota__seg linea-rota__seg--m" data-seg="1" />
-              <span className="linea-rota__marca linea-rota__marca--b" data-marca="1" />
-              <div className="linea-rota__seg linea-rota__seg--r" data-seg="2" />
+              <div className="linea-rota__seg linea-rota__seg--l" />
+              <span className="linea-rota__marca linea-rota__marca--a" />
+              <div className="linea-rota__seg linea-rota__seg--m" />
+              <span className="linea-rota__marca linea-rota__marca--b" />
+              <div className="linea-rota__seg linea-rota__seg--r" />
             </div>
 
             <div className="escena-problem__tarjetas">
@@ -250,7 +133,7 @@ interface ActorNodeProps {
 
 function ActorNode({ tone, kicker, questions, dataLines, note }: ActorNodeProps) {
   return (
-    <article className={`escena-problem__tarjeta escena-problem__tarjeta--${tone}`} data-card>
+    <article className={`escena-problem__tarjeta escena-problem__tarjeta--${tone}`}>
       <div className="escena-problem__tarjeta-kicker">
         <i aria-hidden="true" />
         {kicker}
