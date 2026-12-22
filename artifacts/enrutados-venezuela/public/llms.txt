@@ -1,0 +1,25 @@
+# Enrutados Venezuela
+
+> Herramienta venezolana en etapa de piloto para registrar viajes, validar pasajes y entender la operación del transporte público. El dinero nunca pasa por Enrutados.
+
+La landing explica el problema, los actores y cómo debería funcionar el registro en el día a día. El piloto convive con el pago en efectivo que ya se usa en las rutas.
+
+## Página principal
+
+- [Enrutados Venezuela](https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/): presentación del piloto, funcionamiento, preguntas frecuentes y canales de contacto.
+
+## Estado
+
+- Etapa actual: piloto con asociaciones; no está disponible para todo el público general.
+- El piloto no elimina el pago en efectivo.
+- Para recargar saldo se usa Pago Móvil a la asociación; quien paga en efectivo no necesita cuenta bancaria.
+- La app muestra por separado el monto declarado y el monto del banco; no los une.
+
+## Contacto
+
+- [Iniciar un piloto](https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/#piloto)
+- Correo: urbanpassage.mvp2025@gmail.com
+
+## Notas
+
+- Las páginas legales enlazadas desde el pie están marcadas como borrador en revisión al momento de generar este archivo.

@@ -66,6 +66,7 @@ export function ChapterBreak() {
             src={`${import.meta.env.BASE_URL}images/city-night-movil.webp`}
             alt=""
             loading="lazy"
+            fetchPriority="low"
             decoding="async"
           />
         </picture>

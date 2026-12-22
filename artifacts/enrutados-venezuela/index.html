@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
     <meta name="theme-color" content="#0a1138" />
     <title>Enrutados Venezuela | Un transporte más claro para todos</title>
     <meta name="description" content="Enrutados conecta pasajeros, conductores y asociaciones para registrar viajes, validar pasajes y entender mejor la operación del transporte venezolano." />
@@ -29,12 +32,110 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Enrutados Venezuela",
-        "description": "Herramienta venezolana en etapa de piloto para registrar viajes, validar pasajes y entender la operación del transporte.",
-        "url": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/",
-        "applicationCategory": "TransportationApplication",
-        "operatingSystem": "Web"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/#organization",
+            "name": "Enrutados Venezuela",
+            "url": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/",
+            "logo": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/apple-touch-icon.png",
+            "email": "urbanpassage.mvp2025@gmail.com",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "urbanpassage.mvp2025@gmail.com",
+              "availableLanguage": ["es"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/#website",
+            "url": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/",
+            "name": "Enrutados Venezuela",
+            "inLanguage": "es-VE",
+            "publisher": {
+              "@id": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/#webapp",
+            "name": "Enrutados Venezuela",
+            "description": "Herramienta venezolana en etapa de piloto para registrar viajes, validar pasajes y entender la operación del transporte.",
+            "url": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/",
+            "applicationCategory": "TransportationApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "es-VE",
+            "isPartOf": {
+              "@id": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/#website"
+            },
+            "publisher": {
+              "@id": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Enrutados ya está disponible para todo el público?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Todavía no. Buscamos una asociación para un primer piloto, aprender en campo y ajustar la herramienta a cada operación."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Esto elimina el pago en efectivo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. El piloto convive con el efectivo que ya se usa en la ruta. El objetivo es dejar constancia de lo declarado, no prohibirlo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Necesito tener cuenta bancaria para pagar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Para recargar saldo se usa Pago Móvil a la asociación. Si pagas en efectivo no necesitas ninguna, y quien no tiene la app paga de mano a mano."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Qué pasa si el monto declarado no coincide con el banco?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La app muestra los dos montos y no los une. El chofer revisa su banco al cerrar el día y confirma lo que reconoce o lo rechaza con motivo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Necesito un teléfono especial o internet perfecto?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No buscamos poner una barrera nueva. Trabajamos con teléfonos Android habituales y revisamos junto a cada equipo qué conectividad tienen en sus rutas. La experiencia final se define durante el piloto."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Qué necesita una asociación para comenzar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Un equipo responsable, una ruta o grupo de unidades para probar y disposición para conversar con nosotros sobre el día a día. El primer paso es una llamada corta para entender la operación."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Y si un dato no se pudo verificar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "El sistema lo declara «no verificado» y muestra el hueco. Jamás presenta un dato faltante como cero, ni como si estuviera bien. Preferimos un vacío honesto que una cifra bonita."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>

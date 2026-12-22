@@ -109,11 +109,13 @@
   opacity: 0;
   animation: hero-content-reveal .42s ease-out both;
 }
-.hero[data-hero-state='entering'] .hero-copy > .eyebrow { animation-delay: 1.7s; }
-.hero[data-hero-state='entering'] .hero-copy > h1 { animation-delay: 1.85s; }
-.hero[data-hero-state='entering'] .hero-copy > .hero-lede { animation-delay: 2.0s; }
-.hero[data-hero-state='entering'] .hero-copy > .hero-actions { animation-delay: 2.15s; }
-.hero[data-hero-state='entering'] .hero-copy > .hero-proof { animation-delay: 2.3s; }
+/* El texto no espera al final de la escena: era el LCP del hero y quedaba
+   por encima de 3 s. La escena de fondo conserva su propio ritmo. */
+.hero[data-hero-state='entering'] .hero-copy > .eyebrow { animation-delay: .1s; }
+.hero[data-hero-state='entering'] .hero-copy > h1 { animation-delay: .2s; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-lede { animation-delay: .3s; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-actions { animation-delay: .4s; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-proof { animation-delay: .5s; }
 
 /* Estado listo: escena completa */
 .hero[data-hero-state='ready'] .hero-copy {

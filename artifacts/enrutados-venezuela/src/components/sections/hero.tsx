@@ -27,7 +27,8 @@ export function Hero() {
   useEffect(() => {
     if (prefersReducedMotion || sceneState !== 'entering') return;
 
-    const timer = window.setTimeout(() => setSceneState('ready'), 3000);
+    // La entrada del hero no debe retrasar el LCP hasta el final de la escena.
+    const timer = window.setTimeout(() => setSceneState('ready'), 1500);
     return () => window.clearTimeout(timer);
   }, [prefersReducedMotion, sceneState]);
 
@@ -76,7 +77,7 @@ export function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-copy reveal">
           <span className="eyebrow">Movilidad hecha aquí</span>
-          <h1 id="hero-title">
+          <h1 id="hero-title" tabIndex={-1}>
             Que moverse sea más <em>claro.</em>
           </h1>
           <p className="hero-lede">

@@ -32,6 +32,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
   outline: 3px solid var(--orange);
   outline-offset: 4px;
 }
+.skip-link {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--surface-light);
+  color: var(--bg);
+  font-weight: 700;
+  transform: translateY(calc(-100% - 32px));
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
 .site-shell { overflow: clip; }
 .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
 .mono { font-family: 'Space Mono', monospace; }

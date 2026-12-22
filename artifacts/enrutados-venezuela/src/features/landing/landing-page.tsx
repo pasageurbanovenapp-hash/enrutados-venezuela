@@ -22,6 +22,7 @@ export function LandingPage() {
 
   return (
     <div ref={pageRef} className="site-shell">
+      <a className="skip-link" href="#hero-title">Saltar al contenido</a>
       <Topbar />
       <main>
         <Hero />
