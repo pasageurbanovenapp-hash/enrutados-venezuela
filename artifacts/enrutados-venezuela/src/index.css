@@ -31,3 +31,38 @@
 @import './styles/contact-channels.css';
 @import './styles/honesty.css';
 @import './styles/faq.css';
+
+/* Fallback sin JavaScript: el HTML prerenderizado debe quedar visible y
+   navegable. Con JavaScript, el script inline de index.html cambia no-js por
+   js antes del primer pintado y estas reglas dejan de aplicar. */
+html.no-js .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+html.no-js .hero[data-hero-state] .hero-copy,
+html.no-js .hero[data-hero-state] .hero-copy > *,
+html.no-js .hero[data-hero-state] .hero-visual,
+html.no-js .hero[data-hero-state] .bus-image {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  filter: none !important;
+  visibility: visible !important;
+}
+
+@media (max-width: 680px) {
+  html.no-js .nav-links {
+    display: flex !important;
+    position: static !important;
+    border: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html.no-js .menu-toggle {
+    display: none !important;
+  }
+}
