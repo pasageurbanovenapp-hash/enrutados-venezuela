@@ -9,11 +9,10 @@
 >
 > **Modelo, no asesoría.** La asociación es libre de adaptarlo, y debe revisarlo su abogado.
 >
-> Versión 2.0 — 2026-11-16 · Sustituye al modelo del 2026-10-11, auditado en
-> `../03-interno/AUDITORIA-CONTRATO-AFILIACION-2026-11-16.md`.
+> Versión 2.0 — 2026-11-16 · Sustituye al modelo del 2026-10-11.
 >
 > **Revisión 2026-12-19:** incorpora el **pago directo al conductor** y la **medición de la
-> operación** (delta de diciembre; `../03-interno/AUDITORIA-DELTA-DICIEMBRE-2026-12-18.md`).
+> operación**.
 
 ---
 

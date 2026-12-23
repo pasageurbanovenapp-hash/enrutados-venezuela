@@ -1,20 +1,11 @@
 # Términos y Condiciones de Uso — Enrutados (Venezuela-en-Ruta)
 
 > **BORRADOR 2.0 — para revisión del propietario y del abogado.** Sustituye a la **versión 1.0 del
-> 29-05-2025**. Los cambios están auditados en
-> `../03-interno/AUDITORIA-TERMINOS-Y-CONDICIONES-2026-11-16.md`.
+> 29-05-2025**.
 >
-> **Revisión 2026-12-19:** incorpora el **riel de pago directo** y la **medición de la operación**
-> (delta de diciembre; `../03-interno/AUDITORIA-DELTA-DICIEMBRE-2026-12-18.md`).
+> **Revisión 2026-12-19:** incorpora el **riel de pago directo** y la **medición de la operación**.
 
 **Versión 2.0 — 2026-12-19** · **Operado por:** Elvis Polanco · **RIF:** V-165025330
-
-<!--
-  PENDIENTES ANTES DE PUBLICAR:
-  1. (CERRADO 2026-12-19) Fecha de entrada en vigor: 2026-12-19.
-  2. Decisión del abogado sobre reembolsos (§4) y limitación de responsabilidad (§8).
-  3. Ubicación: https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/
--->
 
 ---
 
@@ -186,7 +177,7 @@ El Operador puede suspender o cancelar una cuenta por:
 **El usuario puede solicitar la eliminación de su cuenta desde la aplicación**, en cualquier momento.
 
 ⚠️ *(Si se habilita saldo prepago, hay que definir qué ocurre con el saldo de una cuenta suspendida.
-Hoy el piloto opera con pago por viaje y no hay saldo que retener: ver la auditoría §5.)*
+Hoy el piloto opera con pago por viaje y no hay saldo que retener.)*
 
 ---
 

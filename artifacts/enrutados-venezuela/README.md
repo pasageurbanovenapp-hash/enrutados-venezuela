@@ -116,10 +116,10 @@ landing (nunca enlaces al repositorio privado del código). Se generan con:
 pnpm legales   # node scripts/generar-legales.mjs
 ```
 
-La fuente canónica está en `docs/legal/01-documentos/` del workspace, **sin
-trackear en este repo público**. **No hagas `git add docs/legal` jamás**:
-`02-expediente/`, `03-interno/` y `99-historico/` contienen auditorías y
-faltantes que no deben salir al público. El script solo copia las cláusulas
+La fuente canónica está en `docs/legal/01-documentos/` del workspace y se
+versiona en este repo. Solo contiene los documentos públicos (política,
+términos, convenio y modelo de contrato); la documentación interna del
+expediente legal ya no vive aquí. El script solo copia las cláusulas
 públicas y aborta si detecta referencias internas.
 
 Mientras los canónicos contengan la palabra `BORRADOR`, el script pone en las
