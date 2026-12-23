@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototipo · Hero híbrido</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-row">
+      <a
+        class="brand"
+        href="#inicio"
+        data-testid="link-brand"
+      >
+        <span class="brand-mark" aria-hidden="true"><span>e</span></span>
+        <span>Enrutados <span class="brand-cyan">Venezuela</span></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menú principal"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        data-testid="button-toggle-menu"
+      >
+        <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5h16"/>
+          <path d="M4 12h16"/>
+          <path d="M4 19h16"/>
+        </svg>
+        <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="menu-principal" aria-label="Navegación principal">
+        <a href="#como-funciona" data-testid="link-how-it-works">Cómo funciona</a>
+        <a href="#para-quien" data-testid="link-audiences">Para quién</a>
+        <a href="#preguntas" data-testid="link-faq">Preguntas</a>
+        <a class="nav-cta" href="#piloto" data-testid="link-start-pilot">
+          Iniciar un piloto
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-visual" aria-hidden="true">
+        <div class="bus-scene">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="assets/hero-movil.avif 900w, assets/hero.avif 1672w"
+              sizes="100vw"
+            />
+            <source
+              type="image/webp"
+              srcset="assets/hero-movil.webp 900w, assets/hero.webp 1672w"
+              sizes="100vw"
+            />
+            <!-- El respaldo apunta a la variante pequeña a propósito: WebKit
+                 descarga el src del img aunque el navegador elija una fuente
+                 del picture. Regla vigente en la landing. -->
+            <img
+              src="assets/hero-movil.webp"
+              alt="Autobús urbano iluminado en una escena nocturna"
+              class="bus-image"
+              width="1672"
+              height="941"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div class="bus-scene-overlay"></div>
+        </div>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Movilidad hecha aquí</span>
+          <h1 id="hero-title">
+            Que moverse sea más <em>claro.</em>
+          </h1>
+          <p class="hero-lede">
+            Pasajero, chofer y asociación pueden consultar cada viaje
+            registrado y reclamarlo. El dinero nunca pasa por Enrutados.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button button-primary"
+              href="#piloto"
+              data-testid="button-hero-pilot"
+            >
+              Quiero iniciar un piloto
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m7 7 10 10"/>
+                <path d="M17 7v10H7"/>
+              </svg>
+            </a>
+            <a
+              class="button button-quiet"
+              href="#como-funciona"
+              data-testid="link-hero-explanation"
+            >
+              Conoce cómo funciona
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-band" aria-label="Enrutados en pocas palabras">
+      <div class="wrap proof-inner">
+        <span class="proof-lead">Prototipo funcional</span>
+        <div class="proof-stat">
+          <strong>3 apps</strong>
+          <span>pasajero, chofer y asociación</span>
+        </div>
+        <div class="proof-stat">
+          <strong>QR</strong>
+          <span>validación sin detener la ruta</span>
+        </div>
+        <div class="proof-stat">
+          <strong>+1.100</strong>
+          <span>pruebas automáticas con base de datos real</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('menu-principal');
+    const iconMenu = toggle.querySelector('.icon-menu');
+    const iconClose = toggle.querySelector('.icon-close');
+
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú principal' : 'Abrir menú principal');
+      // Los iconos son SVG: hay que tocar el atributo, no la propiedad .hidden.
+      iconMenu.toggleAttribute('hidden', open);
+      iconClose.toggleAttribute('hidden', !open);
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!nav.classList.contains('is-open')) return;
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menú principal');
+        iconMenu.removeAttribute('hidden');
+        iconClose.setAttribute('hidden', '');
+      });
+    });
+  </script>
+</body>
+</html>
