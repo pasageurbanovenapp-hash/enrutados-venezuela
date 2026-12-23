@@ -30,16 +30,17 @@
     const flow = document.querySelector('[data-mini-flow]');
     if (!flow) return null;
 
-    const toggle = flow.querySelector('[data-flow-toggle]');
+    const controls = flow.querySelector('[data-flow-controls]');
+    const modeButtons = Array.from(flow.querySelectorAll('[data-flow-mode]'));
     const graphic = flow.querySelector('[data-flow-graphic]');
     const status = flow.querySelector('[data-flow-status]');
-    if (!toggle || !graphic) return null;
+    if (!controls || modeButtons.length === 0 || !graphic) return null;
 
     const labels = {
       current:
-        'Flujo de datos incompleto: los datos viajan y se pierden en el hueco entre actores',
+        'Hoy: sin trazabilidad. Pasajero, Unidad 018 · Ruta 05 y Asociación no comparten un registro: los datos se pierden en el hueco y quedan registros huérfanos.',
       connected:
-        'Flujo de datos conectado: el registro atraviesa el bus y une a los tres actores',
+        'Con la plataforma: el registro atraviesa la unidad y conecta al pasajero, la unidad y la asociación; registro verificable.',
     };
 
     let connected = false;
@@ -55,23 +56,29 @@
     function apply(nextConnected) {
       connected = nextConnected;
       flow.dataset.state = connected ? 'connected' : 'current';
-      toggle.textContent = connected
-        ? 'Ver situación actual'
-        : 'Ver con la plataforma';
+      modeButtons.forEach((button) => {
+        const isConnected = button.dataset.flowMode === 'connected';
+        button.setAttribute('aria-pressed', String(isConnected === connected));
+      });
       graphic.setAttribute(
         'aria-label',
         connected ? labels.connected : labels.current,
       );
       if (status) {
         status.textContent = connected
-          ? 'Vista con la plataforma: la información se conecta.'
-          : 'Situación actual: la información se pierde al no conectarse.';
+          ? 'Con la plataforma: el registro se comparte y se vuelve verificable.'
+          : 'Hoy: sin trazabilidad. Los registros se pierden en el hueco y quedan huérfanos.';
       }
       if (challenge.classList.contains('is-revealed')) replay();
     }
 
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => apply(!connected));
+    controls.hidden = false;
+    modeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const nextConnected = button.dataset.flowMode === 'connected';
+        if (nextConnected !== connected) apply(nextConnected);
+      });
+    });
     apply(false);
     return { replay };
   }

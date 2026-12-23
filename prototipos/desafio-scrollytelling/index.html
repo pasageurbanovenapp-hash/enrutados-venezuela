@@ -94,7 +94,15 @@
                 aria-label="Flujo de datos incompleto: la información no conecta a los actores"
                 data-flow-graphic
               >
-                <svg viewBox="0 0 420 112" aria-hidden="true" focusable="false">
+                <svg viewBox="0 -4 420 140" aria-hidden="true" focusable="false">
+                  <g class="flow-labels">
+                    <text class="flow-label" x="6" y="15" text-anchor="start">Pasajero</text>
+                    <text class="flow-label" x="210" y="15" text-anchor="middle">
+                      Unidad 018 · Ruta 05
+                    </text>
+                    <text class="flow-label" x="414" y="15" text-anchor="end">Asociación</text>
+                  </g>
+
                   <path class="flow-bridge" d="M 18 46 H 402" />
                   <path class="flow-seg flow-seg--left" d="M 18 46 H 186" />
                   <path class="flow-seg flow-seg--right" d="M 238 46 H 402" />
@@ -119,6 +127,11 @@
                     <path d="M 219 78 L 195 102" />
                   </g>
 
+                  <g class="flow-hub">
+                    <circle cx="207" cy="90" r="10" />
+                    <path class="flow-hub__check" d="M 202 90 l 4 4 l 7 -8" />
+                  </g>
+
                   <g class="flow-packets" aria-hidden="true">
                     <circle class="flow-packet flow-packet--a" cx="46" cy="46" r="4.4" />
                     <circle class="flow-packet flow-packet--b" cx="86" cy="46" r="4.4" />
@@ -126,17 +139,51 @@
                     <circle class="flow-packet flow-packet--d" cx="352" cy="46" r="4.4" />
                     <circle class="flow-packet flow-packet--e" cx="388" cy="46" r="4.4" />
                   </g>
+
+                  <text
+                    class="flow-caption flow-caption--current"
+                    x="210"
+                    y="126"
+                    text-anchor="middle"
+                  >
+                    <tspan class="flow-caption__danger">conexión incompleta</tspan><tspan class="flow-caption__muted"> · registros huérfanos</tspan>
+                  </text>
+                  <text
+                    class="flow-caption flow-caption--connected"
+                    x="210"
+                    y="126"
+                    text-anchor="middle"
+                  >
+                    registro verificable
+                  </text>
                 </svg>
               </div>
-              <button
-                class="mini-flow__toggle"
-                type="button"
-                aria-controls="flow-graphic"
-                data-flow-toggle
+              <div
+                class="mini-flow__controls"
+                role="group"
+                aria-label="Cambiar vista del diagrama"
+                data-flow-controls
                 hidden
               >
-                Ver con la plataforma
-              </button>
+                <button
+                  class="mini-flow__view"
+                  type="button"
+                  aria-pressed="true"
+                  aria-controls="flow-graphic"
+                  data-flow-mode="current"
+                >
+                  Hoy: sin trazabilidad
+                </button>
+                <button
+                  class="mini-flow__view"
+                  type="button"
+                  aria-pressed="false"
+                  aria-controls="flow-graphic"
+                  data-flow-mode="connected"
+                >
+                  Con la plataforma
+                </button>
+              </div>
               <p class="sr-only" role="status" data-flow-status></p>
             </div>
           </div>
