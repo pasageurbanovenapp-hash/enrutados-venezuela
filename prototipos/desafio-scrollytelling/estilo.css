@@ -48,6 +48,8 @@
   --cyan-soft: rgba(56, 226, 255, 0.12);
   --orange: #ffa24a;
   --orange-soft: rgba(255, 162, 74, 0.12);
+  --action: #ffb463;
+  --action-strong: #ff8a2e;
   --line: rgba(166, 185, 230, 0.2);
   --error: #ef4444;
 
@@ -588,10 +590,11 @@ svg {
   padding: 0 18px;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--ink);
+  background: linear-gradient(135deg, var(--action), var(--action-strong));
+  box-shadow: 0 14px 30px rgba(255, 138, 46, 0.28);
+  color: var(--bg);
   cursor: pointer;
   font-family: var(--sans);
   font-size: var(--fs-sm);
@@ -599,8 +602,8 @@ svg {
   letter-spacing: 0;
   line-height: 1;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .mini-flow__toggle[hidden] {
@@ -609,14 +612,13 @@ svg {
 
 @media (hover: hover) {
   .mini-flow__toggle:hover {
-    border-color: var(--cyan);
-    background: var(--cyan-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(255, 138, 46, 0.34);
   }
 }
 
 .mini-flow__toggle:active {
-  border-color: var(--cyan);
-  background: var(--cyan-soft);
+  transform: scale(0.98);
 }
 
 @keyframes flow-dash {
@@ -673,7 +675,7 @@ svg {
   display: none;
 }
 
-.challenge.is-revealed[data-pinned='true'] .card-progress {
+.challenge.is-card-stage-entered[data-pinned='true'] .card-progress {
   position: absolute;
   right: clamp(28px, 3.2vw, 48px);
   bottom: 24px;
@@ -721,21 +723,20 @@ svg {
   min-height: inherit;
   padding: clamp(28px, 3.2vw, 48px);
   overflow: hidden;
-  border: 1px solid rgba(166, 185, 230, 0.24);
+  border: 1px solid color-mix(in srgb, var(--tone, var(--cyan)) 24%, var(--line));
   background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--tone, var(--cyan)) 9%, transparent),
+      transparent 62%
+    ),
     linear-gradient(
       155deg,
       color-mix(in srgb, var(--surface) 90%, var(--ink) 10%),
       color-mix(in srgb, var(--bg-soft) 88%, var(--bg))
     );
-  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--tone, var(--cyan)) 55%, transparent);
-  clip-path: polygon(
-    0 0,
-    calc(100% - 36px) 0,
-    100% 36px,
-    100% 100%,
-    0 100%
-  );
+  border-radius: 22px;
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--tone, var(--cyan)) 35%, transparent);
 }
 
 .card__inner::before {
@@ -761,22 +762,6 @@ svg {
   pointer-events: none;
 }
 
-.card__inner::after {
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  right: 0;
-  width: 36px;
-  height: 36px;
-  content: '';
-  background: linear-gradient(
-    225deg,
-    rgba(244, 247, 255, 0.18),
-    rgba(244, 247, 255, 0.03)
-  );
-  clip-path: polygon(0 0, 100% 100%, 0 100%);
-}
-
 .card__title,
 .card__questions,
 .card__data,
@@ -794,21 +779,20 @@ svg {
   transform: translate(50%, -50%) scale(1);
 }
 
-.card--cyan {
+.card--passenger {
   --tone: var(--cyan);
 }
 
-.card--orange {
-  --tone: var(--orange);
+.card--unit {
+  --tone: #00c896;
 }
 
-.card--soft {
-  --tone: var(--ink-soft);
+.card--association {
+  --tone: #a855f7;
 }
 
 .card__title {
   margin: 0;
-  padding-right: 34px;
   color: var(--ink);
   font-size: var(--fs-xl);
   font-weight: 700;
@@ -915,6 +899,33 @@ svg {
   transform: translateY(0);
 }
 
+.challenge.reveal-ready .challenge-title.kt-cascade {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.challenge-title.kt-cascade .kt-w {
+  display: inline-block;
+  overflow: hidden;
+  padding-right: 0.08em;
+  padding-bottom: 0.09em;
+  margin-right: -0.08em;
+  margin-bottom: -0.09em;
+  vertical-align: bottom;
+}
+
+.challenge-title.kt-cascade .kt-wi {
+  display: inline-block;
+  transform: translateY(118%);
+  transition: transform 0.85s var(--ease-out);
+  transition-delay: var(--delay, 110ms);
+}
+
+.challenge-title.kt-cascade.is-in .kt-wi {
+  transform: translateY(0);
+}
+
 .challenge.reveal-ready .card {
   opacity: 0;
   transform: translateY(18px);
@@ -926,6 +937,39 @@ svg {
 .challenge.reveal-ready .card.is-visible {
   opacity: 1;
   transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .challenge.reveal-ready .card__questions li,
+  .challenge.reveal-ready .card__data li,
+  .challenge.reveal-ready .card__note {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s var(--ease-out);
+  }
+
+  .challenge.reveal-ready .card.is-text-revealed .card__questions li,
+  .challenge.reveal-ready .card.is-text-revealed .card__data li,
+  .challenge.reveal-ready .card.is-text-revealed .card__note {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .challenge.reveal-ready .card.is-text-revealed .card__questions li:nth-child(2),
+  .challenge.reveal-ready .card.is-text-revealed .card__data li:nth-child(2) {
+    transition-delay: 100ms;
+  }
+
+  .challenge.reveal-ready .card.is-text-revealed .card__questions li:nth-child(3),
+  .challenge.reveal-ready .card.is-text-revealed .card__data li:nth-child(3) {
+    transition-delay: 200ms;
+  }
+
+  .challenge.reveal-ready .card.is-text-revealed .card__note {
+    transition-delay: 300ms;
+  }
 }
 
 /* ── Cierre ─────────────────────────────────────────────────────────────── */
@@ -1077,6 +1121,11 @@ svg {
   .challenge.reveal-ready .card {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .challenge-title.kt-cascade .kt-wi {
+    transform: none !important;
+    transition: none !important;
   }
 
   .challenge[data-pinned='true'] {
