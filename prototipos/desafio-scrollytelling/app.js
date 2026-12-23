@@ -73,6 +73,12 @@
     cards.slice(index).forEach((card) => card.classList.add('is-visible'));
   };
 
+  const setActiveCard = (index) => {
+    cards.forEach((card, cardIndex) => {
+      card.classList.toggle('is-active', cardIndex === index);
+    });
+  };
+
   function revealNow() {
     if (revealed) return;
     revealed = true;
@@ -138,6 +144,7 @@
     challenge.removeAttribute('data-pinned');
     challenge.style.removeProperty('--track');
     challenge.style.removeProperty('--parallax');
+    cards.forEach((card) => card.classList.remove('is-active'));
     observeCards();
   }
 
@@ -171,10 +178,12 @@
     const trackIndex =
       smoothstep(0.18, 0.38, pinProgress) +
       smoothstep(0.58, 0.78, pinProgress);
+    const activeIndex = clamp(Math.round(trackIndex), 0, cards.length - 1);
 
     challenge.style.setProperty('--track', trackIndex.toFixed(4));
+    setActiveCard(activeIndex);
     if (cardProgress) {
-      cardProgress.dataset.step = String(Math.round(trackIndex));
+      cardProgress.dataset.step = String(activeIndex);
     }
   }
 
