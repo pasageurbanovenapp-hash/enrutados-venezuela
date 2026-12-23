@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Prototipo · El desafío · Enrutados</title>
+  <meta
+    name="description"
+    content="Prototipo aislado de una sección scrollytelling: pin, reveal y tres tarjetas que se relevan."
+  >
+  <link rel="icon" type="image/svg+xml" href="assets/brand/enrutados-symbol.svg">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <div class="brand">
+        <img
+          class="brand__mark"
+          src="assets/brand/enrutados-symbol.svg"
+          alt=""
+          width="42"
+          height="33"
+          aria-hidden="true"
+        >
+        <span class="brand__text">
+          <span class="brand__name">enrutados</span>
+          <span class="brand__country">Venezuela</span>
+        </span>
+      </div>
+      <span class="topbar__tag">Prototipo aislado</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="cover" id="inicio" aria-labelledby="cover-title">
+      <div class="cover__mark" aria-hidden="true">
+        <img src="assets/brand/enrutados-symbol.svg" alt="">
+      </div>
+      <div class="wrap cover__inner">
+        <p class="cover__kicker">El desafío · Sección aislada</p>
+        <h1 id="cover-title">El desafío</h1>
+        <p class="cover__lede">
+          Tres actores miran la misma operación. Ninguno ve el mismo registro.
+          Desliza para entrar.
+        </p>
+        <p class="cover__cue" aria-hidden="true"><span>Desliza</span><i></i></p>
+      </div>
+    </section>
+
+    <section
+      class="challenge"
+      id="desafio"
+      data-challenge
+      aria-labelledby="challenge-title"
+    >
+      <div class="challenge-sticky">
+        <div class="challenge-bg" aria-hidden="true">
+          <div class="challenge-bg__grid"></div>
+          <div class="challenge-bg__glow challenge-bg__glow--cyan"></div>
+          <div class="challenge-bg__glow challenge-bg__glow--orange"></div>
+        </div>
+
+        <div class="wrap challenge-grid">
+          <div class="challenge-copy">
+            <p class="eyebrow" data-reveal style="--reveal-delay: 0ms">El desafío</p>
+            <h2
+              class="challenge-title"
+              id="challenge-title"
+              data-reveal
+              style="--reveal-delay: 90ms"
+            >
+              Hoy, el transporte público urbano opera sin trazabilidad.
+            </h2>
+            <p class="challenge-body" data-reveal style="--reveal-delay: 180ms">
+              Hay movimiento todos los días, pero poca información para
+              entenderlo. Sin registros consistentes, la operación pierde
+              transparencia, trazabilidad y capacidad de mejora.
+            </p>
+
+            <div
+              class="mini-flow"
+              data-mini-flow
+              data-state="current"
+              data-reveal
+              style="--reveal-delay: 300ms"
+            >
+              <div
+                class="mini-flow__graphic"
+                id="flow-graphic"
+                role="img"
+                aria-label="Flujo de datos incompleto: la información no conecta a los actores"
+                data-flow-graphic
+              >
+                <svg viewBox="0 0 420 112" aria-hidden="true" focusable="false">
+                  <path class="flow-bridge" d="M 18 46 H 402" />
+                  <path class="flow-seg flow-seg--left" d="M 18 46 H 186" />
+                  <path class="flow-seg flow-seg--right" d="M 238 46 H 402" />
+
+                  <circle class="flow-node flow-node--1" cx="26" cy="46" r="5" />
+                  <circle class="flow-node flow-node--2" cx="122" cy="46" r="5" />
+                  <circle class="flow-node flow-node--3" cx="300" cy="46" r="5" />
+                  <circle class="flow-node flow-node--4" cx="394" cy="46" r="5" />
+
+                  <g class="flow-bus">
+                    <rect class="flow-bus__body" x="174" y="24" width="72" height="38" rx="13" />
+                    <rect class="flow-bus__window" x="189" y="33" width="19" height="12" rx="3" />
+                    <rect class="flow-bus__window" x="214" y="33" width="19" height="12" rx="3" />
+                    <circle class="flow-bus__wheel" cx="192" cy="64" r="5" />
+                    <circle class="flow-bus__wheel" cx="228" cy="64" r="5" />
+                  </g>
+
+                  <g class="flow-x">
+                    <path d="M 195 78 L 219 102" />
+                    <path d="M 219 78 L 195 102" />
+                  </g>
+                </svg>
+              </div>
+              <button
+                class="mini-flow__toggle"
+                type="button"
+                aria-controls="flow-graphic"
+                data-flow-toggle
+                hidden
+              >
+                Ver con la plataforma
+              </button>
+              <p class="sr-only" role="status" data-flow-status></p>
+            </div>
+          </div>
+
+          <div class="card-stage">
+            <div class="card-track">
+              <article class="card card--cyan" aria-labelledby="card-pasajero">
+                <div class="card__inner">
+                  <h3 class="card__title" id="card-pasajero">Pasajero</h3>
+                  <ul class="card__questions">
+                    <li>¿Dónde consigo efectivo?</li>
+                    <li>¿Qué otras opciones de pago usa el transporte público?</li>
+                    <li>¿La unidad de la ruta está cerca?</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="card card--orange" aria-labelledby="card-unidad">
+                <div class="card__inner">
+                  <h3 class="card__title" id="card-unidad">
+                    Unidad 018
+                    <span class="card__route">· Ruta 05</span>
+                  </h3>
+                  <ul class="card__data" aria-label="Estado ilustrativo de la unidad">
+                    <li>sin registro</li>
+                    <li>sin respaldo</li>
+                    <li>sin evidencia</li>
+                  </ul>
+                  <p class="card__note">Datos ilustrativos</p>
+                </div>
+              </article>
+
+              <article class="card card--soft" aria-labelledby="card-asociacion">
+                <div class="card__inner">
+                  <h3 class="card__title" id="card-asociacion">Asociación</h3>
+                  <ul class="card__questions">
+                    <li>¿Cuántas unidades salieron?</li>
+                    <li>¿Cuántos viajes hicieron?</li>
+                    <li>¿Dónde están los datos?</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <div
+              class="card-progress"
+              aria-hidden="true"
+              data-card-progress
+              data-step="0"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="outro" aria-label="Fin del prototipo">
+      <div class="wrap outro__inner">
+        <p class="eyebrow">Fin del prototipo</p>
+        <p class="outro__text">La sección se libera. El scroll sigue.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
