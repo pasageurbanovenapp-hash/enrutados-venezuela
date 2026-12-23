@@ -28,20 +28,29 @@
 
   function setupMiniFlow() {
     const flow = document.querySelector('[data-mini-flow]');
-    if (!flow) return;
+    if (!flow) return null;
 
     const toggle = flow.querySelector('[data-flow-toggle]');
     const graphic = flow.querySelector('[data-flow-graphic]');
     const status = flow.querySelector('[data-flow-status]');
-    if (!toggle || !graphic) return;
+    if (!toggle || !graphic) return null;
 
     const labels = {
-      current: 'Flujo de datos incompleto: la información no conecta a los actores',
+      current:
+        'Flujo de datos incompleto: los datos viajan y se pierden en el hueco entre actores',
       connected:
-        'Flujo de datos conectado: pasajero, unidad y asociación comparten el mismo registro',
+        'Flujo de datos conectado: el registro atraviesa el bus y une a los tres actores',
     };
 
     let connected = false;
+
+    /* Reinicia las animaciones de una pasada (paquetes y X) para que cada
+       alternancia cuente otra vez la pérdida o el trayecto conectado. */
+    function replay() {
+      flow.classList.remove('is-anim');
+      void flow.offsetWidth;
+      flow.classList.add('is-anim');
+    }
 
     function apply(nextConnected) {
       connected = nextConnected;
@@ -56,16 +65,18 @@
       if (status) {
         status.textContent = connected
           ? 'Vista con la plataforma: la información se conecta.'
-          : 'Situación actual: la información está desconectada.';
+          : 'Situación actual: la información se pierde al no conectarse.';
       }
+      if (challenge.classList.contains('is-revealed')) replay();
     }
 
     toggle.hidden = false;
     toggle.addEventListener('click', () => apply(!connected));
     apply(false);
+    return { replay };
   }
 
-  setupMiniFlow();
+  const miniFlow = setupMiniFlow();
 
   const sticky = challenge.querySelector('.challenge-sticky');
   const cards = Array.from(challenge.querySelectorAll('.card'));
@@ -114,6 +125,7 @@
     revealed = true;
     challenge.classList.add('is-revealed');
     challengeTitle?.classList.add('is-in');
+    miniFlow?.replay();
     if (pinEnabled) {
       showCardsFrom(1);
       requestUpdate();

@@ -42,7 +42,11 @@ Abre `http://localhost:8785/`.
 - **Sin JavaScript:** todo el contenido queda visible y estático.
 - El mini flujo tiene un botón que alterna **situación actual** y **con la plataforma**. El estado conectado es ilustrativo: une la línea, retira la X y enciende los nodos.
 - El botón del mini flujo está oculto sin JavaScript para no dejar un control muerto; con movimiento reducido sigue funcionando y el cambio es instantáneo.
-- El mini flujo no tiene bucles decorativos (D8): la línea, los nodos y el bus entran una vez; el botón anima el cambio de estado.
+- **Los datos que se pierden ahora se ven:** en la situación actual, cinco paquetes viajan por la línea desde ambos lados y **caen al llegar al hueco** del bus, desvaneciéndose; en cada alternancia del toggle la secuencia se repite (una sola pasada, sin bucles). Con la plataforma, los paquetes **atraviesan el bus** de punta a punta.
+- **Color con oficio:** los paquetes son **naranjas mientras se pierden** (señal de calle) y pasan a **cian cuando el registro fluye** (marca).
+- **El bus llega con oficio:** entra desde la izquierda con las ruedas girando, se asienta con un pequeño rebote de suspensión y enciende el faro con un parpadeo; su haz apunta a la derecha y se intensifica en cian al conectar.
+- La X de "conexión incompleta" pulsa al revelarse y **vuelve a latir en cada alternancia** a situación actual.
+- El mini flujo no tiene bucles decorativos (D8): paquetes, línea, nodos y bus entran una vez por activación; el botón anima el cambio de estado.
 - La pista de progreso de las tarjetas es `aria-hidden`; las tres tarjetas siguen completas en el DOM.
 - Los guiones de la unidad son marcadores CSS cortos, no rayas largas en el texto.
 

@@ -513,7 +513,50 @@ svg {
 .flow-bus__wheel {
   fill: var(--ink-soft);
   opacity: 0.8;
+  transform-box: fill-box;
+  transform-origin: center;
 }
+
+.flow-bus__beam {
+  fill: var(--cyan);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.flow-bus__light {
+  fill: #ffffff;
+  opacity: 0;
+}
+
+.flow-packets {
+  pointer-events: none;
+}
+
+.flow-packet {
+  fill: var(--action);
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 0.9;
+  opacity: 0;
+  transition: fill 0.3s ease;
+}
+
+/* Con la plataforma los datos fluyen: los paquetes vuelven al cian de marca. */
+.mini-flow[data-state='connected'] .flow-packet {
+  fill: var(--cyan);
+}
+
+/* Distancias de viaje y caída por paqueto: terminan en el hueco (x≈210). */
+.flow-packet--a { --viaje: 150px; }
+.flow-packet--b { --viaje: 110px; }
+.flow-packet--c { --viaje: 66px; }
+.flow-packet--d { --viaje: -128px; }
+.flow-packet--e { --viaje: -164px; }
+/* En estado conectado todos corren hacia la derecha. */
+.flow-packet--a { --atraviesa: 336px; }
+.flow-packet--b { --atraviesa: 296px; }
+.flow-packet--c { --atraviesa: 252px; }
+.flow-packet--d { --atraviesa: 44px; }
+.flow-packet--e { --atraviesa: 12px; }
 
 .flow-x {
   fill: none;
@@ -549,13 +592,67 @@ svg {
 }
 
 .challenge.is-revealed .flow-bus {
-  animation: flow-bus-float 1.2s var(--ease-out) both;
+  animation: flow-bus-arrive 1.1s var(--ease-out) both;
   transform-box: fill-box;
   transform-origin: center;
 }
 
+.challenge.is-revealed .flow-bus__wheel {
+  animation: flow-wheel 0.55s ease-out both;
+}
+
+.challenge.is-revealed .flow-bus__light {
+  animation: flow-light-on 0.5s ease-out 0.55s both;
+}
+
+.challenge.is-revealed .flow-bus__beam {
+  animation: flow-beam-on 0.6s ease-out 0.62s both;
+}
+
 .challenge.is-revealed .flow-x {
   animation: flow-x-pulse 1.6s ease-out both;
+}
+
+/* Reactivación en cada alternancia de estado: la X vuelve a latir y los
+   paquetes cuentan otra vez la pérdida (o el trayecto conectado). */
+.mini-flow.is-anim[data-state='current'] .flow-x {
+  animation: flow-x-pulse 1.6s ease-out both;
+}
+
+.mini-flow.is-anim[data-state='current'] .flow-packet--a {
+  animation: packet-fall 1.5s var(--ease-out) 0.15s both;
+}
+.mini-flow.is-anim[data-state='current'] .flow-packet--b {
+  animation: packet-fall 1.5s var(--ease-out) 0.5s both;
+}
+.mini-flow.is-anim[data-state='current'] .flow-packet--c {
+  animation: packet-fall 1.5s var(--ease-out) 0.85s both;
+}
+.mini-flow.is-anim[data-state='current'] .flow-packet--d {
+  animation: packet-fall 1.5s var(--ease-out) 0.35s both;
+}
+.mini-flow.is-anim[data-state='current'] .flow-packet--e {
+  animation: packet-fall 1.5s var(--ease-out) 0.7s both;
+}
+
+.mini-flow.is-anim[data-state='connected'] .flow-packet--a {
+  animation: packet-through 1.3s var(--ease-in-out) 0.25s both;
+}
+.mini-flow.is-anim[data-state='connected'] .flow-packet--b {
+  animation: packet-through 1.3s var(--ease-in-out) 0.4s both;
+}
+.mini-flow.is-anim[data-state='connected'] .flow-packet--c {
+  animation: packet-through 1.3s var(--ease-in-out) 0.55s both;
+}
+.mini-flow.is-anim[data-state='connected'] .flow-packet--d {
+  animation: packet-through 1.3s var(--ease-in-out) 0.3s both;
+}
+.mini-flow.is-anim[data-state='connected'] .flow-packet--e {
+  animation: packet-through 1.3s var(--ease-in-out) 0.45s both;
+}
+
+.mini-flow[data-state='connected'] .flow-bus__beam {
+  opacity: 0.3;
 }
 
 .mini-flow[data-state='connected'] .flow-bridge {
@@ -619,6 +716,91 @@ svg {
 
 .mini-flow__toggle:active {
   transform: scale(0.98);
+}
+
+@keyframes flow-bus-arrive {
+  0% {
+    transform: translate(-16px, 0);
+  }
+  55% {
+    transform: translate(0, -1.4px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes flow-wheel {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(170deg);
+  }
+}
+
+@keyframes flow-light-on {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes flow-beam-on {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.16;
+  }
+}
+
+@keyframes packet-fall {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--viaje), 0) scale(1);
+    opacity: 1;
+  }
+  58% {
+    transform: translate(var(--viaje), 3px) scale(0.94);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(calc(var(--viaje) + 10px), 52px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes packet-through {
+  0% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--atraviesa), 0) scale(1);
+    opacity: 0;
+  }
 }
 
 @keyframes flow-dash {
