@@ -1,12 +1,10 @@
 # CONVENIO MARCO DE COLABORACIÓN PILOTO
 ## PARA LA GESTIÓN DIGITAL DEL PASAJE EN TRANSPORTE URBANO
 
-> **BORRADOR 2.0 — para revisión del abogado.** Sustituye al convenio del 2026-10-11. Los cambios
-> están auditados en `../03-interno/AUDITORIA-CONVENIO-MARCO-2026-11-16.md`.
+> **BORRADOR 2.0 — para revisión del abogado.** Sustituye al convenio del 2026-10-11.
 >
 > **Revisión 2026-12-19:** incorpora el **riel de pago directo**, la **medición de la operación** y el
-> **cifrado en reposo** ya implementado (delta de diciembre;
-> `../03-interno/AUDITORIA-DELTA-DICIEMBRE-2026-12-18.md`).
+> **cifrado en reposo** ya implementado.
 >
 > ⚠️ **Pendientes antes de firmar**: régimen de responsabilidad (cláusula duodécima) y facturación
 > (cláusula quinta) y decisión sobre recarga prepaga (Anexo B).
@@ -162,7 +160,7 @@ EL OPERADOR se obliga a:
   las **72 horas** siguientes a su detección.
 
 > ⚠️ *(Si en el futuro se pacta una contraprestación, la facturación y el RIF se regulan por anexo.
-> Hoy el convenio es sin costo y no hay nada que facturar: ver la auditoría, §3.)*
+> Hoy el convenio es sin costo y no hay nada que facturar.)*
 
 ### SEXTA — OBLIGACIONES DE LA ASOCIACIÓN
 

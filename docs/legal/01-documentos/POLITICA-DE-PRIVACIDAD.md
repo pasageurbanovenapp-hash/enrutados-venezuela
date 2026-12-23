@@ -3,23 +3,12 @@
 > **BORRADOR 2.0 — para revisión del propietario y del abogado.** Apellido del responsable y correo
 > definitivo: **cerrados el 2026-12-19**. La publicación sigue supeditada a la revisión del abogado.
 >
-> Sustituye a la **versión 1.0 del 29 de mayo de 2025**. Los cambios están auditados en
-> `../03-interno/AUDITORIA-POLITICA-PRIVACIDAD-2026-11-16.md`.
+> Sustituye a la **versión 1.0 del 29 de mayo de 2025**.
 >
 > **Revisión 2026-12-19:** incorpora las **declaraciones de pago directo**, la **medición de la
-> operación**, la **cámara/OCR** y el **cifrado en reposo** ya implementado (delta de diciembre;
-> `../03-interno/AUDITORIA-DELTA-DICIEMBRE-2026-12-18.md`).
+> operación**, la **cámara/OCR** y el **cifrado en reposo** ya implementado.
 
 **Versión 2.0 — 2026-12-19** · **Responsable:** Elvis Polanco · **RIF:** V-165025330
-
-<!--
-  PENDIENTES ANTES DE PUBLICAR:
-  1. (CERRADO) Apellido del responsable: Polanco.
-  2. (CERRADO 2026-12-19) Correo definitivo: urbanpassage.mvp2025@gmail.com (el correo de contacto y
-     soporte; el de privacidad en dominio propio no existe). Decisión del propietario.
-  3. (CERRADO 2026-12-19) Fecha de entrada en vigor: 2026-12-19.
-  4. Ubicación pública del documento: https://pasageurbanovenapp-hash.github.io/enrutados-venezuela/
--->
 
 ---
 

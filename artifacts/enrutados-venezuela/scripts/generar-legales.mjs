@@ -1,18 +1,18 @@
 /**
  * Genera las páginas públicas de Política de Privacidad y Términos para la landing.
  *
- * Fuente única (canónica, NO se commitea al repo público de la landing):
+ * Fuente única (canónica, versionada en docs/legal/01-documentos/):
  *   ../../../docs/legal/01-documentos/{POLITICA-DE-PRIVACIDAD,TERMINOS-Y-CONDICIONES}.md
  *
- * Salida que SÍ se commitea y despliega con la landing:
+ * Salida que se commitea y despliega con la landing:
  *   public/legal/privacidad.html
  *   public/legal/terminos.html
  *   src/data/legal-status.ts  (bandera LEGAL_ES_BORRADOR para el footer)
  *
  * Garantías de transparencia:
  * - Solo se publica lo que está después de la primera línea `---` (cláusulas íntegras),
- *   más la línea de versión y fecha. Nunca pasa a producción el preámbulo con enlaces
- *   a `03-interno/`, `02-expediente/`, comentarios de pendientes ni rutas del repo privado.
+ *   más la línea de versión y fecha. El preámbulo de revisión no se publica y el script
+ *   aborta si el HTML generado contiene referencias internas conocidas.
  * - Si el documento canónico contiene la palabra BORRADOR, las páginas llevan aviso
  *   visible de revisión jurídica pendiente, `noindex` y los enlaces del footer se
  *   etiquetan como borrador. Al quitar BORRADOR del canónico y reejecutar este script
