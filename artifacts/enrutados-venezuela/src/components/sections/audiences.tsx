@@ -22,13 +22,13 @@ const suave = (t: number) => t * t * (3 - 2 * t);
 const tramo = (p: number, a: number, b: number) =>
   suave(clamp01((p - a) / (b - a)));
 
-/* Ventanas de la escena, en progreso total (0 = la escena empieza a entrar). */
-const HALO = [0, 0.1] as const;
+/* Ventanas de la escena, en progreso total (0 = la escena empieza a entrar).
+   El halo ya no tiene ventana: está encendido siempre. */
 const TITULO = [0.08, 0.26] as const;
 const ARGUMENTO = [0.22, 0.38] as const;
 const TARJETAS = [0.4, 0.48] as const;
-const RELEVO_1 = [0.52, 0.62] as const;
-const RELEVO_2 = [0.7, 0.8] as const;
+const RELEVO_1 = [0.49, 0.57] as const;
+const RELEVO_2 = [0.63, 0.71] as const;
 const CARTAS_DESDE = 0.42;
 
 /* Tecleo: una letra cada 18 ms. */
@@ -125,7 +125,7 @@ export function Audiences() {
       const total = Math.max(1, scene.offsetHeight);
       const p = clamp01((window.innerHeight - rect.top) / total);
 
-      scene.style.setProperty('--aud-halo', tramo(p, HALO[0], HALO[1]).toFixed(4));
+      /* El halo ya no depende del scroll: está encendido siempre. */
       scene.style.setProperty('--aud-title', tramo(p, TITULO[0], TITULO[1]).toFixed(4));
       scene.style.setProperty(
         '--aud-copy',
@@ -167,7 +167,6 @@ export function Audiences() {
       }
       scene.removeAttribute('data-pinned');
       for (const name of [
-        '--aud-halo',
         '--aud-title',
         '--aud-copy',
         '--aud-stage',
@@ -211,6 +210,7 @@ export function Audiences() {
         <div className="aud-scene__halo" aria-hidden="true">
           <LightRays
             raysOrigin="top-right"
+            tilt={60}
             raysColor="#8fe8ff"
             raysSpeed={0.5}
             lightSpread={0.6}

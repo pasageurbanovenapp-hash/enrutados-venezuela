@@ -16,16 +16,13 @@
   overflow: clip;
 }
 
-/* El halo ocupa la escena; el JS lo enciende con --aud-halo. */
+/* El halo ocupa la escena y está encendido siempre: ya no depende del scroll. */
 .aud-scene__halo {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   opacity: 1;
-}
-.aud-scene[data-pinned='true'] .aud-scene__halo {
-  opacity: var(--aud-halo, 0);
 }
 
 .aud-scene__sticky {
@@ -34,7 +31,7 @@
   padding: clamp(96px, 12vh, 136px) 0 clamp(56px, 7vh, 88px);
 }
 .aud-scene[data-pinned='true'] {
-  height: 350svh;
+  height: 300svh;
 }
 .aud-scene[data-pinned='true'] .aud-scene__sticky {
   position: sticky;
