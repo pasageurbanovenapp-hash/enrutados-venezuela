@@ -141,3 +141,36 @@
 .ecosystem-tab.reveal:nth-child(3) {
   transition-delay: 0.18s;
 }
+
+/* ── Movimiento reducido: la coreografía se conserva como fundido ─────────
+   Las palabras no viajan por la máscara ni los bloques se desplazan: todo
+   aparece por opacidad, escalonado, sin un solo desplazamiento. Así la
+   página conserva ritmo con la preferencia activada. */
+@media (prefers-reduced-motion: reduce) {
+  .kt-cascade .kt-wi {
+    transform: none;
+    opacity: 0;
+    will-change: auto;
+    transition: opacity 0.5s ease;
+    transition-delay: calc(60ms + var(--i, 0) * 40ms);
+  }
+
+  .kt-cascade.is-in .kt-wi {
+    opacity: 1;
+  }
+
+  .kt-host .eyebrow,
+  .kt-host .section-copy,
+  .kt-host .hero-lede,
+  .kt-host .contact-copy,
+  .kt-host .hero-actions,
+  .kt-host .hero-proof {
+    transform: none;
+  }
+
+  /* Los wipes quedan descubiertos de entrada: el recorte animado no se
+     aplica con la preferencia activada. */
+  .kt-on .wipe {
+    clip-path: none;
+  }
+}

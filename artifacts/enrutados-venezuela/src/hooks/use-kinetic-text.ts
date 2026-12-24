@@ -11,14 +11,14 @@ import { splitIntoMaskedWords } from '@/lib/kinetic-text';
  *   los hijos: eyebrow → líneas del título → copia (ver motion.css).
  * - Observa los `.wipe` y les añade `is-in` al entrar en viewport.
  *
- * Con `prefers-reduced-motion` no se divide ni se observa nada: el texto
- * queda tal cual, visible y estático.
+ * El split y la observación siempre corren; con `prefers-reduced-motion`
+ * es el CSS (motion.css) quien cambia la coreografía por un fundido de
+ * opacidad escalonado, sin desplazamientos.
  */
 export function useKineticText(rootRef: RefObject<HTMLElement | null>): void {
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const titles = Array.from(
       root.querySelectorAll<HTMLElement>('.section-title, #hero-title'),

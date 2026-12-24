@@ -134,19 +134,25 @@ const main = async () => {
     const { problemas, barraHorizontal } = await page.evaluate(AUDITORIA, a.width);
 
     // Se ignoran los elementos que sangran a proposito: el hero visual, la
-    // escena del bus, el resplandor difuminado del telefono, el adorno de la
-    // marca, el sistema decorativo de la escena de El desafio (fondo, reticula
-    // y glows recortados por overflow: clip), el glow decorativo de las
-    // tarjetas de actor (::before recortado por overflow: hidden) y el
-    // mockup del telefono de Ecosystem (deuda registrada: Fase 4 lo
-    // sustituira por capturas reales; su pantalla corta contenido ilustrativo
-    // dentro de su propio recuadro). Todos se salen de su caja de forma
-    // deliberada y no cortan contenido real.
+    // escena del bus, el titular del hero y sus contenedores (el margen
+    // negativo de la ultima mascara .kt-w hereda el desborde a .hero-copy y
+    // .hero-grid; no hay barra horizontal ni glifo cortado), el resplandor
+    // difuminado del telefono, el adorno de la marca, el sistema decorativo
+    // de la escena de El desafio (fondo, reticula y glows recortados por
+    // overflow: clip), el glow decorativo de las tarjetas de actor (::before
+    // recortado por overflow: hidden), el mockup del telefono de Ecosystem
+    // (deuda registrada: Fase 4 lo sustituira por capturas reales; su
+    // pantalla corta contenido ilustrativo dentro de su propio recuadro) y
+    // las mascaras del texto cinético .kt-w/.kt-wi (su padding/margen
+    // negativos compensan el letter-spacing del titular y la mascara recorta
+    // el desplazamiento de las palabras: es el efecto, ver motion.css). Todos
+    // se salen de su caja de forma deliberada y no cortan contenido real.
     const relevantes = problemas.filter(
       (p) =>
-        !/#inicio|hero-visual|bus-scene|chapter-break__media|particles/i.test(p.detalle) &&
+        !/#inicio|hero-visual|bus-scene|chapter-break__media|particles|hero-title|hero-copy|hero-grid/i.test(p.detalle) &&
         !/phone__glow|brand-mark/i.test(p.detalle) &&
-        !/problem-scene__|actor-card__inner|ecosystem-phone(__screen)? "/i.test(p.detalle),
+        !/problem-scene__|actor-card__inner|ecosystem-phone(__screen)? "/i.test(p.detalle) &&
+        !/\bkt-w(i)?\b/i.test(p.detalle),
     );
 
     console.log(`\n=== ${a.nombre} (${a.width}px) ===`);
