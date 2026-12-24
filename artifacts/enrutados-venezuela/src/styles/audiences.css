@@ -108,7 +108,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--aud-stub, 120px);
   width: 100%;
-  max-width: 880px;
+  max-width: 780px;
   min-width: 0;
   margin: 0 auto;
   min-height: clamp(230px, 31vh, 300px);
