@@ -1,137 +1,551 @@
 /* ==========================================================================
-   El desafío — entrada calmada: las tarjetas se asientan en cascada y la
-   línea rota se traza después. Una sola vez al entrar en viewport.
-   Sin JS, con movimiento reducido o en móvil: la fila completa en reposo.
+   El desafío — escena pineada de tarjetas.
+
+   En escritorio el scroll recorre las tres tarjetas mientras el titular
+   permanece fijo a la izquierda. En móvil se apila y en movimiento reducido
+   se muestra todo estático. Sin JavaScript también queda la pila completa.
    ========================================================================== */
 
-.problem-section { background: rgba(22, 35, 95, 0.62); }
-
-/* ── Estado en reposo (también el estado final de la escena) ──────────── */
-.escena-problem__stage { position: relative; }
-
-.escena-problem__cabecera { padding-top: clamp(58px, 8vh, 86px); }
-
-.escena-problem__fila { position: relative; margin-top: 56px; }
-
-/* Línea rota entre actores. */
-.linea-rota {
-  position: absolute; top: 32px; left: 0; right: 0; height: 1px;
-  z-index: 0; pointer-events: none;
-}
-.linea-rota__seg {
-  position: absolute; height: 1px;
-  transform-origin: left center; transform: scaleX(1);
-  background: linear-gradient(to right, transparent, var(--line) 30%, transparent);
-}
-.linea-rota__seg--m { background: linear-gradient(to right, transparent, var(--line) 30%, var(--line) 70%, transparent); }
-.linea-rota__seg--l { left: 2%; width: calc(33% - 20px); }
-.linea-rota__seg--m { left: calc(33% + 28px); width: calc(34% - 56px); }
-.linea-rota__seg--r { left: calc(67% + 16px); right: 2%; }
-.linea-rota__marca {
-  position: absolute; top: -4px; width: 9px; height: 9px;
-  transform: rotate(45deg);
-  border: 1px solid rgba(169, 182, 224, 0.28); border-radius: 2px;
-  background: var(--bg); opacity: 1;
-}
-.linea-rota__marca--a { left: calc(33% + 7px); }
-.linea-rota__marca--b { left: calc(67% - 9px); }
-
-/* Tarjetas de actor. */
-.escena-problem__tarjetas {
-  position: relative; z-index: 1;
-  display: flex; gap: 24px; justify-content: center; align-items: stretch;
-}
-.escena-problem__tarjeta {
-  width: min(420px, 36vw); min-height: 210px; padding: 28px 24px;
-  border: 1px solid; border-radius: 22px;
-  background: rgba(255, 255, 255, 0.03);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-.escena-problem__tarjeta--cyan { border-color: rgba(56, 226, 255, 0.2); }
-.escena-problem__tarjeta--orange { border-color: rgba(255, 162, 74, 0.2); }
-.escena-problem__tarjeta--gris { border-color: rgba(169, 182, 224, 0.2); }
-.escena-problem__tarjeta-kicker {
-  display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
-  font: 700 var(--fs-label) 'Space Mono', monospace;
-  letter-spacing: 0.13em; text-transform: uppercase;
-}
-.escena-problem__tarjeta-kicker i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.escena-problem__tarjeta--cyan .escena-problem__tarjeta-kicker { color: var(--cyan); }
-.escena-problem__tarjeta--cyan .escena-problem__tarjeta-kicker i { background: var(--cyan); }
-.escena-problem__tarjeta--orange .escena-problem__tarjeta-kicker { color: var(--orange); }
-.escena-problem__tarjeta--orange .escena-problem__tarjeta-kicker i { background: var(--orange); }
-.escena-problem__tarjeta--gris .escena-problem__tarjeta-kicker { color: var(--ink-soft); }
-.escena-problem__tarjeta--gris .escena-problem__tarjeta-kicker i { background: var(--ink-soft); }
-.escena-problem__tarjeta ul {
-  margin: 0; padding: 0; list-style: none;
-  display: grid; gap: 10px; flex: 1;
-}
-.escena-problem__tarjeta li { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.45; }
-.escena-problem__tarjeta--cyan li { padding-left: 14px; border-left: 2px solid rgba(56, 226, 255, 0.2); }
-.escena-problem__tarjeta--gris li { padding-left: 14px; border-left: 2px solid rgba(169, 182, 224, 0.2); }
-.escena-problem__tarjeta--orange li {
-  font-family: 'Space Mono', monospace; font-size: 0.85rem; letter-spacing: 0.02em;
-}
-.escena-problem__tarjeta-nota {
-  margin: 16px 0 0;
-  font: 400 0.62rem 'Space Mono', monospace; letter-spacing: 0.1em;
-  text-transform: uppercase; color: rgba(169, 182, 224, 0.35);
+.problem-scene {
+  --problem-pin-height: 280svh;
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
 }
 
-/* Cierre. */
-.escena-problem__cierre { text-align: center; margin-top: 48px; padding-bottom: clamp(58px, 8vh, 86px); }
-.escena-problem__cierre-label {
-  margin: 0 0 8px;
-  font: 400 0.7rem 'Space Mono', monospace; letter-spacing: 0.16em;
-  text-transform: uppercase; color: rgba(169, 182, 224, 0.45);
+.problem-scene__sticky {
+  position: relative;
+  padding: clamp(96px, 12vh, 136px) 0 clamp(72px, 9vh, 100px);
 }
-.escena-problem__cierre-texto {
-  margin: 0; font-size: 1.15rem; font-weight: 600;
-  letter-spacing: -0.02em; line-height: 1.4; color: var(--ink-soft);
-}
-.escena-problem__cierre-texto span { color: rgba(169, 182, 224, 0.5); font-weight: 400; }
 
-/* ── Entrada en cascada (JS + movimiento permitido) ───────────────────── */
+.problem-scene[data-pinned='true'] {
+  height: var(--problem-pin-height);
+}
+
+.problem-scene[data-pinned='true'] .problem-scene__sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  padding: clamp(80px, 10vh, 112px) 0 clamp(56px, 7vh, 88px);
+}
+
+/* ── Fondo que acompaña la escena ──────────────────────────────────────── */
+
+.problem-scene__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.problem-scene__grid {
+  position: absolute;
+  inset: -22%;
+  background-image:
+    linear-gradient(rgba(166, 185, 230, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(166, 185, 230, 0.055) 1px, transparent 1px);
+  background-size: 62px 62px;
+  mask-image: radial-gradient(ellipse at 55% 50%, black 0%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse at 55% 50%, black 0%, transparent 76%);
+  opacity: 0.7;
+  transform: translate3d(0, calc(var(--parallax, 0) * 28px), 0);
+}
+
+.problem-scene__glow {
+  position: absolute;
+  width: min(68vw, 900px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate3d(0, 0, 0);
+}
+
+.problem-scene__glow--cyan {
+  top: -28%;
+  right: -10%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--cyan) 16%, transparent),
+    transparent 64%
+  );
+  transform: translate3d(
+    calc(var(--parallax, 0) * 16px),
+    calc(var(--parallax, 0) * 24px),
+    0
+  );
+}
+
+.problem-scene__glow--orange {
+  bottom: -38%;
+  left: -16%;
+  width: min(48vw, 660px);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--orange) 10%, transparent),
+    transparent 65%
+  );
+  transform: translate3d(
+    calc(var(--parallax, 0) * -12px),
+    calc(var(--parallax, 0) * -20px),
+    0
+  );
+}
+
+/* ── Composición ───────────────────────────────────────────────────────── */
+
+.problem-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(40px, 6vw, 92px);
+  align-items: start;
+}
+
+.problem-scene[data-pinned='true'] .problem-grid {
+  align-items: center;
+}
+
+.problem-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 680px;
+}
+
+.problem-copy .section-title {
+  margin-top: 26px;
+  text-wrap: balance;
+}
+
+.problem-body {
+  --problem-reveal-delay: 500ms;
+  max-width: 520px;
+  margin: 28px 0 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* ── Tarjetas ──────────────────────────────────────────────────────────── */
+
+.problem-card-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-left: auto;
+}
+
+.problem-card-track {
+  display: grid;
+  gap: 18px;
+}
+
+.problem-card-progress {
+  display: none;
+}
+
+.problem-scene.is-card-stage-entered[data-pinned='true'] .problem-card-progress {
+  position: absolute;
+  right: clamp(28px, 3.2vw, 48px);
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.problem-card-progress span {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink-soft) 38%, transparent);
+  opacity: 1;
+  transition:
+    background-color 0.25s ease,
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.problem-card-progress[data-step='0'] span:nth-child(1),
+.problem-card-progress[data-step='1'] span:nth-child(2),
+.problem-card-progress[data-step='2'] span:nth-child(3) {
+  background: var(--cyan);
+  opacity: 1;
+  transform: scaleY(2);
+}
+
+.actor-card {
+  position: relative;
+  min-height: clamp(360px, 50vh, 480px);
+  filter: drop-shadow(
+    0 24px 42px color-mix(in srgb, var(--shadow) 60%, transparent)
+  );
+}
+
+.actor-card__inner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: inherit;
+  padding: clamp(28px, 3.2vw, 48px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tone, var(--cyan)) 24%, var(--line));
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--tone, var(--cyan)) 9%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--surface) 90%, var(--ink) 10%),
+      color-mix(in srgb, var(--bg-soft) 88%, var(--bg))
+    );
+  border-radius: 22px;
+  box-shadow: inset 0 2px 0
+    color-mix(in srgb, var(--tone, var(--cyan)) 35%, transparent);
+}
+
+.actor-card__inner::before {
+  position: absolute;
+  z-index: 0;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: min(82vw, 440px);
+  aspect-ratio: 1;
+  content: '';
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--tone, var(--cyan)) 22%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transform: translate(50%, -50%) scale(0.08);
+  transform-origin: center;
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.actor-card__title,
+.actor-card__questions,
+.actor-card__data,
+.actor-card__note {
+  position: relative;
+  z-index: 1;
+}
+
+.actor-card.is-active .actor-card__inner {
+  border-color: color-mix(in srgb, var(--tone, var(--cyan)) 55%, var(--line));
+}
+
+.actor-card.is-active .actor-card__inner::before {
+  opacity: 1;
+  transform: translate(50%, -50%) scale(1);
+}
+
+.actor-card--passenger {
+  --tone: var(--cyan);
+}
+
+.actor-card--unit {
+  --tone: var(--orange);
+}
+
+.actor-card--association {
+  --tone: var(--violet);
+}
+
+.actor-card__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.actor-card__route {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.actor-card__questions,
+.actor-card__data {
+  display: grid;
+  gap: 16px;
+  margin: clamp(22px, 3.5vh, 34px) 0 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: var(--fs-md);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  list-style: none;
+}
+
+.actor-card__questions li + li,
+.actor-card__data li + li {
+  padding-top: 16px;
+  border-top: 1px solid rgba(166, 185, 230, 0.16);
+}
+
+.actor-card__data {
+  color: var(--ink-on-image);
+  font-family: 'Space Mono', monospace;
+  font-size: var(--fs-base);
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
+.actor-card__data li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actor-card__data li::before {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 1px;
+  content: '';
+  background: var(--orange);
+}
+
+.actor-card__note {
+  margin: clamp(22px, 3vh, 30px) 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  color: var(--ink-soft);
+  font-family: 'Space Mono', monospace;
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── Estado pineado: el stage recorta y el track sube una tarjeta ──────── */
+
+.problem-scene[data-pinned='true'] .problem-card-stage {
+  height: min(560px, 64svh);
+  overflow: hidden;
+}
+
+.problem-scene[data-pinned='true'] .problem-card-track {
+  display: block;
+  height: 300%;
+  transform: translate3d(0, calc(var(--track, 0) * -33.333333%), 0);
+  will-change: transform;
+}
+
+.problem-scene[data-pinned='true'] .actor-card {
+  height: 33.333333%;
+  min-height: 0;
+  filter: none;
+}
+
+.problem-scene[data-pinned='true'] .actor-card__inner {
+  height: 100%;
+  min-height: 0;
+}
+
+/* ── Revelado de entrada ───────────────────────────────────────────────── */
+
 @media (prefers-reduced-motion: no-preference) {
-  .escena-problem:not(.is-in) .escena-problem__tarjeta {
+  .problem-scene.reveal-ready [data-problem-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.65s ease,
+      transform 0.8s var(--ease-out-expo);
+    transition-delay: var(--problem-reveal-delay, 0ms);
+  }
+
+  .problem-scene.is-revealed [data-problem-reveal] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .problem-scene.reveal-ready .actor-card {
     opacity: 0;
     transform: translateY(18px);
+    transition:
+      opacity 0.55s ease,
+      transform 0.65s var(--ease-out-expo);
   }
-  .escena-problem:not(.is-in) .linea-rota__seg {
-    transform: scaleX(0);
+
+  .problem-scene.reveal-ready .actor-card.is-visible {
+    opacity: 1;
+    transform: none;
   }
-  .escena-problem:not(.is-in) .linea-rota__marca,
-  .escena-problem:not(.is-in) .escena-problem__cierre {
+
+  .problem-scene.reveal-ready .actor-card__questions li,
+  .problem-scene.reveal-ready .actor-card__data li,
+  .problem-scene.reveal-ready .actor-card__note {
     opacity: 0;
-  }
-  .escena-problem:not(.is-in) .escena-problem__cierre {
     transform: translateY(12px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s var(--ease-out-expo);
+    transition-delay: 1000ms;
   }
 
-  .escena-problem__tarjeta {
-    transition:
-      opacity .5s var(--ease-out-expo),
-      transform .6s var(--ease-out-expo);
+  .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__questions li,
+  .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__data li,
+  .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__note {
+    opacity: 1;
+    transform: translateY(0);
   }
-  .escena-problem__tarjeta:nth-child(2) { transition-delay: 90ms; }
-  .escena-problem__tarjeta:nth-child(3) { transition-delay: 180ms; }
 
-  /* La línea rota se escribe después: cada tramo y su rombo, en orden. */
-  .linea-rota__seg { transition: transform .42s var(--ease-out-expo) 520ms; }
-  .linea-rota__seg--m { transition-delay: 900ms; }
-  .linea-rota__seg--r { transition-delay: 1280ms; }
-  .linea-rota__marca { transition: opacity .22s ease-out 900ms; }
-  .linea-rota__marca--b { transition-delay: 1280ms; }
-  .escena-problem__cierre {
-    transition:
-      opacity .5s var(--ease-out-expo) 1600ms,
-      transform .5s var(--ease-out-expo) 1600ms;
+  .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__questions li:nth-child(2),
+  .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__data li:nth-child(2) {
+    transition-delay: 1100ms;
+  }
+
+  .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__questions li:nth-child(3),
+  .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__data li:nth-child(3) {
+    transition-delay: 1200ms;
+  }
+
+  .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__note {
+    transition-delay: 1300ms;
   }
 }
 
-/* ── Móvil ────────────────────────────────────────────────────────────── */
-@media (max-width: 760px) {
-  .escena-problem__tarjetas { flex-direction: column; align-items: center; }
-  .escena-problem__tarjeta { width: min(100% - 30px, 560px); }
-  .linea-rota { display: none; }
+/* ── Adaptación: tablets, móviles y poca altura ─────────────────────────── */
+
+@media (max-width: 999px) {
+  .problem-grid {
+    grid-template-columns: 1fr;
+    gap: 52px;
+  }
+
+  .problem-copy {
+    max-width: 680px;
+  }
+
+  .problem-card-stage {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .problem-card-track {
+    gap: 16px;
+  }
+
+  .actor-card {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 680px) {
+  .problem-scene__sticky {
+    padding: 82px 0 64px;
+  }
+
+  .problem-copy .section-title {
+    margin-top: 20px;
+  }
+
+  .problem-body {
+    margin-top: 22px;
+  }
+
+  .actor-card {
+    min-height: 310px;
+  }
+
+  .actor-card__inner {
+    padding: 26px 24px;
+  }
+
+  .actor-card__questions,
+  .actor-card__data {
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .actor-card__questions li + li,
+  .actor-card__data li + li {
+    padding-top: 12px;
+  }
+
+  .actor-card__note {
+    margin-top: 20px;
+    padding-top: 12px;
+  }
+}
+
+@media (min-width: 1000px) and (max-height: 699px) {
+  .problem-scene__sticky {
+    padding-top: 88px;
+    padding-bottom: 52px;
+  }
+
+  .actor-card {
+    min-height: 320px;
+  }
+}
+
+/* ── Movimiento reducido: la escena no se pinea ni se oculta ────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-scene[data-pinned='true'] {
+    height: auto;
+  }
+
+  .problem-scene[data-pinned='true'] .problem-scene__sticky {
+    position: relative;
+    display: block;
+    height: auto;
+    padding: 82px 0 64px;
+  }
+
+  .problem-scene[data-pinned='true'] .problem-card-stage {
+    height: auto;
+    overflow: visible;
+  }
+
+  .problem-scene[data-pinned='true'] .problem-card-progress {
+    display: none;
+  }
+
+  .problem-scene[data-pinned='true'] .problem-card-track {
+    display: grid;
+    height: auto;
+    gap: 16px;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .problem-scene[data-pinned='true'] .actor-card {
+    height: auto;
+    min-height: 310px;
+  }
+
+  .problem-scene[data-pinned='true'] .actor-card__inner {
+    height: auto;
+    min-height: inherit;
+  }
+
+  .problem-scene [data-problem-reveal],
+  .problem-scene .actor-card,
+  .problem-scene .actor-card__questions li,
+  .problem-scene .actor-card__data li,
+  .problem-scene .actor-card__note {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
