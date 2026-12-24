@@ -7,7 +7,7 @@
    ========================================================================== */
 
 .problem-scene {
-  --problem-pin-height: 280svh;
+  --problem-pin-height: 420svh;
   position: relative;
   isolation: isolate;
   background: var(--bg);
@@ -360,15 +360,18 @@
   min-height: 0;
 }
 
-/* ── Revelado de entrada ───────────────────────────────────────────────── */
+/* ── Revelado de entrada ─────────────────────────────────────────────────
+   Aplica con cualquier preferencia: la escena de El desafío conserva su
+   coreografía (igual que el hero). En reduce el reset global deja pasar solo
+   la opacidad salvo que aquí se declare la propiedad; los transform van con
+   su propio override al final del archivo. */
 
-@media (prefers-reduced-motion: no-preference) {
   .problem-scene.reveal-ready [data-problem-reveal] {
     opacity: 0;
     transform: translateY(22px);
     transition:
-      opacity 0.65s ease,
-      transform 0.8s var(--ease-out-expo);
+      opacity 0.8s ease,
+      transform 1s var(--ease-out-expo);
     transition-delay: var(--problem-reveal-delay, 0ms);
   }
 
@@ -381,8 +384,8 @@
     opacity: 0;
     transform: translateY(18px);
     transition:
-      opacity 0.55s ease,
-      transform 0.65s var(--ease-out-expo);
+      opacity 0.7s ease,
+      transform 0.85s var(--ease-out-expo);
   }
 
   .problem-scene.reveal-ready .actor-card.is-visible {
@@ -396,8 +399,8 @@
     opacity: 0;
     transform: translateY(12px);
     transition:
-      opacity 0.3s ease,
-      transform 0.3s var(--ease-out-expo);
+      opacity 0.45s ease,
+      transform 0.45s var(--ease-out-expo);
     transition-delay: 1000ms;
   }
 
@@ -410,18 +413,17 @@
 
   .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__questions li:nth-child(2),
   .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__data li:nth-child(2) {
-    transition-delay: 1100ms;
+    transition-delay: 1300ms;
   }
 
   .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__questions li:nth-child(3),
   .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__data li:nth-child(3) {
-    transition-delay: 1200ms;
+    transition-delay: 1600ms;
   }
 
   .problem-scene.reveal-ready .actor-card.is-text-revealed .actor-card__note {
-    transition-delay: 1300ms;
+    transition-delay: 1900ms;
   }
-}
 
 /* ── Adaptación: tablets, móviles y poca altura ─────────────────────────── */
 
@@ -498,54 +500,17 @@
   }
 }
 
-/* ── Movimiento reducido: la escena no se pinea ni se oculta ────────────── */
+/* ── Movimiento reducido: El desafío conserva su coreografía ──────────────
+   Igual que el hero: el scroll manda y la escena no se apaga. El reset
+   global de reduce solo deja pasar opacidad/color en las transiciones; aquí
+   se devuelve transform a los elementos que suben (texto y preguntas). */
 
 @media (prefers-reduced-motion: reduce) {
-  .problem-scene[data-pinned='true'] {
-    height: auto;
-  }
-
-  .problem-scene[data-pinned='true'] .problem-scene__sticky {
-    position: relative;
-    display: block;
-    height: auto;
-    padding: 82px 0 64px;
-  }
-
-  .problem-scene[data-pinned='true'] .problem-card-stage {
-    height: auto;
-    overflow: visible;
-  }
-
-  .problem-scene[data-pinned='true'] .problem-card-progress {
-    display: none;
-  }
-
-  .problem-scene[data-pinned='true'] .problem-card-track {
-    display: grid;
-    height: auto;
-    gap: 16px;
-    transform: none !important;
-    will-change: auto;
-  }
-
-  .problem-scene[data-pinned='true'] .actor-card {
-    height: auto;
-    min-height: 310px;
-  }
-
-  .problem-scene[data-pinned='true'] .actor-card__inner {
-    height: auto;
-    min-height: inherit;
-  }
-
-  .problem-scene [data-problem-reveal],
-  .problem-scene .actor-card,
-  .problem-scene .actor-card__questions li,
-  .problem-scene .actor-card__data li,
-  .problem-scene .actor-card__note {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .problem-scene.reveal-ready [data-problem-reveal],
+  .problem-scene.reveal-ready .actor-card,
+  .problem-scene.reveal-ready .actor-card__questions li,
+  .problem-scene.reveal-ready .actor-card__data li,
+  .problem-scene.reveal-ready .actor-card__note {
+    transition-property: opacity, transform !important;
   }
 }

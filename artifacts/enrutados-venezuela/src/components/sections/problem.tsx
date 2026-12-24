@@ -2,8 +2,10 @@
   Problem — sección "El desafío"
 
   Escena pineada de tarjetas. En escritorio, el scroll recorre las tres
-  tarjetas mientras el titular queda fijo a la izquierda; en móvil y con
-  movimiento reducido la escena se apila y se lee de forma estática.
+  tarjetas mientras el titular queda fijo a la izquierda; en móvil la escena
+  se apila y se lee de forma estática.
+  Con prefers-reduced-motion la escena conserva su coreografía (igual que el
+  hero): el scroll manda y el CSS de movimiento reducido no la apaga.
   El titular usa el revelado cinético global (`useKineticText`).
 */
 
@@ -63,11 +65,6 @@ export function Problem() {
       '[data-card-progress]',
     );
     if (!sticky || cards.length === 0) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    );
-    if (prefersReducedMotion.matches) return;
 
     const pinQuery = window.matchMedia(
       '(min-width: 1000px) and (min-height: 700px)',
@@ -210,9 +207,12 @@ export function Problem() {
         scene.classList.add('is-card-stage-entered');
       }
 
+      // Ventanas más tardías y más cortas que antes: la tarjeta quieta gana
+      // tiempo (sobre todo la primera, que revela sus preguntas) y el relevo
+      // ocurre en el último tramo de cada ventana.
       const trackIndex =
-        smoothstep(0.32, 0.52, pinProgress) +
-        smoothstep(0.68, 0.88, pinProgress);
+        smoothstep(0.38, 0.56, pinProgress) +
+        smoothstep(0.70, 0.88, pinProgress);
       const activeIndex = clamp(
         Math.round(trackIndex),
         0,
