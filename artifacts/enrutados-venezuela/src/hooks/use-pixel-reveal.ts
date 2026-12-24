@@ -9,8 +9,9 @@ import { useEffect, type RefObject } from 'react';
  * física de resorte. Una sola pasada: sin loop, sin interacción, sin reversa.
  *
  * Reglas de la casa:
- * - `prefers-reduced-motion`: la banda aparece con un fundido simple de
- *   opacidad al entrar en viewport (sin física de píxeles).
+ * - `prefers-reduced-motion` ya no cambia el efecto: el revelado en píxeles
+ *   corre igual, como el hero, la barra de prueba y El desafío. La rama
+ *   antigua de fundido simple se retiró (el efecto no se apreciaba).
  * - Sin soporte de `clip-path: path()`: no se oculta nada.
  * - La imagen se espera (complete/decode/load) antes de revelar: la banda
  *   nunca se queda vacía por una carrera de carga.
@@ -109,38 +110,6 @@ export function usePixelReveal(
     const image = imageRef.current;
     if (!band || !image) return;
 
-    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduceQuery.matches) {
-      /* Fundido simple: la banda nace oscura y aparece por opacidad al
-         entrar, sin física de píxeles ni desplazamientos. */
-      image.style.opacity = '0';
-      image.style.transition = 'opacity 0.7s ease';
-      band.dataset.state = 'armed';
-
-      if (!('IntersectionObserver' in window)) {
-        image.style.opacity = '1';
-        band.dataset.state = 'revealed';
-        return;
-      }
-
-      const fadeObserver = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          fadeObserver.disconnect();
-          image.style.opacity = '1';
-          band.dataset.state = 'revealed';
-        },
-        { threshold: 0.5 },
-      );
-      fadeObserver.observe(band);
-
-      return () => {
-        fadeObserver.disconnect();
-        image.style.opacity = '';
-        image.style.transition = '';
-        delete band.dataset.state;
-      };
-    }
     if (!(window.CSS?.supports?.('clip-path', "path('M0 0H1V1H0Z')") ?? false)) return;
 
     let started = false;
@@ -290,15 +259,9 @@ export function usePixelReveal(
     );
     observer.observe(band);
 
-    const handleReduceChange = (event: MediaQueryListEvent) => {
-      if (event.matches) reveal();
-    };
-    reduceQuery.addEventListener('change', handleReduceChange);
-
     return () => {
       if (raf) cancelAnimationFrame(raf);
       if (observer) observer.disconnect();
-      reduceQuery.removeEventListener('change', handleReduceChange);
       image.removeEventListener('load', startWhenReady);
       image.removeEventListener('error', reveal);
       image.style.clipPath = '';
