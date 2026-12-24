@@ -13,17 +13,39 @@ export function ProofBand() {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        setIsLit(true);
-        observer.disconnect();
-      },
-      { threshold: 0.25 },
-    );
+    let observer: IntersectionObserver | null = null;
 
-    observer.observe(band);
-    return () => observer.disconnect();
+    const observe = () => {
+      if (observer) return;
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          setIsLit(true);
+          observer?.disconnect();
+          observer = null;
+        },
+        { threshold: 0.25 },
+      );
+      observer.observe(band);
+    };
+
+    /* La banda entra después de la escena del bus y se enciende al llegar a
+       ella con el scroll, una sola vez. Si al cargar ya está en pantalla (pasa
+       en pantallas altas), espera al primer desplazamiento: no debe encenderse
+       junto con el hero. */
+    const onScroll = () => {
+      if (window.scrollY <= 0) return;
+      observe();
+      window.removeEventListener('scroll', onScroll);
+    };
+
+    if (window.scrollY > 0) observe();
+    else window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer?.disconnect();
+    };
   }, []);
 
   return (

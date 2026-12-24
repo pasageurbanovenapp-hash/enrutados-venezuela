@@ -54,8 +54,9 @@
   100% { transform: translateX(400%); opacity: 0; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* Oculto hasta que la banda entra en viewport: is-lit lo pone el observer. */
+/* Revelado de la banda: aplica con cualquier preferencia, también con reduce
+   (el override del final devuelve transform a estas transiciones).
+   Oculto hasta que la banda entra en viewport: is-lit lo pone el observer. */
   .proof-band:not(.is-lit) .proof-lead,
   .proof-band:not(.is-lit) .proof-stat {
     opacity: 0;
@@ -86,6 +87,18 @@
   .proof-inner > .proof-stat:nth-child(4) { --proof-delay: 1400ms; }
 
   .proof-band.is-lit .proof-inner::after {
-    animation: proof-pulse 1600ms linear;
+    /* !important para sobrevivir al reset global de reduce
+       (animation-duration: .01ms !important en responsive.css). */
+    animation: proof-pulse 1600ms linear !important;
+  }
+
+/* El reset global de reduce deja pasar solo opacidad/color en las
+   transiciones; aquí se devuelve transform para que la banda suba y los
+   separadores crezcan al encenderse. */
+@media (prefers-reduced-motion: reduce) {
+  .proof-lead,
+  .proof-stat,
+  .proof-stat::before {
+    transition-property: opacity, transform !important;
   }
 }
