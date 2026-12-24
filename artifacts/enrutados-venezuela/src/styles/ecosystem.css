@@ -199,27 +199,41 @@
   }
 }
 
-/* Glow detrás del phone, cambia según actor */
+/* Glow detrás del phone, cambia según actor. Vive dentro de la caja del
+   telefono con bordes transparentes: da el halo sin inflar el scrollWidth
+   de los ancestros (los desbordes transformados tambien cuentan hoy en dia). */
 .ecosystem-phone__glow {
   position: absolute;
-  inset: -3rem;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.45;
+  inset: 0;
+  border-radius: 46px;
+  filter: blur(60px);
+  opacity: 0.5;
   transition: background 400ms ease, opacity 400ms ease;
   pointer-events: none;
 }
 
 .ecosystem-phone[data-role='pasajero'] .ecosystem-phone__glow {
-  background: rgba(56, 226, 255, 0.35);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 226, 255, 0.42) 0%,
+    transparent 68%
+  );
 }
 
 .ecosystem-phone[data-role='conductor'] .ecosystem-phone__glow {
-  background: rgba(0, 200, 150, 0.35);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 200, 150, 0.42) 0%,
+    transparent 68%
+  );
 }
 
 .ecosystem-phone[data-role='asociacion'] .ecosystem-phone__glow {
-  background: rgba(168, 85, 247, 0.35);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(168, 85, 247, 0.42) 0%,
+    transparent 68%
+  );
 }
 
 /* Marco del phone */
@@ -412,4 +426,16 @@
     margin-bottom: 0;
     margin-top: 3px;
   }
+}
+
+
+/* ── Teléfono en pantallas estrechas ────────────────────────────────────── */
+@media (max-width: 480px) {
+  .ecosystem-phone-stage {
+    padding-inline: 0;
+  }
+
+  /* El mockup mide 280 px de caja y ya cabe en la columna; el glow ya no
+     infla el ancho (gradiente contenido en la caja del telefono). Fase 4:
+     capturas reales. */
 }

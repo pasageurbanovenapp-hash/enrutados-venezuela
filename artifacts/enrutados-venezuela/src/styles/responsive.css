@@ -44,6 +44,12 @@
     background: linear-gradient(90deg, transparent 0%, transparent 36%, color-mix(in srgb, var(--bg) 35%, transparent) 40%, color-mix(in srgb, var(--bg) 86%, transparent) 47%, color-mix(in srgb, var(--bg) 86%, transparent) 100%);
   }
 }
+@media (max-width: 420px) {
+  .footer-row { gap: 14px; }
+  .footer-links { flex-wrap: wrap; gap: 8px 16px; }
+  .footer-identity { display: flex; flex-direction: column; gap: 2px; }
+}
+
 @media (max-width: 680px) {
   .wrap { width: min(100% - 30px, 560px); }
   .topbar { padding: 17px 0; }
