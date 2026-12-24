@@ -17,6 +17,11 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  /* Fondo propio: mientras la imagen está oculta (antes del revelado en
+     píxeles) la banda se lee como ciudad aún apagada, no como un hueco. */
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(22, 35, 95, 0.58), transparent 68%),
+    #070c26;
 }
 
 .chapter-break__media img {
