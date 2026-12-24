@@ -7,9 +7,16 @@
 
 import { useEffect, useRef } from 'react';
 
+import { usePixelReveal } from '@/hooks/use-pixel-reveal';
+
 export function ChapterBreak() {
   const sectionRef = useRef<HTMLElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+
+  /* La ciudad nace oscura y se revela en píxeles al entrar (una sola
+     pasada, prototipo validado en prototipos/pixel-swap-city). */
+  usePixelReveal(mediaRef, imgRef);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -47,7 +54,7 @@ export function ChapterBreak() {
 
   return (
     <section className="chapter-break" aria-label="Pausa visual" ref={sectionRef}>
-      <div className="chapter-break__media" aria-hidden="true">
+      <div className="chapter-break__media" aria-hidden="true" ref={mediaRef}>
         {/* Banda decorativa: en movil no tiene sentido descargar 1672px.
             El WebP es el original sin recodificar; el AVIF pesa 22% menos. */}
         <picture>

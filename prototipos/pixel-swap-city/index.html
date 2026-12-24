@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Prototipo aislado para evaluar la entrada en píxeles de la banda de ciudad nocturna de Enrutados."
+    />
+    <title>Ciudad en píxeles · Prototipo Enrutados</title>
+    <link rel="stylesheet" href="./estilo.css" />
+  </head>
+  <body>
+    <header class="prototype-header">
+      <p class="prototype-brand"><strong>enrutados</strong> Venezuela</p>
+      <p class="prototype-tag">Prototipo aislado</p>
+    </header>
+
+    <main>
+      <section class="prototype-intro" aria-labelledby="prototype-title">
+        <p class="eyebrow">Prototipo aislado</p>
+        <h1 id="prototype-title">La ciudad entra en píxeles.</h1>
+        <p class="prototype-lede">
+          Una prueba de entrada para la banda nocturna. Sin ruta ni botones:
+          la foto se revela una sola vez cuando asoma al viewport.
+        </p>
+        <p class="prototype-hint" aria-hidden="true">Desliza <span aria-hidden="true">↓</span></p>
+      </section>
+
+      <section
+        class="city-entrance"
+        data-city-entrance
+        aria-hidden="true"
+      >
+        <img
+          class="city-entrance__image"
+          data-city-entrance-image
+          src="./city-night-movil.webp"
+          srcset="./city-night-movil.webp 900w, ./city-night.webp 1672w"
+          sizes="100vw"
+          width="1672"
+          height="941"
+          alt=""
+          decoding="async"
+        />
+      </section>
+
+      <section class="prototype-outro" aria-hidden="true">
+        <p>Fin del prototipo</p>
+      </section>
+    </main>
+
+    <script src="./entrada.js" defer></script>
+  </body>
+</html>
