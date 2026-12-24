@@ -34,6 +34,50 @@ const CARTAS_DESDE = 0.42;
 /* Tecleo: una letra cada 18 ms. */
 const MS_POR_LETRA = 18;
 
+/* ── Forma de boleto ──────────────────────────────────────────────────────
+   Solo la silueta del TearTicket de React Bits (sin rasgado ni tilt): rectángulo
+   redondeado, muescas arriba y abajo en la línea de corte y una fila de
+   perforaciones que separa el cuerpo del talón. Se calcula en px con el tamaño
+   real de la tarjeta (los arcos no se pueden estirar de forma no uniforme). */
+const f2 = (v: number) => (Math.round(v * 100) / 100).toString();
+const arcTo = (r: number, sweep: 0 | 1, u: number, v: number) =>
+  `A${f2(r)} ${f2(r)} 0 0 ${sweep} ${f2(u)} ${f2(v)}`;
+
+const ticketShape = (
+  w: number,
+  h: number,
+  s: number,
+  holes = 10,
+  hole = 8,
+  notch = 6,
+  radius = 24,
+) => {
+  const x = w - s;
+  const hr = hole / 2;
+  const span = h - 2 * notch;
+  const bridge = Math.max(2, (span - holes * hole) / (holes + 1));
+  const y0 = (i: number) => notch + i * (bridge + hole);
+
+  let body = `M${f2(radius)} 0L${f2(x - notch)} 0${arcTo(notch, 0, x, notch)}`;
+  for (let i = 0; i <= holes; i += 1) {
+    const y1 = y0(i) + bridge;
+    body += `L${f2(x)} ${f2(y1)}`;
+    if (i < holes) body += arcTo(hr, 0, x, y1 + hole);
+  }
+  body += arcTo(notch, 0, x - notch, h);
+  body += `L${f2(radius)} ${f2(h)}${arcTo(radius, 1, 0, h - radius)}L0 ${f2(radius)}${arcTo(radius, 1, radius, 0)}Z`;
+
+  let stub = `M${f2(x + notch)} 0L${f2(w - radius)} 0${arcTo(radius, 1, w, radius)}L${f2(w)} ${f2(h - radius)}${arcTo(radius, 1, w - radius, h)}L${f2(x + notch)} ${f2(h)}${arcTo(notch, 0, x, h - notch)}`;
+  for (let i = holes; i >= 0; i -= 1) {
+    const top = y0(i);
+    stub += `L${f2(x)} ${f2(top)}`;
+    if (i > 0) stub += arcTo(hr, 0, x, top - hole);
+  }
+  stub += `${arcTo(notch, 0, x + notch, 0)}Z`;
+
+  return `${body} ${stub}`;
+};
+
 export function Audiences() {
   const sceneRef = useRef<HTMLElement>(null);
 
@@ -75,6 +119,26 @@ export function Audiences() {
           }
         });
         return out;
+      });
+    };
+
+    /* Recorta cada tarjeta con la silueta de boleto y dibuja su contorno. */
+    const rebuildShapes = () => {
+      cards.forEach((card) => {
+        const stub = card.querySelector<HTMLElement>('.aud-card__stub');
+        const svg = card.querySelector<SVGSVGElement>('.aud-card__outline');
+        const path = svg?.querySelector('path');
+        if (!stub || !svg || !path) return;
+
+        const w = card.offsetWidth;
+        const h = card.offsetHeight;
+        const s = stub.offsetWidth;
+        if (w < 240 || h < 120 || s < 40) return;
+
+        const d = ticketShape(w, h, s);
+        card.style.clipPath = `path('${d}')`;
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        path.setAttribute('d', d);
       });
     };
 
@@ -179,10 +243,15 @@ export function Audiences() {
 
     const handleResize = () => {
       setPin(pinQuery.matches);
+      rebuildShapes();
       requestUpdate();
     };
 
     prepararTecleo();
+    rebuildShapes();
+    const shapeObserver = new ResizeObserver(() => rebuildShapes());
+    cards.forEach((card) => shapeObserver.observe(card));
+
     if (pinQuery.matches) setPin(true);
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
@@ -191,6 +260,7 @@ export function Audiences() {
     update();
 
     return () => {
+      shapeObserver.disconnect();
       window.removeEventListener('scroll', requestUpdate);
       window.removeEventListener('resize', handleResize);
       pinQuery.removeEventListener('change', handleResize);
@@ -253,20 +323,33 @@ export function Audiences() {
                 return (
                   <div className="aud-slide" key={card.kicker}>
                     <article className="aud-card" data-role={card.role}>
-                      <header className="aud-card__head">
-                        <div className="aud-card__icon">
-                          <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
-                        </div>
-                        <span className="aud-card__num mono" aria-hidden="true">
+                      <div className="aud-card__body">
+                        <header className="aud-card__head">
+                          <div className="aud-card__icon">
+                            <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+                          </div>
+                        </header>
+
+                        <span className="aud-card__kicker" data-type>
+                          {card.kicker}
+                        </span>
+                        <h3 data-type>{card.title}</h3>
+                        <p data-type>{card.copy}</p>
+                      </div>
+
+                      <div className="aud-card__stub" aria-hidden="true">
+                        <span className="aud-card__num mono">
                           {String(index + 1).padStart(2, '0')}
                         </span>
-                      </header>
+                      </div>
 
-                      <span className="aud-card__kicker" data-type>
-                        {card.kicker}
-                      </span>
-                      <h3 data-type>{card.title}</h3>
-                      <p data-type>{card.copy}</p>
+                      <svg
+                        className="aud-card__outline"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="" />
+                      </svg>
                     </article>
                   </div>
                 );

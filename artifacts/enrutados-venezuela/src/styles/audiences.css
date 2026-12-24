@@ -100,15 +100,21 @@
   justify-content: center;
 }
 
+/* Tarjeta-boleto: el JS recorta la silueta con clip-path (muescas arriba y
+   abajo + fila de perforaciones) y este SVG dibuja su contorno. El talón queda
+   a la derecha, separado por la línea de corte. */
 .aud-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aud-stub, 120px);
   width: 100%;
   max-width: 880px;
   min-width: 0;
   margin: 0 auto;
   min-height: clamp(230px, 31vh, 300px);
-  padding: clamp(24px, 3vw, 42px) clamp(22px, 3.2vw, 44px);
-  border: 1px solid var(--line);
-  border-radius: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
   transition: opacity .35s ease, transform .35s ease;
@@ -118,9 +124,32 @@
   transform: scale(.97);
 }
 
-.aud-card[data-role='pasajero'] { border-color: rgba(56, 226, 255, .22); }
-.aud-card[data-role='conductor'] { border-color: rgba(255, 162, 74, .22); }
-.aud-card[data-role='asociacion'] { border-color: rgba(169, 182, 224, .22); }
+.aud-card[data-role='pasajero'] { --aud-edge: rgba(56, 226, 255, .42); }
+.aud-card[data-role='conductor'] { --aud-edge: rgba(255, 162, 74, .42); }
+.aud-card[data-role='asociacion'] { --aud-edge: rgba(169, 182, 224, .36); }
+
+.aud-card__body {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 42px) clamp(20px, 3vw, 40px);
+}
+.aud-card__stub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.aud-card__outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.aud-card__outline path {
+  fill: none;
+  stroke: var(--aud-edge, rgba(255, 255, 255, .2));
+  stroke-width: 1.5;
+}
 
 .aud-card__head {
   display: flex;
@@ -148,6 +177,11 @@
   opacity: .55;
   font: 700 var(--fs-label) 'Space Mono', monospace;
   letter-spacing: .14em;
+}
+.aud-card__stub .aud-card__num {
+  font-size: var(--fs-xl);
+  letter-spacing: .06em;
+  opacity: .82;
 }
 .aud-card__kicker {
   display: block;
@@ -214,4 +248,11 @@
 .aud-scene:not([data-pinned='true']) .aud-card {
   max-width: none;
   transition: none;
+}
+
+/* En pantallas estrechas el talón se angosta para dejar aire al cuerpo. */
+@media (max-width: 680px) {
+  .aud-card {
+    --aud-stub: 88px;
+  }
 }
