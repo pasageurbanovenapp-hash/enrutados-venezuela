@@ -65,25 +65,27 @@
     transform: scaleY(0);
   }
 
+  /* Primer ajuste de ritmo (24-dic): la banda tomaba todo en ~1,2 s y se
+     atropellaba. Se escala al doble: pulso 1,6 s, datos 720/1080/1400 ms. */
   .proof-lead {
     transition:
-      opacity .45s var(--ease-out-expo) 160ms,
-      transform .45s var(--ease-out-expo) 160ms;
+      opacity .6s var(--ease-out-expo) 320ms,
+      transform .6s var(--ease-out-expo) 320ms;
   }
   .proof-stat {
     transition:
-      opacity .5s var(--ease-out-expo) var(--proof-delay, 0ms),
-      transform .5s var(--ease-out-expo) var(--proof-delay, 0ms);
+      opacity .7s var(--ease-out-expo) var(--proof-delay, 0ms),
+      transform .7s var(--ease-out-expo) var(--proof-delay, 0ms);
   }
   .proof-stat::before {
-    transition: transform .45s var(--ease-out-expo) calc(var(--proof-delay, 0ms) - 60ms);
+    transition: transform .6s var(--ease-out-expo) calc(var(--proof-delay, 0ms) - 120ms);
   }
   /* Los datos se encienden a medida que el pulso cruza su columna. */
-  .proof-inner > .proof-stat:nth-child(2) { --proof-delay: 360ms; }
-  .proof-inner > .proof-stat:nth-child(3) { --proof-delay: 540ms; }
-  .proof-inner > .proof-stat:nth-child(4) { --proof-delay: 700ms; }
+  .proof-inner > .proof-stat:nth-child(2) { --proof-delay: 720ms; }
+  .proof-inner > .proof-stat:nth-child(3) { --proof-delay: 1080ms; }
+  .proof-inner > .proof-stat:nth-child(4) { --proof-delay: 1400ms; }
 
   .proof-band.is-lit .proof-inner::after {
-    animation: proof-pulse 800ms linear;
+    animation: proof-pulse 1600ms linear;
   }
 }

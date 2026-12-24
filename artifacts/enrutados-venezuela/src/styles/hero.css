@@ -31,6 +31,15 @@
 .hero[data-hero-state='initial'] .bus-scene-overlay {
   background: color-mix(in srgb, var(--bg) 92%, transparent);
 }
+.hero[data-hero-state='initial'] .bus-scene-overlay::before,
+.hero[data-hero-state='initial'] .bus-scene-overlay::after {
+  display: none;
+}
+.hero[data-hero-state='initial']::before {
+  opacity: 0;
+  animation: none;
+}
+
 /* Entrada etapa 1: NEGRO → SILUETA DEL AUTOBÚS */
 .hero[data-hero-state='entering'] {
   background: var(--bg);
@@ -42,12 +51,57 @@
 }
 .hero[data-hero-state='entering'] .bus-image {
   opacity: 0;
+  /* !important solo para sobrevivir al reset global de reduce (responsive.css):
+     el hero conserva su secuencia de apertura con cualquier preferencia. */
   animation:
     hero-bus-reveal 1s ease-out both,
-    hero-headlight-activation .6s ease-out 1s both;
+    hero-headlight-activation .6s ease-out 1s both !important;
+}
+/* Haz de luz: nace a los 1,6 s y barre el velo hasta iluminar el texto. */
+.hero[data-hero-state='entering'] .bus-scene-overlay::before {
+  content: '';
+  position: absolute;
+  top: 43%;
+  left: 31%;
+  width: 58%;
+  height: 30%;
+  transform: scaleX(.08);
+  transform-origin: left center;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at left center,
+    rgba(198, 235, 255, .3),
+    rgba(108, 185, 231, .14) 25%,
+    transparent 70%
+  );
+  filter: blur(12px);
+  opacity: 0;
+  animation: hero-headlight-beam 1.1s ease-out 1.6s both !important;
+  pointer-events: none;
+}
+.hero[data-hero-state='entering'] .bus-scene-overlay::after {
+  content: '';
+  position: absolute;
+  top: 43%;
+  left: 31%;
+  width: 58%;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at left center,
+    rgba(198, 235, 255, .11),
+    transparent 68%
+  );
+  filter: blur(18px);
+  opacity: 0;
+  animation: hero-atmosphere-drift 7s ease-in-out 2.4s infinite alternate !important;
+  pointer-events: none;
 }
 .hero[data-hero-state='entering'] .bus-scene {
   animation: none;
+}
+.hero[data-hero-state='entering']::before {
+  display: none;
 }
 .hero[data-hero-state='entering'] .hero-copy {
   opacity: 1;
@@ -55,15 +109,15 @@
 }
 .hero[data-hero-state='entering'] .hero-copy > * {
   opacity: 0;
-  animation: hero-content-reveal .42s ease-out both;
+  animation: hero-content-reveal .42s ease-out both !important;
 }
-/* El texto no espera al final de la escena: era el LCP del hero y quedaba
-   por encima de 3 s. La escena de fondo conserva su propio ritmo. */
-.hero[data-hero-state='entering'] .hero-copy > .eyebrow { animation-delay: .1s; }
-.hero[data-hero-state='entering'] .hero-copy > h1 { animation-delay: .2s; }
-.hero[data-hero-state='entering'] .hero-copy > .hero-lede { animation-delay: .3s; }
-.hero[data-hero-state='entering'] .hero-copy > .hero-actions { animation-delay: .4s; }
-.hero[data-hero-state='entering'] .hero-copy > .hero-proof { animation-delay: .5s; }
+/* Ritmo original: eyebrow 1,7 s → h1 1,85 → lede 2,0 → acciones 2,15 → prueba 2,3.
+   El texto responde al haz de luz (1,6 s), no entra antes de él. */
+.hero[data-hero-state='entering'] .hero-copy > .eyebrow { animation-delay: 1.7s !important; }
+.hero[data-hero-state='entering'] .hero-copy > h1 { animation-delay: 1.85s !important; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-lede { animation-delay: 2.0s !important; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-actions { animation-delay: 2.15s !important; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-proof { animation-delay: 2.3s !important; }
 
 /* Estado listo: escena completa */
 .hero[data-hero-state='ready'] .hero-copy {
@@ -81,6 +135,14 @@
   opacity: 1;
   filter: none;
 }
+.hero[data-hero-state='ready'] .bus-scene-overlay::before,
+.hero[data-hero-state='ready'] .bus-scene-overlay::after {
+  display: none;
+}
+.hero[data-hero-state='ready']::before {
+  display: none;
+}
+
 .hero-transition-overlay {
   position: absolute;
   inset: 0;
@@ -92,6 +154,15 @@
 }
 .hero[data-hero-state='transitioning'] .hero-transition-overlay {
   opacity: 1;
+}
+.hero[data-hero-state='transitioning'] .bus-scene-overlay::before {
+  opacity: .28;
+  transform: scaleX(1.1) scaleY(1.03);
+  animation-duration: 2s;
+}
+.hero[data-hero-state='transitioning'] .bus-scene-overlay::after {
+  opacity: .18;
+  transform: scaleX(1.08);
 }
 .hero[data-hero-state='transitioning'] .bus-image {
   filter: brightness(1.05);
@@ -111,6 +182,42 @@
   40% { filter: brightness(.55); }
   70% { filter: brightness(.8); }
   100% { filter: brightness(1); }
+}
+@keyframes hero-headlight-beam {
+  0% { opacity: 0; transform: scaleX(.08); }
+  25% { opacity: .45; }
+  100% { opacity: .22; transform: scaleX(1); }
+}
+@keyframes hero-headlight-breathe {
+  0%, 100% { opacity: .20; transform: scaleX(1) scaleY(1); }
+  50% { opacity: .26; transform: scaleX(1.04) scaleY(1.02); }
+}
+@keyframes hero-atmosphere-drift {
+  0% { opacity: .08; transform: translate3d(0, 0, 0); }
+  50% { opacity: .13; transform: translate3d(3px, -1px, 0); }
+  100% { opacity: .09; transform: translate3d(-2px, 1px, 0); }
+}
+@keyframes hero-scene-luminance {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.012); }
+  100% { filter: brightness(1.004); }
+}
+/* El gradiente original del hero se revela DESPUÉS del efecto de faros */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 226, 255, 0.04), transparent 60%);
+  transform: translateX(-10%);
+  pointer-events: none;
+}
+
+@keyframes hero-orb-reveal {
+  from { opacity: 0; transform: translateX(-10%) scale(0.9); }
+  to   { opacity: 0.18; transform: translateX(-10%) scale(1); }
 }
 .hero-grid {
   position: relative;

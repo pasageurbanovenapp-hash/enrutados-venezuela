@@ -1,39 +1,24 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 
-const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
-
-function readReducedMotionPreference() {
-  return typeof window !== 'undefined' && window.matchMedia(reducedMotionQuery).matches;
-}
-
 export function Hero() {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(readReducedMotionPreference);
   const [sceneState, setSceneState] = useState<'initial' | 'entering' | 'ready' | 'transitioning'>(
-    () => (readReducedMotionPreference() ? 'ready' : 'entering'),
+    'entering',
   );
 
+  /* La secuencia de apertura vuelve a durar 3 s (antes 1,5 s):
+     escena oscura → bus → haz de luz a los 1,6 s → texto escalonado 1,7-2,3 s.
+     Corre igual con prefers-reduced-motion: el hero es el relato de apertura
+     y el resto del sitio conserva su versión suave. */
   useEffect(() => {
-    const mediaQuery = window.matchMedia(reducedMotionQuery);
-    const handlePreferenceChange = () => {
-      setPrefersReducedMotion(mediaQuery.matches);
-      if (mediaQuery.matches) setSceneState('ready');
-    };
+    if (sceneState !== 'entering') return;
 
-    mediaQuery.addEventListener('change', handlePreferenceChange);
-    return () => mediaQuery.removeEventListener('change', handlePreferenceChange);
-  }, []);
-
-  useEffect(() => {
-    if (prefersReducedMotion || sceneState !== 'entering') return;
-
-    // La entrada del hero no debe retrasar el LCP hasta el final de la escena.
-    const timer = window.setTimeout(() => setSceneState('ready'), 1500);
+    const timer = window.setTimeout(() => setSceneState('ready'), 3000);
     return () => window.clearTimeout(timer);
-  }, [prefersReducedMotion, sceneState]);
+  }, [sceneState]);
 
   const handlePilotClick = () => {
-    if (!prefersReducedMotion) setSceneState('transitioning');
+    setSceneState('transitioning');
   };
 
   return (
