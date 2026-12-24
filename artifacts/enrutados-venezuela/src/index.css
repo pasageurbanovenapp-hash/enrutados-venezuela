@@ -31,6 +31,7 @@
 @import './styles/contact-channels.css';
 @import './styles/honesty.css';
 @import './styles/faq.css';
+@import './styles/light-rays.css';
 
 /* Fallback sin JavaScript: el HTML prerenderizado debe quedar visible y
    navegable. Con JavaScript, el script inline de index.html cambia no-js por
@@ -66,3 +67,4 @@ html.no-js .hero[data-hero-state] .bus-image {
     display: none !important;
   }
 }
+
