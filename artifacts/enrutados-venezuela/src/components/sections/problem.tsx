@@ -50,15 +50,14 @@ const ACTORS: Actor[] = [
   },
 ];
 
-/* Retrato de fondo por actor: la persona que vive el problema.
-   La de asociación conserva su entorno de oficina (original 3:2). */
+/* Retrato de fondo por actor: la persona que vive el problema. */
 const PORTRAITS: Record<
   ActorVariant,
   { file: string; width: number; height: number }
 > = {
-  passenger: { file: 'pasajero.webp', width: 895, height: 1120 },
+  passenger: { file: 'pasajero.webp', width: 1400, height: 1703 },
   unit: { file: 'chofer.webp', width: 895, height: 1120 },
-  association: { file: 'asociacion.webp', width: 600, height: 400 },
+  association: { file: 'asociacion.webp', width: 1152, height: 864 },
 };
 
 export function Problem() {

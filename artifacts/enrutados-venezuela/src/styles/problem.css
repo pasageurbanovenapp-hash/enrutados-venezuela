@@ -67,25 +67,16 @@
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 
-/* Encuadre por actor: el rostro asoma en la franja visible junto al
-   titular; ninguno queda enterrado bajo la tarjeta. El pasajero y la
-   asociación van en espejo (miran hacia el texto); el chofer conserva
-   su encuadre natural. */
-.problem-scene__photo[data-actor='passenger'] { object-position: 68% 22%; }
+/* Encuadre por actor. La parada (pasajero) se muestra entera y sin
+   espejo: el bus queda bajo el velo y las personas junto a la tarjeta.
+   El chofer conserva su encuadre natural; la asociación va en espejo
+   (mira hacia el texto). El encuadre vertical evita el cielo claro de
+   la parada, que competiría con el texto pineado. */
+.problem-scene__photo[data-actor='passenger'] { object-position: 50% 66%; }
 .problem-scene__photo[data-actor='unit'] { object-position: 50% 40%; }
-.problem-scene__photo[data-actor='association'] { object-position: 58% 45%; }
-.problem-scene__photo[data-actor='passenger'],
+.problem-scene__photo[data-actor='association'] { object-position: 50% 45%; }
 .problem-scene__photo[data-actor='association'] {
   transform: scaleX(-1);
-}
-
-/* En pin, el pasajero se muestra en una caja menor (62 % a la derecha):
-   la foto entera se aprecia natural, sin el recorte brusco de cubrir
-   toda la pantalla. */
-.problem-scene[data-pinned='true'] .problem-scene__photo[data-actor='passenger'] {
-  left: auto;
-  width: 62%;
-  object-position: 50% 20%;
 }
 
 .problem-scene[data-actor='passenger'] .problem-scene__photo[data-actor='passenger'],
@@ -107,7 +98,7 @@
 }
 
 .problem-scene:not([data-pinned='true']) .problem-scene__photo {
-  object-position: 50% 16%;
+  object-position: 50% 42%;
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
 }
