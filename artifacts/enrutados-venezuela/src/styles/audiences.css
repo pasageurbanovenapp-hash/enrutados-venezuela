@@ -129,8 +129,31 @@
 .aud-card[data-role='asociacion'] { --aud-edge: rgba(169, 182, 224, .36); }
 
 .aud-card__body {
+  position: relative;
+  z-index: 1;
   min-width: 0;
+  /* Aire a la derecha para el retrato: el texto nunca lo toca. */
   padding: clamp(24px, 3vw, 42px) clamp(20px, 3vw, 40px);
+  padding-inline-end: clamp(150px, 30%, 250px);
+}
+/* Retrato del actor: capa bajo el texto, pegada al talón, fundida a la
+   izquierda con máscara (el recorte del grupo trae personas vecinas; el
+   degradado las disimula). La silueta del boleto la recorta al final.
+   Propiedades físicas (top/bottom) a propósito: con inset-block el img
+   replaced tomaba su alto intrínseco y desbordaba la tarjeta. */
+.aud-card__persona {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  right: var(--aud-stub, 120px);
+  width: min(44%, 330px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 36%);
+  mask-image: linear-gradient(to right, transparent, #000 36%);
+  pointer-events: none;
 }
 .aud-card__stub {
   display: flex;
@@ -250,10 +273,28 @@
   transition: none;
 }
 
-/* En pantallas estrechas el talón se angosta para dejar aire al cuerpo. */
+/* En pantallas estrechas el talón se angosta para dejar aire al cuerpo, y
+   el retrato se estrecha para no ahogar el texto. A 420 px o menos la
+   tarjeta no tiene ancho digno para ambos: el retrato descansa. */
 @media (max-width: 680px) {
   .aud-card {
     --aud-stub: 88px;
+  }
+  .aud-card__persona {
+    width: min(36%, 190px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%);
+    mask-image: linear-gradient(to right, transparent, #000 30%);
+  }
+  .aud-card__body {
+    padding-inline-end: clamp(96px, 30%, 150px);
+  }
+}
+@media (max-width: 360px) {
+  .aud-card__persona {
+    display: none;
+  }
+  .aud-card__body {
+    padding-inline-end: clamp(20px, 3vw, 40px);
   }
 }
 

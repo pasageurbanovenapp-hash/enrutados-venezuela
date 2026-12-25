@@ -12,6 +12,7 @@ export interface AudienceCard {
   copy: string;
   items: string[];
   role: 'pasajero' | 'conductor' | 'asociacion';
+  image: string;
 }
 
 export const audienceCards: AudienceCard[] = [
@@ -23,6 +24,7 @@ export const audienceCards: AudienceCard[] = [
       'Viaja con saldo en su teléfono y respaldo de cada pago. Si algo no cuadra, puede reclamarlo.',
     items: [],
     role: 'pasajero',
+    image: 'pasajero.webp',
   },
   {
     icon: ClipboardCheck,
@@ -32,6 +34,7 @@ export const audienceCards: AudienceCard[] = [
       'Menos cuentas de mano en cada parada y un recibo del día que puede confirmar o reclamar.',
     items: [],
     role: 'conductor',
+    image: 'conductor.webp',
   },
   {
     icon: LayoutDashboard,
@@ -41,5 +44,6 @@ export const audienceCards: AudienceCard[] = [
       'La operación del día sin reconstruirla de planillas: unidades, efectivo declarado y saldos por confirmar.',
     items: [],
     role: 'asociacion',
+    image: 'asociacion.webp',
   },
 ];

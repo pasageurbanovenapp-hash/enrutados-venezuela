@@ -349,6 +349,20 @@ export function Audiences() {
                         </span>
                       </div>
 
+                      {/* Retrato del actor (recorte del grupo, fondo
+                          transparente). Ilustrativo: el kicker ya nombra al
+                          rol, así que queda fuera del árbol accesible. */}
+                      <img
+                        className="aud-card__persona"
+                        src={`${import.meta.env.BASE_URL}images/personas/${card.image}`}
+                        alt=""
+                        aria-hidden="true"
+                        width="700"
+                        height="941"
+                        loading="lazy"
+                        decoding="async"
+                      />
+
                       <svg
                         className="aud-card__outline"
                         aria-hidden="true"
