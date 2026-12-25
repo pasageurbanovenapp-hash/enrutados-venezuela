@@ -68,10 +68,25 @@
 }
 
 /* Encuadre por actor: el rostro asoma en la franja visible junto al
-   titular; ninguno queda enterrado bajo la tarjeta. */
+   titular; ninguno queda enterrado bajo la tarjeta. El pasajero y la
+   asociación van en espejo (miran hacia el texto); el chofer conserva
+   su encuadre natural. */
 .problem-scene__photo[data-actor='passenger'] { object-position: 68% 22%; }
 .problem-scene__photo[data-actor='unit'] { object-position: 50% 40%; }
 .problem-scene__photo[data-actor='association'] { object-position: 58% 45%; }
+.problem-scene__photo[data-actor='passenger'],
+.problem-scene__photo[data-actor='association'] {
+  transform: scaleX(-1);
+}
+
+/* En pin, el pasajero se muestra en una caja menor (62 % a la derecha):
+   la foto entera se aprecia natural, sin el recorte brusco de cubrir
+   toda la pantalla. */
+.problem-scene[data-pinned='true'] .problem-scene__photo[data-actor='passenger'] {
+  left: auto;
+  width: 62%;
+  object-position: 50% 20%;
+}
 
 .problem-scene[data-actor='passenger'] .problem-scene__photo[data-actor='passenger'],
 .problem-scene[data-actor='unit'] .problem-scene__photo[data-actor='unit'],
@@ -108,7 +123,9 @@
   );
 }
 
-/* Velo: el texto de la izquierda manda; la foto asoma más a la derecha. */
+/* Velo: el texto de la izquierda manda; la foto asoma más a la derecha.
+   Aflojado a medias: las fotos se aprecian mejor, pero el degradado
+   conserva al texto pineado legible (ni definicion plena ni mancha). */
 .problem-scene__bg::after {
   content: '';
   position: absolute;
@@ -119,14 +136,14 @@
     linear-gradient(
       90deg,
       var(--bg) 0%,
-      color-mix(in srgb, var(--bg) 96%, transparent) 30%,
-      color-mix(in srgb, var(--bg) 72%, transparent) 52%,
-      color-mix(in srgb, var(--bg) 24%, transparent) 80%,
+      color-mix(in srgb, var(--bg) 94%, transparent) 30%,
+      color-mix(in srgb, var(--bg) 62%, transparent) 52%,
+      color-mix(in srgb, var(--bg) 16%, transparent) 80%,
       transparent 100%
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--bg) 65%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 60%, transparent) 0%,
       transparent 22%,
       transparent 68%,
       var(--bg) 100%
