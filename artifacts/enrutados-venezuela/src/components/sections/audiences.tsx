@@ -24,16 +24,20 @@ const tramo = (p: number, a: number, b: number) =>
   suave(clamp01((p - a) / (b - a)));
 
 /* Ventanas de la escena, en progreso total (0 = la escena empieza a entrar).
-   El halo ya no tiene ventana: está encendido siempre. */
-const TITULO = [0.08, 0.26] as const;
-const ARGUMENTO = [0.22, 0.38] as const;
-const TARJETAS = [0.4, 0.48] as const;
-const RELEVO_1 = [0.46, 0.54] as const;
-const RELEVO_2 = [0.58, 0.66] as const;
+   El halo ya no tiene ventana: está encendido siempre. Las quietudes entre
+   relevos se midieron en px de scroll (tools/mide-escenas2): cada tarjeta
+   necesita ~230 px quietos para que su tecleo (~1,7 s) termine antes de
+   rotar; es el punto dulce entre ritmo y lectura. */
+const TITULO = [0.06, 0.2] as const;
+const ARGUMENTO = [0.16, 0.3] as const;
+const TARJETAS = [0.34, 0.42] as const;
+const RELEVO_1 = [0.52, 0.6] as const;
+const RELEVO_2 = [0.72, 0.8] as const;
 const CARTAS_DESDE = 0.42;
 
-/* Tecleo: una letra cada 18 ms. */
-const MS_POR_LETRA = 18;
+/* Tecleo: una letra cada 14 ms (~1,7-2 s por tarjeta): visible pero siempre
+   completo antes de que arranque el relevo siguiente. */
+const MS_POR_LETRA = 14;
 
 /* ── Forma de boleto ──────────────────────────────────────────────────────
    Solo la silueta del TearTicket de React Bits (sin rasgado ni tilt): rectángulo

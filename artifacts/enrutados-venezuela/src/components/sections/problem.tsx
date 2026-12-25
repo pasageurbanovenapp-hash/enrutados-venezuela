@@ -71,8 +71,11 @@ export function Problem() {
       '(min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)',
     );
     const canObserve = 'IntersectionObserver' in window;
-    // La primera tarjeta entra al 16 % del pin, por decisión de diseño.
-    const firstCardEntryProgress = 0.16;
+    // La primera tarjeta entra al 15 % del pin, por decisión de diseño.
+    // Los relevos (0,36→0,52 y 0,68→0,82) dejan cada tarjeta quieta
+    // ~230-260 px de scroll: tiempo de leer sin frenar la escena
+    // (medido con tools/mide-escenas2).
+    const firstCardEntryProgress = 0.15;
 
     let pinEnabled = false;
     let revealed = false;
@@ -212,8 +215,8 @@ export function Problem() {
       // tiempo (sobre todo la primera, que revela sus preguntas) y el relevo
       // ocurre en el último tramo de cada ventana.
       const trackIndex =
-        smoothstep(0.38, 0.56, pinProgress) +
-        smoothstep(0.70, 0.88, pinProgress);
+        smoothstep(0.36, 0.52, pinProgress) +
+        smoothstep(0.68, 0.82, pinProgress);
       const activeIndex = clamp(
         Math.round(trackIndex),
         0,
