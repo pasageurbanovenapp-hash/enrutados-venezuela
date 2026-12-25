@@ -357,8 +357,8 @@ export function Audiences() {
                         src={`${import.meta.env.BASE_URL}images/personas/${card.image}`}
                         alt=""
                         aria-hidden="true"
-                        width="700"
-                        height="941"
+                        width="448"
+                        height="620"
                         loading="lazy"
                         decoding="async"
                       />
