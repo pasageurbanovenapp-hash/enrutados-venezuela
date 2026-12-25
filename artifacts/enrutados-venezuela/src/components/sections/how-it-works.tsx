@@ -17,21 +17,21 @@ interface Step {
 const STEPS: Step[] = [
   {
     index: '01',
-    label: 'RECARGAR',
-    title: 'El saldo queda disponible',
-    text: 'El pasajero carga saldo por Pago Móvil a la asociación o en taquilla. El dinero va directo a la cuenta de la asociación, sin pasar por Enrutados.',
+    label: 'CON SALDO',
+    title: 'Recarga y presenta su QR',
+    text: 'Carga saldo por Pago Móvil a la asociación o en taquilla. Al abordar, el chofer escanea su QR; sin señal también funciona.',
   },
   {
     index: '02',
-    label: 'PRESENTAR',
-    title: 'Muestra su QR al chofer',
-    text: 'Al abordar, presenta su código. Si no hay señal, sus códigos precargados funcionan igual.',
+    label: 'EN EFECTIVO',
+    title: 'Paga en efectivo, como siempre',
+    text: 'Quien no tiene la app paga de mano a mano. El chofer declara lo que cobró; la entrega a la asociación se firma entre ambos.',
   },
   {
     index: '03',
-    label: 'VALIDAR',
-    title: 'El viaje queda procesado',
-    text: 'El chofer escanea desde su teléfono autorizado. El viaje se procesa completo o no ocurrió: nada queda a medias.',
+    label: 'PAGO MÓVIL DIRECTO',
+    title: 'Declara su referencia',
+    text: 'El pasajero indica banco, monto y referencia en su app. El chofer lo confirma al cerrar su día.',
   },
 ];
 
@@ -91,8 +91,8 @@ export function HowItWorks() {
             </h2>
           </div>
           <p className="section-copy">
-            El pasajero no necesita aprender el sistema. Solo recargar,
-            presentar y seguir.
+            El pasajero no necesita aprender el sistema. Paga como prefiera:
+            con saldo, en efectivo o por Pago Móvil directo.
           </p>
         </div>
 
@@ -118,9 +118,9 @@ export function HowItWorks() {
 
         <div className="how-it-works__note reveal">
           <p>
-            Detrás del gesto, el servidor registra el viaje completo o no lo
-            guarda; sin señal, el teléfono lo envía al volver la cobertura.
-            El piloto se adapta a cada asociación.
+            Detrás del gesto, el servidor registra el viaje digital completo o
+            no lo guarda; si se paga con saldo y no hay señal, el teléfono lo
+            envía al volver la cobertura. El piloto se adapta a cada asociación.
           </p>
         </div>
       </div>

@@ -85,8 +85,9 @@ export function Ecosystem() {
               Un solo sistema. <span className="text-cyan-300">Tres perspectivas.</span>
             </h2>
             <p className="section-copy">
-              El pasajero recarga, el chofer valida y la asociación administra.
-              Enrutados conecta esas acciones en un solo sistema.
+              Tres apps, un mismo viaje: el pago del pasajero, la validación
+              del chofer y el cuadre de la asociación conviven en un solo
+              sistema.
             </p>
           </div>
         </div>
