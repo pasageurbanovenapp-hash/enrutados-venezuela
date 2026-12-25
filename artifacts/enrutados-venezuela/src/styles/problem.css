@@ -42,6 +42,92 @@
   pointer-events: none;
 }
 
+/* ── Retrato de fondo: la persona del actor activo ────────────────────────
+   Foto en grande (casi pantalla), estática: no tiene zoom ni parallax.
+   Cambia con la tarjeta activa mediante data-actor en la escena; sin pin
+   (móvil, poca altura o modo calma) queda fija la del pasajero. */
+.problem-scene__photos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.problem-scene__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0;
+  filter: saturate(.82) contrast(1.02) brightness(.7);
+  transition: opacity .6s ease;
+}
+
+.problem-scene[data-actor='passenger'] .problem-scene__photo[data-actor='passenger'],
+.problem-scene[data-actor='unit'] .problem-scene__photo[data-actor='unit'],
+.problem-scene[data-actor='association'] .problem-scene__photo[data-actor='association'] {
+  opacity: 1;
+}
+
+.problem-scene:not([data-pinned='true']) .problem-scene__photo[data-actor='passenger'] {
+  opacity: 1;
+}
+
+.problem-scene__photo[data-actor='passenger'] { object-position: 50% 18%; }
+.problem-scene__photo[data-actor='unit'] { object-position: 50% 46%; }
+.problem-scene__photo[data-actor='association'] { object-position: 50% 28%; }
+
+/* Sin pin (móvil, poca altura o modo calma): foto estática solo en el alto de
+   una pantalla, con velo vertical, porque el texto ocupa casi todo el ancho. */
+.problem-scene:not([data-pinned='true']) .problem-scene__photos {
+  bottom: auto;
+  height: 100vh;
+  height: 100svh;
+  -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 52%, transparent 100%);
+}
+
+.problem-scene:not([data-pinned='true']) .problem-scene__photo {
+  object-position: 50% 26%;
+}
+
+.problem-scene:not([data-pinned='true']) .problem-scene__bg::after {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg) 78%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 70%, transparent) 22%,
+    color-mix(in srgb, var(--bg) 52%, transparent) 40%,
+    transparent 62%,
+    var(--bg) 100%
+  );
+}
+
+/* Velo: el texto de la izquierda manda; la foto asoma más a la derecha. */
+.problem-scene__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 96%, transparent) 30%,
+      color-mix(in srgb, var(--bg) 76%, transparent) 52%,
+      color-mix(in srgb, var(--bg) 30%, transparent) 78%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg) 65%, transparent) 0%,
+      transparent 22%,
+      transparent 68%,
+      var(--bg) 100%
+    );
+}
+
 .problem-scene__grid {
   position: absolute;
   inset: -22%;

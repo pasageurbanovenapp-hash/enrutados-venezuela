@@ -50,6 +50,13 @@ const ACTORS: Actor[] = [
   },
 ];
 
+/* Retrato de fondo por actor: la persona que vive el problema. */
+const PORTRAITS: Record<ActorVariant, string> = {
+  passenger: 'pasajero.webp',
+  unit: 'chofer.webp',
+  association: 'asociacion.webp',
+};
+
 export function Problem() {
   const sceneRef = useRef<HTMLElement>(null);
 
@@ -104,6 +111,8 @@ export function Problem() {
           card.classList.add('is-text-revealed');
         }
       });
+      /* La foto de fondo sigue a la tarjeta activa (una por actor). */
+      scene.dataset.actor = ACTORS[index].variant;
     };
 
     const revealNow = () => {
@@ -176,6 +185,7 @@ export function Problem() {
       }
 
       scene.removeAttribute('data-pinned');
+      scene.removeAttribute('data-actor');
       scene.style.removeProperty('--track');
       scene.style.removeProperty('--parallax');
       cards.forEach((card) => card.classList.remove('is-active'));
@@ -277,6 +287,7 @@ export function Problem() {
         'is-card-stage-entered',
       );
       scene.removeAttribute('data-pinned');
+      scene.removeAttribute('data-actor');
       scene.style.removeProperty('--track');
       scene.style.removeProperty('--parallax');
       cards.forEach((card) =>
@@ -294,6 +305,22 @@ export function Problem() {
     >
       <div className="problem-scene__sticky">
         <div className="problem-scene__bg" aria-hidden="true">
+          <div className="problem-scene__photos">
+            {ACTORS.map((actor) => (
+              <img
+                key={actor.variant}
+                className="problem-scene__photo"
+                data-actor={actor.variant}
+                src={`${import.meta.env.BASE_URL}images/desafio/${PORTRAITS[actor.variant]}`}
+                alt=""
+                aria-hidden="true"
+                width="895"
+                height="1120"
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
+          </div>
           <div className="problem-scene__grid" />
           <div className="problem-scene__glow problem-scene__glow--cyan" />
           <div className="problem-scene__glow problem-scene__glow--orange" />
