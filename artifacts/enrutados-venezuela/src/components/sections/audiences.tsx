@@ -28,8 +28,8 @@ const tramo = (p: number, a: number, b: number) =>
 const TITULO = [0.08, 0.26] as const;
 const ARGUMENTO = [0.22, 0.38] as const;
 const TARJETAS = [0.4, 0.48] as const;
-const RELEVO_1 = [0.49, 0.57] as const;
-const RELEVO_2 = [0.63, 0.71] as const;
+const RELEVO_1 = [0.46, 0.54] as const;
+const RELEVO_2 = [0.58, 0.66] as const;
 const CARTAS_DESDE = 0.42;
 
 /* Tecleo: una letra cada 18 ms. */
