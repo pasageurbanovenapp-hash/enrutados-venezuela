@@ -50,11 +50,15 @@ const ACTORS: Actor[] = [
   },
 ];
 
-/* Retrato de fondo por actor: la persona que vive el problema. */
-const PORTRAITS: Record<ActorVariant, string> = {
-  passenger: 'pasajero.webp',
-  unit: 'chofer.webp',
-  association: 'asociacion.webp',
+/* Retrato de fondo por actor: la persona que vive el problema.
+   La de asociación conserva su entorno de oficina (original 3:2). */
+const PORTRAITS: Record<
+  ActorVariant,
+  { file: string; width: number; height: number }
+> = {
+  passenger: { file: 'pasajero.webp', width: 895, height: 1120 },
+  unit: { file: 'chofer.webp', width: 895, height: 1120 },
+  association: { file: 'asociacion.webp', width: 600, height: 400 },
 };
 
 export function Problem() {
@@ -306,20 +310,23 @@ export function Problem() {
       <div className="problem-scene__sticky">
         <div className="problem-scene__bg" aria-hidden="true">
           <div className="problem-scene__photos">
-            {ACTORS.map((actor) => (
-              <img
-                key={actor.variant}
-                className="problem-scene__photo"
-                data-actor={actor.variant}
-                src={`${import.meta.env.BASE_URL}images/desafio/${PORTRAITS[actor.variant]}`}
-                alt=""
-                aria-hidden="true"
-                width="895"
-                height="1120"
-                loading="lazy"
-                decoding="async"
-              />
-            ))}
+            {ACTORS.map((actor) => {
+              const portrait = PORTRAITS[actor.variant];
+              return (
+                <img
+                  key={actor.variant}
+                  className="problem-scene__photo"
+                  data-actor={actor.variant}
+                  src={`${import.meta.env.BASE_URL}images/desafio/${portrait.file}`}
+                  alt=""
+                  aria-hidden="true"
+                  width={portrait.width}
+                  height={portrait.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              );
+            })}
           </div>
           <div className="problem-scene__grid" />
           <div className="problem-scene__glow problem-scene__glow--cyan" />
