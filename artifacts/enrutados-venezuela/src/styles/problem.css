@@ -43,9 +43,11 @@
 }
 
 /* ── Retrato de fondo: la persona del actor activo ────────────────────────
-   Foto en grande (casi pantalla), estática: no tiene zoom ni parallax.
-   Cambia con la tarjeta activa mediante data-actor en la escena; sin pin
-   (móvil, poca altura o modo calma) queda fija la del pasajero. */
+   Foto a pantalla completa (cover, sin zoom ni parallax). Cambia con la
+   tarjeta activa mediante data-actor en la escena; sin pin (móvil, poca
+   altura o modo calma) queda fija la del pasajero. El velo (::after) cuida
+   la legibilidad del titular; una máscara de degradado lineal funde los
+   bordes laterales de la foto con el fondo de la escena. */
 .problem-scene__photos {
   position: absolute;
   inset: 0;
@@ -57,15 +59,19 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: 50% 50%;
+  object-fit: cover;
   opacity: 0;
-  filter: saturate(.82) contrast(1.02) brightness(.7);
+  filter: saturate(.85);
   transition: opacity .6s ease;
-  /* Funde los bordes de la foto con el fondo (no un rectángulo duro). */
-  -webkit-mask-image: radial-gradient(ellipse 23% 78% at 50% 50%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 23% 78% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
+
+/* Encuadre por actor: el rostro asoma en la franja visible junto al
+   titular; ninguno queda enterrado bajo la tarjeta. */
+.problem-scene__photo[data-actor='passenger'] { object-position: 68% 22%; }
+.problem-scene__photo[data-actor='unit'] { object-position: 50% 40%; }
+.problem-scene__photo[data-actor='association'] { object-position: 58% 45%; }
 
 .problem-scene[data-actor='passenger'] .problem-scene__photo[data-actor='passenger'],
 .problem-scene[data-actor='unit'] .problem-scene__photo[data-actor='unit'],
@@ -77,28 +83,18 @@
   opacity: 1;
 }
 
-/* La asociación conserva su oficina: es 3:2 y más ancha, así que le doy su
-   propia caja (72 % del ancho) y una máscara acorde. */
-.problem-scene__photo[data-actor='association'] {
-  right: auto;
-  left: 14%;
-  width: 72%;
-  -webkit-mask-image: radial-gradient(ellipse 50% 78% at 50% 50%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 78% at 50% 50%, #000 58%, transparent 100%);
-}
-
 /* Sin pin (móvil, poca altura o modo calma): foto estática solo en el alto de
    una pantalla, con velo vertical, porque el texto ocupa casi todo el ancho. */
 .problem-scene:not([data-pinned='true']) .problem-scene__photos {
   bottom: auto;
   height: 100vh;
   height: 100svh;
-  -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 52%, transparent 100%);
 }
 
 .problem-scene:not([data-pinned='true']) .problem-scene__photo {
-  object-position: 50% 26%;
+  object-position: 50% 16%;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
 }
 
 .problem-scene:not([data-pinned='true']) .problem-scene__bg::after {
@@ -124,8 +120,8 @@
       90deg,
       var(--bg) 0%,
       color-mix(in srgb, var(--bg) 96%, transparent) 30%,
-      color-mix(in srgb, var(--bg) 76%, transparent) 52%,
-      color-mix(in srgb, var(--bg) 30%, transparent) 78%,
+      color-mix(in srgb, var(--bg) 72%, transparent) 52%,
+      color-mix(in srgb, var(--bg) 24%, transparent) 80%,
       transparent 100%
     ),
     linear-gradient(
