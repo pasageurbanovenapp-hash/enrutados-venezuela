@@ -8,7 +8,12 @@ export function ProofBand() {
     const band = bandRef.current;
     if (!band) return;
 
-    if (!('IntersectionObserver' in window)) {
+    /* Modo calma: con prefers-reduced-motion la banda se muestra de una vez,
+       sin esperar al scroll ni al pulso. */
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
       setIsLit(true);
       return;
     }

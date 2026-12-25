@@ -2,8 +2,7 @@
    ChapterBreak — Banda visual entre Problem y Audiences
    Imagen de la ciudad nocturna al natural: la banda es puramente visual.
    La imagen tiene un parallax sutil obediente al scroll (dial 4, D8): se
-   asoma al pasar; corre también con movimiento reducido y solo queda fija
-   en móvil.
+   asoma al pasar; queda fija en móvil y con movimiento reducido (modo calma).
    ═══════════════════════════════════════════════════════════════════════════ */
 
 import { useEffect, useRef } from 'react';
@@ -20,9 +19,10 @@ export function ChapterBreak() {
   usePixelReveal(mediaRef, imgRef);
 
   useEffect(() => {
-    /* El parallax corre también con prefers-reduced-motion (es una mejora de
-       lectura, igual que el efecto píxel). Solo se queda fijo en móvil. */
+    /* Modo calma: con prefers-reduced-motion la imagen queda fija (sin
+       parallax), igual que en móvil. */
     if (window.matchMedia('(max-width: 680px)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const section = sectionRef.current;
     const img = imgRef.current;

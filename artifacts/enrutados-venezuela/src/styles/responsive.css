@@ -14,9 +14,9 @@
   }
   .reveal { transform: none; }
   .hero .reveal, .hero .hero-visual.reveal { transition-delay: 0s; }
-  /* El hero es la excepción: conserva su secuencia de apertura (oscuro → bus →
-     haz de luz → texto) con cualquier preferencia. Sus animaciones llevan
-     !important en hero.css para sobrevivir al reset global de este bloque. */
+  /* El hero ya no es excepción: con reduce su JS salta directo a 'ready'. Las
+     animaciones de 'entering' conservan su !important en hero.css porque solo
+     corre en modo normal. */
 }
 @media (min-width: 901px) and (max-width: 1100px) {
   .hero-copy { width: min(500px, 54%); }

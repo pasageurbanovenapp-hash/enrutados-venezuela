@@ -9,9 +9,8 @@ import { useEffect, type RefObject } from 'react';
  * física de resorte. Una sola pasada: sin loop, sin interacción, sin reversa.
  *
  * Reglas de la casa:
- * - `prefers-reduced-motion` ya no cambia el efecto: el revelado en píxeles
- *   corre igual, como el hero, la barra de prueba y El desafío. La rama
- *   antigua de fundido simple se retiró (el efecto no se apreciaba).
+ * - Modo calma: con `prefers-reduced-motion` la ciudad entra con un fundido
+ *   simple de opacidad al 50 % visible, sin grid de píxeles.
  * - Sin soporte de `clip-path: path()`: no se oculta nada.
  * - La imagen se espera (complete/decode/load) antes de revelar: la banda
  *   nunca se queda vacía por una carrera de carga.
@@ -109,6 +108,38 @@ export function usePixelReveal(
     const band = bandRef.current;
     const image = imageRef.current;
     if (!band || !image) return;
+
+    /* Modo calma: con prefers-reduced-motion la ciudad entra con un fundido
+       de opacidad al 50 % visible, sin grid de píxeles. */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      image.style.opacity = '0';
+      image.style.transition = 'opacity 0.7s ease';
+      band.dataset.state = 'armed';
+
+      if (!('IntersectionObserver' in window)) {
+        image.style.opacity = '1';
+        band.dataset.state = 'revealed';
+        return;
+      }
+
+      const fadeObserver = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          fadeObserver.disconnect();
+          image.style.opacity = '1';
+          band.dataset.state = 'revealed';
+        },
+        { threshold: 0.5 },
+      );
+      fadeObserver.observe(band);
+
+      return () => {
+        fadeObserver.disconnect();
+        image.style.opacity = '';
+        image.style.transition = '';
+        delete band.dataset.state;
+      };
+    }
 
     if (!(window.CSS?.supports?.('clip-path', "path('M0 0H1V1H0Z')") ?? false)) return;
 

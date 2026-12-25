@@ -256,3 +256,27 @@
     --aud-stub: 88px;
   }
 }
+
+/* ── Modo calma (prefers-reduced-motion: reduce) ─────────────────────────
+   Sin pin, sin viaje lateral y sin tecleo: las tres tarjetas se apilan y el
+   texto se lee completo. El halo deja de ser canvas animado y queda como un
+   resplandor fijo; los puntos del carrusel no aplican. */
+@media (prefers-reduced-motion: reduce) {
+  .aud-scene__halo .light-rays {
+    display: none;
+  }
+  .aud-scene__halo {
+    background: radial-gradient(
+      ellipse 70% 75% at 100% 0%,
+      rgba(143, 232, 255, .22),
+      rgba(143, 232, 255, .06) 42%,
+      transparent 72%
+    );
+  }
+  .aud-scene:not([data-pinned='true']) .aud-card {
+    max-width: 780px;
+  }
+  .aud-dots {
+    display: none;
+  }
+}

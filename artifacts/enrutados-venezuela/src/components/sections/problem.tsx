@@ -4,9 +4,9 @@
   Escena pineada de tarjetas. En escritorio, el scroll recorre las tres
   tarjetas mientras el titular queda fijo a la izquierda; en móvil la escena
   se apila y se lee de forma estática.
-  Con prefers-reduced-motion la escena conserva su coreografía (igual que el
-  hero): el scroll manda y el CSS de movimiento reducido no la apaga.
-  El titular usa el revelado cinético global (`useKineticText`).
+  Modo calma (prefers-reduced-motion: reduce): sin pin ni coreografía; las
+  tarjetas se apilan y se revelan con fundido al entrar en pantalla, como en
+  móvil. El titular usa el revelado cinético global (`useKineticText`).
 */
 
 import { useLayoutEffect, useRef } from 'react';
@@ -66,8 +66,9 @@ export function Problem() {
     );
     if (!sticky || cards.length === 0) return;
 
+    /* Con prefers-reduced-motion no hay pin: queda la pila estática. */
     const pinQuery = window.matchMedia(
-      '(min-width: 1000px) and (min-height: 700px)',
+      '(min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)',
     );
     const canObserve = 'IntersectionObserver' in window;
     // La primera tarjeta entra al 16 % del pin, por decisión de diseño.

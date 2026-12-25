@@ -9,7 +9,8 @@
       → carrusel de las tres tarjetas, una a la vez, con tecleo por letra
 
   El scroll es el único control: el progreso se mide sobre toda la escena
-  (entrada + pin). En móvil o poca altura queda la pila estática.
+  (entrada + pin). En móvil, poca altura o movimiento reducido (modo calma)
+  queda la pila estática: halo fijo, sin tecleo.
 */
 
 import { useLayoutEffect, useRef } from 'react';
@@ -90,8 +91,9 @@ export function Audiences() {
     const dots = Array.from(scene.querySelectorAll<HTMLElement>('.aud-dot'));
     if (!sticky || cards.length === 0) return;
 
+    /* Modo calma: con prefers-reduced-motion no hay pin ni tecleo. */
     const pinQuery = window.matchMedia(
-      '(min-width: 1000px) and (min-height: 700px)',
+      '(min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)',
     );
 
     let pinEnabled = false;

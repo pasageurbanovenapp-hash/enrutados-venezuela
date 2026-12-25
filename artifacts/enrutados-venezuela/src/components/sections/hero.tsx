@@ -6,15 +6,29 @@ export function Hero() {
     'entering',
   );
 
-  /* La secuencia de apertura vuelve a durar 3 s (antes 1,5 s):
-     escena oscura → bus → haz de luz a los 1,6 s → texto escalonado 1,7-2,3 s.
-     Corre igual con prefers-reduced-motion: el hero es el relato de apertura
-     y el resto del sitio conserva su versión suave. */
+  /* Secuencia de apertura retimada (24-dic): algo más corta que los 3 s
+     anteriores → bus .75 s → haz a 1,2 s → texto 1,3-1,78 s → listo a 2,3 s.
+     Modo calma: con prefers-reduced-motion el hero se muestra ya, sin
+     secuencia de apertura (el contenido no espera). */
   useEffect(() => {
     if (sceneState !== 'entering') return;
 
-    const timer = window.setTimeout(() => setSceneState('ready'), 3000);
-    return () => window.clearTimeout(timer);
+    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduceQuery.matches) {
+      setSceneState('ready');
+      return;
+    }
+
+    const timer = window.setTimeout(() => setSceneState('ready'), 2300);
+    const onPreferenceChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setSceneState('ready');
+    };
+    reduceQuery.addEventListener('change', onPreferenceChange);
+
+    return () => {
+      window.clearTimeout(timer);
+      reduceQuery.removeEventListener('change', onPreferenceChange);
+    };
   }, [sceneState]);
 
   const handlePilotClick = () => {

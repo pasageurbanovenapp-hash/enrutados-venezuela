@@ -92,7 +92,8 @@
     animation: proof-pulse 1600ms linear !important;
   }
 
-/* El reset global de reduce deja pasar solo opacidad/color en las
+/* Modo calma: la banda se muestra con su fundido escalonado pero sin pulso.
+   El reset global de reduce deja pasar solo opacidad/color en las
    transiciones; aquí se devuelve transform para que la banda suba y los
    separadores crezcan al encenderse. */
 @media (prefers-reduced-motion: reduce) {
@@ -100,5 +101,9 @@
   .proof-stat,
   .proof-stat::before {
     transition-property: opacity, transform !important;
+  }
+
+  .proof-band.is-lit .proof-inner::after {
+    animation: none !important;
   }
 }
