@@ -1,10 +1,9 @@
 # Lo que Enrutados hace hoy
 
-> **Fuente de verdad narrativa — 2026-12-08, revisada contra el CHANGELOG.** *(La versión original es del
-> 2026-11-29; la del 30-N corrigió afirmaciones que el repo no respaldaba. Esta suma lo que cambió
-> después: el pago móvil directo **verificado en producción el 2-D**, la cámara que lee el comprobante y
-> la pantalla del día con su cuadre — y marca lo que **se retiró** el 7-D: la lectura de notificaciones
-> bancarias y toda la superficie de evidencia automática.)*
+> **Fuente de verdad narrativa — revisada el 2026-12-27 contra el código de `Server-V5.0B` (commit
+> `bdb12d6c`, 21-dic-2026) y su CHANGELOG.** La versión original es del 29-N; esta revisión actualiza
+> apps, backend y pruebas al corte del 27-D. Se conserva la historia de la fuente, el retiro del 7-D
+> (lectura de notificaciones bancarias y evidencia automática) y las reglas de uso.
 >
 > Cada afirmación de este documento es algo que el sistema hace **hoy**, con su nivel de prueba entre
 > corchetes. **Es la fuente que cualquier redacción futura (landing, pitch, documento para la
@@ -59,34 +58,41 @@ partes pueden consultar y reclamar. No mueve el dinero de nadie: lo registra.
   motivo**, y el reclamo con motivo **reabre el
   recibo** [en producción: F1 en el motor y **F4 en la app** — el historial tiene «No estoy de
   acuerdo — insistir», con causa obligatoria].
-- **Confirma los pagos móviles que los pasajeros declararon**, al cerrar la jornada, en su bandeja de
-  «Mis Finanzas». Si el monto no coincide con el que él registró, la app muestra **los dos** y **no
-  enlaza**. [verificado en producción el 2026-12-02]
+- **Confirma los pagos móviles que los pasajeros declararon**, cuando revisa su día, en **«Mi día»**
+  (la entrada también está en «Mis Finanzas»). Si el monto no coincide con el que él registró, la app
+  muestra **los dos** y **no enlaza**. [verificado en producción el 2026-12-02]
 - **Lee el comprobante de su banco con la cámara.** El OCR corre **en el teléfono** (ML Kit): propone
-  monto y referencia, el chofer confirma o corrige, y **la foto se borra en el mismo paso** —el
+  monto, banco y referencia, el chofer confirma o corrige, y **la foto se borra en el mismo paso** —el
   comprobante lleva el nombre y la cédula del beneficiario—. [construido y verificado en dispositivo
-  el 2026-12-07; el número del spike —% de acierto y latencia— sigue pendiente]
-- **Ve su día en una pantalla y guarda el cuadre.** Efectivo, pago móvil y la **X** (lo que su banco
-  dice) en un solo lugar. La X es una métrica del piloto, **no un cierre**: se corrige. [en producción,
+  el 2026-12-07; 5/5 referencias y montos en el corpus; el banco se detecta por perfiles y la prueba
+  de campo de banco preseleccionado sigue pendiente]
+- **Ve su día en «Mi día» y guarda el cuadre.** Viajes por app, efectivo, preferencial y pago móvil en
+  una sola lista; la **X** (lo que su banco dice) compara con lo registrado. La app no tiene botón de
+  «cerrar jornada»: la X es una métrica del piloto, **no un cierre**, y se corrige. [en producción,
   verificado el 2026-12-07]
 - **Escanea credenciales preferenciales** (estudiantes, exonerados), también sin señal, con
   sincronización automática. [probado en campo]
-- **Comparte su ubicación** con la asociación de forma medida (GPS solidario): el ritmo de envío se
-  ajusta solo para cuidar la batería. [en producción]
+- **Comparte su ubicación** con la asociación **solo con la app abierta en primer plano** (no reporta
+  en segundo plano). El intervalo se ajusta para cuidar la batería. [en producción]
 
 ### La asociación
 
-- **Cierra el día con una foto inmutable.** El cierre registra viajes, recargas y distribución con dos
-  vistas —lo que ocurrió ese día y lo que se acreditó ese día— y una verificación de coherencia entre
-  ambas. Si algo se movió **después** del cierre (un cobro offline que llegó tarde), el sistema lo
-  detecta y muestra las dos cifras. Reabrir un día cerrado exige un motivo, que queda escrito. [en
-  producción, probado en banco]
+- **Cierra el día en «Conciliación Diaria».** El cierre persistido registra viajes, recargas y
+  distribución con dos vistas —lo que ocurrió ese día y lo que se acreditó ese día— y una verificación
+  de coherencia entre ambas. Si algo se movió **después** del cierre (un cobro offline que llegó tarde),
+  el sistema lo detecta y muestra las dos cifras. Reabrir un día cerrado exige un motivo, que queda
+  escrito. La pestaña «Cierre de Caja» es una vista previa descargable, sin validez contable: no
+  cierra el día. [en producción, probado en banco]
 - **Ve su flota en el mapa en vivo** y la operación del día en un panel. [en producción]
+- **Ve «Pasajeros registrados» de los cuatro rieles** (app, efectivo, preferencial y pago móvil) en
+  agregados por chofer, sin identidad de pasajeros. El admin no lee las filas individuales del pago
+  directo; la base lo impide. [en el código, con pruebas]
 - **Liquida a los choferes con constancia.** El sistema calcula; la asociación paga fuera del sistema y
   lo declara; el chofer confirma o reclama. Hoy la totalidad del viaje digital corresponde al chofer
   (configuración 100%), y la plataforma no cobra nada por viaje. [en producción]
-- **Administra con doble factor (MFA)**, exigido a nivel de base de datos: sin el segundo factor, la
-  sesión de administrador no lee datos ajenos. [en producción, verificado]
+- **Puede activar doble factor (MFA).** El MFA es opcional; cuando la cuenta lo enrola, la base exige
+  el segundo factor (aal2) para las lecturas administrativas. Sin MFA activo no hay candado MFA.
+  [en producción, verificado]
 
 ### Lo que el sistema hace por todos, sin que se note
 
@@ -115,16 +121,14 @@ partes pueden consultar y reclamar. No mueve el dinero de nadie: lo registra.
 
 ## Lo que está decidido y en camino (etiquetado, no vendido)
 
-- **El número del spike de la cámara es la deuda que manda.** El módulo OCR está construido, compilado
-  y probado en dispositivo, pero **falta medirlo**: el % de referencia exacta y la latencia sobre el
-  corpus real. La plantilla (5 comprobantes × 3 condiciones) y el script de GO/NO-GO viven en
-  `scripts/Maintenance/`. Sin ese número no hay aprobación: hay un módulo que funciona y no se sabe
-  cuánto acierta.
-- **Los parsers por banco.** Hoy hay uno **genérico y provisional** (monto y referencia por etiqueta,
-  más barrido numérico). Leer por banco exige **5+ capturas por banco**. Queda abierta la decisión de
-  migrarlo a `@enrutados/core` por banco, o dejar el genérico como puente.
-- **La Fase D del plan de cámara**: el formulario de captura **arranca en BDV** y no detecta el banco;
-  tiene que proponerlo o preguntarlo.
+- **La cámara: el OCR ya midió; falta la prueba de campo del banco.** El OCR dio **5/5** de referencias
+  y montos en el corpus. La detección del banco emisor está implementada con perfiles (BDV, BNC,
+  Banesco, Mercantil/Tpago y BDT) y el formulario no preselecciona si no lo reconoce. La Fase D sigue
+  abierta hasta **5/5** de banco preseleccionado; la corrida parcial del 16-D procesó 6 capturas y en
+  alguna el banco se eligió a mano. [código y pruebas; prueba de campo pendiente]
+- **Los parsers por banco.** El parser de monto y referencia sigue **genérico**; la detección del banco
+  está separada en perfiles. Queda abierta la decisión de migrar el parser por banco a
+  `@enrutados/core` o dejarlo genérico como puente. [código]
 - **El pago móvil directo: cerrado.** El riel está en producción (6.45), las pantallas de los dos lados
   (S-2) y la **verificación en la calle el 2026-12-02** con dos declaraciones reales confirmadas por el
   chofer. Lo que sigue es operativo: repartir el APK nuevo.
@@ -139,18 +143,20 @@ partes pueden consultar y reclamar. No mueve el dinero de nadie: lo registra.
 ## El estado real, en un párrafo (para usar igual en todas partes)
 
 *Enrutados es un prototipo funcional: el flujo completo —cobro QR, offline, efectivo declarado, cierre
-diario, liquidación con reclamo y pago móvil directo— está implementado y probado con **más de 1.300
-pruebas automáticas** y en dispositivos reales. Buscamos la primera asociación para el primer piloto: una
-ruta, unidades reales, datos reales. Lo que la landing muestra como pantallas es ilustrativo hasta que
-ese piloto exista.*
+diario, liquidación con reclamo y pago móvil directo— está implementado y probado con **más de 1.400
+pruebas unitarias verdes** y en dispositivos reales. Buscamos la primera asociación para el primer
+piloto: una ruta, unidades reales, datos reales. Lo que la landing muestra como pantallas es ilustrativo
+hasta que ese piloto exista.*
 
 ## Los números que sí se pueden decir
 
-- **1.396 pruebas automáticas**, medidas el **2026-12-08**: **1.278 unitarias en 132 suites** (backend
-  582/46 · Conductor 278/39 · Pasajero 225/22 · Admin 132/18 · core 61/7) **+ 118 de integración** en 14
-  suites, contra PostgreSQL real (estas últimas medidas el 2026-12-07). Los cinco módulos corrieron con
-  `scripts/quality/check.sh` (**20/20**); `core` aparte, porque la puerta todavía no incluye sus pruebas.
-- **El banco de integración, verde: 118/118** en 14 suites — 2026-12-07.
+- **1.427 pruebas unitarias**, medidas el **2026-12-27**: backend **605/51 suites** · Conductor
+  **391/54** · Pasajero **228/22** · Admin **134/19** · core **69/9**. Las cinco suites corrieron
+  verdes con Node 22.23.4.
+- **120 pruebas de integración en 14 suites** (conteo del 2026-12-19). El 2026-12-27 la suite no pudo
+  revalidarse en este entorno: el setup falla al aplicar
+  `2026-12-21_restaurar_fk_unidades_driver.sql` porque el fixture de pruebas no trae `public.unidades`.
+  No se usa como verde vigente.
 - **3 aplicaciones** (pasajero, chofer, asociación) + 1 backend + 1 base de datos con aislamiento por
   asociación.
 - **0 bolívares** custodiados por la plataforma — por diseño, no por limitación.
@@ -161,10 +167,10 @@ ese piloto exista.*
 ## Cómo se aplicó
 
 - **La landing vigente** (publicada, con su fuente en `~/Música/Enrutados-Venezuela/artifacts`) debe
-  citar **este** documento. **Pendiente allí**: **el número es «más de 1.100» ✓** (no hay que tocarlo,
-  la hoja lo respalda); y la frase de la transferencia **ya no es un pendiente**: la referencia es
-  obligatoria **en los dos caminos** —pago directo (6.45) y transferencia de la liquidación (F3,
-  aplicada el 2026-11-29)—.
+  citar **este** documento. Su proof-band usa **«+1.100»**: sigue siendo una sub-afirmación prudente
+  (hay 1.427 unitarias). La referencia obligatoria en la transferencia ya rige **los dos caminos**:
+  pago directo (6.45) y transferencia de la liquidación (F3, aplicada el 2026-11-29). La línea
+  narrativa vigente es la [Brújula comunicacional](BRUJULA-COMUNICACIONAL.md) (26-dic).
 - **El APK** se publica como **Release de GitHub** desde el 29-N (la cuota de artefactos lo estaba
   perdiendo): ya no es «se comparte a mano», aunque tampoco está en tiendas.
 - **La landing histórica** (`docs/public-web/`) recibió el **cartel** y **tres correcciones**
