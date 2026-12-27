@@ -73,6 +73,19 @@
   transform: scaleX(1);
 }
 
+.kt-host .hero-sub {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s ease 0.42s,
+    transform 0.8s var(--ease-out-expo) 0.42s;
+}
+
+.kt-host.is-in .hero-sub {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .kt-host .section-copy,
 .kt-host .hero-lede,
 .kt-host .contact-copy {
@@ -160,6 +173,7 @@
   }
 
   .kt-host .eyebrow,
+  .kt-host .hero-sub,
   .kt-host .section-copy,
   .kt-host .hero-lede,
   .kt-host .contact-copy,

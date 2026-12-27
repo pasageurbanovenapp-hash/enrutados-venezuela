@@ -112,13 +112,15 @@
   opacity: 0;
   animation: hero-content-reveal .38s ease-out both !important;
 }
-/* Retime (24-dic): la espera se acorta ~0,45 s. eyebrow 1,3 -> h1 1,42 ->
-   lede 1,54 -> acciones 1,66 -> prueba 1,78; el haz nace a los 1,2 s. */
+/* Retime (24-dic) + subtítulo de mecanismo (26-dic): eyebrow 1,30 ->
+   h1 1,42 -> sub 1,52 -> lede 1,62 -> acciones 1,72 -> prueba 1,84;
+   el haz nace a los 1,2 s. */
 .hero[data-hero-state='entering'] .hero-copy > .eyebrow { animation-delay: 1.3s !important; }
 .hero[data-hero-state='entering'] .hero-copy > h1 { animation-delay: 1.42s !important; }
-.hero[data-hero-state='entering'] .hero-copy > .hero-lede { animation-delay: 1.54s !important; }
-.hero[data-hero-state='entering'] .hero-copy > .hero-actions { animation-delay: 1.66s !important; }
-.hero[data-hero-state='entering'] .hero-copy > .hero-proof { animation-delay: 1.78s !important; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-sub { animation-delay: 1.52s !important; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-lede { animation-delay: 1.62s !important; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-actions { animation-delay: 1.72s !important; }
+.hero[data-hero-state='entering'] .hero-copy > .hero-proof { animation-delay: 1.84s !important; }
 
 /* Estado listo: escena completa */
 .hero[data-hero-state='ready'] .hero-copy {
@@ -259,6 +261,15 @@
   line-height: .86;
 }
 .hero h1 em { color: var(--cyan); font-style: normal; }
+.hero-sub {
+  max-width: 520px;
+  margin: -8px 0 20px;
+  margin-left: auto;
+  color: var(--ink);
+  font-size: calc(var(--fs-md) * 1.12);
+  font-weight: 600;
+  line-height: var(--lh-relaxed);
+}
 .hero-lede { max-width: 520px; color: var(--ink-on-image); font-size: var(--fs-md); line-height: var(--lh-relaxed); }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 .button {

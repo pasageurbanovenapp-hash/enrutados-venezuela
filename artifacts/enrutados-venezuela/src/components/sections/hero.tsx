@@ -75,10 +75,15 @@ export function Hero() {
           <h1 id="hero-title" tabIndex={-1}>
             Que moverse sea más <em>claro.</em>
           </h1>
+          {/* Arquitectura de la promesa (brújula comunicacional): propósito
+              en el h1, mecanismo aquí, explicación en el lede. Tres niveles,
+              ninguno explica lo que el otro ya dijo. */}
+          <p className="hero-sub">
+            Cada viaje deja un registro. Cada registro aporta claridad.
+          </p>
           <p className="hero-lede">
-            Enrutados deja registro de cada viaje en el transporte público:
-            pasajero, chofer y asociación lo consultan y pueden reclamar.
-            El dinero nunca pasa por nosotros.
+            Enrutados aporta estructura y trazabilidad a la operación del
+            transporte público en Venezuela.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#piloto" data-testid="button-hero-pilot" onClick={handlePilotClick}>
