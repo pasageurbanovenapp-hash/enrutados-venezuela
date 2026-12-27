@@ -1,14 +1,20 @@
 # Pasada de veracidad — landing contra `QUE-HACE-EL-SISTEMA-HOY`
 
-**Fecha:** 2026-12-17 · **Naturaleza:** auditoría + propuesta. **Nada aplicado**: la
-Constitución de diseño (§2) congela la línea narrativa y la voz del copy — todo cambio
-aquí requiere aprobación explícita del responsable. Esta es la propuesta para aprobar.
-**Fuentes:** `docs/QUE-HACE-EL-SISTEMA-HOY.md` (2026-12-08, verdad narrativa) ·
+**Fecha:** 2026-12-17 · **Revisión de vigencia:** 2026-12-27 · **Naturaleza:** acta de auditoría +
+propuesta; en su fecha, nada estaba aplicado. Las propuestas de §2 y §3 se aprobaron y aplicaron el
+18-dic. Se conserva como acta: la línea narrativa vigente es la Brújula (26-dic).
+**Fuentes:** `docs/QUE-HACE-EL-SISTEMA-HOY.md` (revisión 2026-12-27, verdad narrativa) ·
 `docs/DESIGN-CONSTITUTION.md` · fila 6.41/6.40 del `PENDIENTES` del repo principal.
+
+> **Nota de vigencia (27-dic-2026).** El riel de pago directo y el pie legal se aplicaron el 18-dic.
+> El RIF quedó en **V-16502533-0** y los documentos legales se sirven desde la landing como borrador.
+> La línea narrativa cambió el 26-dic con la [Brújula](BRUJULA-COMUNICACIONAL.md); el hero citado en
+> §1 y el mock de §4 son históricos. Para el estado actual del sistema, ver
+> [QUE-HACE](QUE-HACE-EL-SISTEMA-HOY.md) (revisión 27-dic-2026).
 
 ---
 
-## 1 · Veredicto del copy vigente: **limpio, medido**
+## 1 · Veredicto del copy al 17-dic: **limpio, medido**
 
 | Afirmación con riesgo | Estado medido | Veredicto |
 |---|---|---|
@@ -20,14 +26,16 @@ aquí requiere aprobación explícita del responsable. Esta es la propuesta para
 | Promesas de verificación automática del pago directo | 0 coincidencias | ✅ **no existe** — el retiro del lector (7-D) no dejó promesa huérfana |
 | Hero | «deja por escrito lo que hoy pasa de palabra… El dinero nunca pasa por nosotros» | ✅ **es el dictamen en prosa**; mejor que el del mock |
 
-## 2 · El hallazgo: **el riel de pago directo no existe en la landing**
+## 2 · El hallazgo (17-dic): **el riel de pago directo no existía en la landing**
 
 El producto tomó en diciembre su decisión más grande — «todos los rieles, un solo libro»:
 el pasajero declara su pago móvil directo, el chofer audita contra su banco al cierre,
-la cámara lee el comprobante. La fuente de verdad (12-08) lo cuenta. **La landing no lo
-menciona en ninguna sección.** No es una mentira — es un agujero: el libro que la landing
+la cámara lee el comprobante. La fuente de verdad vigente entonces (12-08) lo cuenta.
+**La landing no lo mencionaba en ninguna sección.** No es una mentira — es un agujero: el libro que la landing
 presenta tiene un riel menos que el libro real. Y es el riel que más le habla al chofer
 de la calle.
+
+**Estado:** aplicado el 18-dic (ver «Aplicación»).
 
 **Propuesta de copy** (una sección o un bloque dentro de «Lo que queda», con el
 vocabulario del dictamen — aprobación del responsable requerida):
@@ -41,9 +49,9 @@ vocabulario del dictamen — aprobación del responsable requerida):
 Cero palabras prohibidas (I-11): ni «verificado», ni «confirmado por el sistema», ni
 «protegido». Tres estados nombrados: declarado · lo vi en mi banco · no lo encuentro.
 
-## 3 · Lo legal: el footer no cumple lo que el propio proyecto exige
+## 3 · Lo legal: el footer no cumplía lo que el propio proyecto exige
 
-El footer actual: marca, eslogan, Inicio/FAQ/Contacto (mailto a Gmail). Le faltan, que la
+El footer de esa fecha: marca, eslogan, Inicio/FAQ/Contacto (mailto a Gmail). Le faltaban, que la
 providencia SNAT/2026/00080 (6.41) y las tiendas (6.40) van a pedir:
 
 - **RIF visible** — `[RIF del responsable — en poder del propietario; ver fila 6.41]`.
@@ -102,12 +110,12 @@ tsc 0 · build OK, 88,49 kB gzip):
   asociación (el riel nuevo retroactivamente exigía la precisión).
 - **`faqs`** — entrada nueva «¿Y si el pasajero paga por pago móvil directo al chofer?» y la
   misma precisión en «¿El dinero pasa por Enrutados?».
-- **`footer`** — RIF + enlaces a Privacidad y Términos (docx canónicos del repo principal;
-  destino provisional marcado en `contact.ts`). **El RIF publicado es un CANDIDATO calculado
-  (V-16502533-4): el responsable debe confirmarlo contra su documento antes de desplegar.**
+- **`footer`** — RIF + enlaces a Privacidad y Términos, servidos desde la landing y marcados como
+  borrador. **RIF publicado: V-16502533-0.** [Corregido 27-dic: la versión del 18-dic había dejado un
+  candidato V-16502533-4.]
 - **No se tocó** el copy del hero ni la voz; `data-testid` existentes intactos (Constitución).
-- **Pendiente**: confirmación del RIF, y el destino definitivo de los documentos legales con la
-  migración (6.40/6.41). El guión del clip queda en `docs/GUION-HERO-VIDEO.md`.
+- **Pendiente**: el destino definitivo de los documentos legales con la migración (6.40/6.41); el RIF
+  quedó resuelto. El guión del clip queda en `docs/GUION-HERO-VIDEO.md`.
 
 ---
 
@@ -119,7 +127,7 @@ tsc 0 · build OK, 88,49 kB gzip):
 3. **Hero: la visión real es un CLIP DE VIDEO** — la buseta avanza y frena (frenos de aire),
    se detiene suave y enciende los faros que iluminan el texto. No se consiguió video bueno;
    la vía propuesta es **renderizarlo de los activos 3D propios** (§4 ampliado abajo) con el
-   copy vigente. El mock de partículas queda como plan B visual.
+   copy de esa fecha. El mock de partículas queda como plan B visual.
 4. **Manifiesto: DECIDIDO — opción B (2026-12-17)** — *Honesty ES el manifiesto por
    ahora*: la sección existente ya carga los valores ("no custodiamos, no validamos, vacío
    honesto") y no se agrega superficie nueva. La página de manifiesto **espera la primera
