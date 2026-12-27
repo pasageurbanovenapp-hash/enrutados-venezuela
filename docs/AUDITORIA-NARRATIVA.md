@@ -1,0 +1,128 @@
+# Auditoría narrativa de la landing
+
+**Fecha:** 27-dic-2026
+**Método:** Brújula comunicacional (`docs/BRUJULA-COMUNICACIONAL.md`), paso 7
+(coherencia transversal) aplicado a las doce secciones.
+**Referencias:** `docs/estructura-landing.md` (línea narrativa y matriz de
+riesgos) y `docs/Propuestapara audiences-ecosystem.md` (límites de las
+afirmaciones).
+**Objeto:** narrativa completa de la landing en su estado actual, con el
+hero ya bajo la arquitectura de la promesa (commit 439c16c).
+
+---
+
+## 1. Dictamen general
+
+La landing cumple la brújula en nivel sobresaliente. La columna vertebral
+definida en `estructura-landing.md` (cuatro actos: Descubrimiento →
+Conexión → Comprensión → Confianza y acción) se recorre en orden real y
+las doce secciones respetan la regla de las tres condiciones: idea nueva,
+pregunta distinta, prepara la siguiente.
+
+La columna más valiosa del proyecto — y la menos común en el sector — es
+la **honestidad sistémica** del copy: la tabla de palabras protegidas no
+solo se respeta, sino que se convierte en titulares.
+
+---
+
+## 2. Validaciones con evidencia
+
+**La arquitectura de los cuatro actos está viva.**
+
+| Acto | Secciones | Pregunta que responde |
+|---|---|---|
+| Descubrimiento | Hero → ProofBand → Problem | ¿Qué es, existe, y por qué hace falta? |
+| Conexión | ChapterBreak → Audiences → Ecosystem | ¿Quiénes participan y cómo se relacionan? |
+| Comprensión | Sin vueltas → Lo que queda → La cabina | ¿Cómo se vive, qué queda registrado, qué se medirá? |
+| Confianza y acción | Hablemos claro → Preguntas → Primera ruta | ¿Hasta dónde llega, qué dudas quedan, qué hago ahora? |
+
+**La tabla de palabras protegidas hecha titular:**
+
+- «Declarado no es verificado» — registro ≠ verificación.
+- «El registro no es para ganar: es para entenderse» — propósito del
+  registro sin soberbia.
+- «No mostramos cifras que no existen» — la cabina vacía (guiones y
+  «EN PREPARACIÓN») es prudencia hecha diseño.
+- «El sistema no mueve el efectivo. Deja constancia de los viajes
+  digitales y de lo que cada persona declara y confirma» — honestidad
+  del verbo en estado puro.
+
+**Los límites heredados del documento de Audiences se respetan al pie de
+la letra:** efectivo declarado y saldos *por confirmar*; el colector
+ausente como rol técnico; ninguna trazabilidad integral prometida; la
+asociación conserva sus procesos de revisión.
+
+**Fronteras de redundancia sanas:**
+
+- Audiences/Ecosystem: la primera da identidad y valor por actor; la
+  segunda da relaciones («conviven en un solo sistema»). Sin solapamiento.
+- ProofBand/Operations: la primera da evidencia de producto; la segunda
+  da capacidad operativa. Sin solapamiento.
+
+---
+
+## 3. Hallazgos a vigilar
+
+Ninguno es urgencia. Son los puntos frontera donde la redundancia podría
+crecer en futuras iteraciones.
+
+| # | Hallazgo | Qué dice la brújula | Estado |
+|---|---|---|---|
+| 1 | El proof del hero: «ASOCIACIÓN **entiende** la operación» | Claridad ≠ comprensión garantizada: el sistema informa, el humano entiende | Aterrizar a «consulta» o «gestiona con información» en la próxima puleada |
+| 2 | «Sin vueltas» fusiona Journey + HowItWorks (el párrafo «Detrás del gesto, el servidor registra…» es mecanismo) | El riesgo «Alto» de la matriz se materializó como fusión, no como frontera | Defendible hoy: un párrafo, prudente, sin repetir. Vigilar que no crezca |
+| 3 | «Cada viaje deja registro» titula «Lo que queda», repitiendo el mecanismo del hero | Paso 7: hilo conductor sí, explicación duplicada no | Hilo válido: el hero lo afirma, la sección lo desarrolla con sus cuatro rieles. Vigilar que el eco no se vuelva muletilla |
+
+**Cuarto punto (roce menor):** dos preguntas de la FAQ rozan temas ya
+cubiertos en «Hablemos claro» (efectivo y discrepancia bancaria). Al
+abrirse los acordeones, verificar que las respuestas sean puntuales y no
+re-desarrollen lo dicho en Honesty. Regla aplicada: la FAQ complementa,
+no sustituye.
+
+---
+
+## 4. Matriz de riesgos de redundancia — estado al 27-dic-2026
+
+Matriz heredada de `estructura-landing.md` §13, auditada contra la
+narrativa actual:
+
+| Pares | Riesgo | Estado hoy |
+|---|---|---|
+| Hero / Problem | Medio | Sano: promesa frente a problema |
+| ProofBand / Operations | Alto | Sano: evidencia frente a capacidad |
+| Problem / ChapterBreak | Bajo | Sano: argumento frente a pausa visual |
+| Audiences / Ecosystem | Alto | Sano: identidad frente a relaciones |
+| Journey / HowItWorks | Alto | Fusionado en «Sin vueltas» — vigilar (hallazgo 2) |
+| HowItWorks / Operations | Alto | Sano por absorción: el mecanismo quedó reducido a un párrafo prudente |
+| Operations / Honesty | Medio | Sano: capacidad frente a límites |
+| FAQ / resto | Alto | Riesgo residual en 2 preguntas — revisar al abrir acordeones |
+
+---
+
+## 5. Plantilla heredada para futuros textos
+
+Del documento de Audiences (2024), adoptada como formato obligatorio para
+todo copy nuevo. Cada pieza debe declarar:
+
+1. **Qué afirmo** — la capacidad o valor, en palabras de la tabla
+   protegida.
+2. **Qué no estoy afirmando** — el límite explícito de la palabra usada.
+3. **Dónde se desarrolla** — qué sección es dueña de esa idea (regla del
+   paso 7: una idea, una dueña).
+
+---
+
+## 6. Criterio de vigilancia
+
+Esta auditoría es la **línea base**. Toda modificación narrativa futura se
+compara contra este documento, no contra el gusto del momento:
+
+- Un texto nuevo debe pasar la criba de líneas rojas de la brújula y la
+  plantilla de la sección 5.
+- Un texto modificado debe demostrar que no empeora ningún hallazgo de la
+  sección 3.
+- Si una sección cambia de dueña una idea (por ejemplo, si «Sin vueltas»
+  suelta el mecanismo), la matriz de la sección 4 se actualiza en el
+  mismo commit.
+
+> Sabiendo de dónde venimos, en dónde estamos y a dónde vamos: esta
+> auditoría es la fotografía del «en dónde estamos».
