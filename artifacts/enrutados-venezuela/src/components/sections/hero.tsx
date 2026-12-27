@@ -105,7 +105,7 @@ export function Hero() {
             </div>
             <div>
               <strong>ASOCIACIÓN</strong>
-              <span>entiende la operación</span>
+              <span>gestiona con información</span>
             </div>
           </div>
         </div>

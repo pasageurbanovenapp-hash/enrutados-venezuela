@@ -1,6 +1,6 @@
 # Enrutados Venezuela
 
-> Herramienta venezolana en etapa de piloto para registrar viajes, validar pasajes y entender la operación del transporte público. El dinero nunca pasa por Enrutados.
+> Enrutados digitaliza y organiza la información del transporte público para facilitar el seguimiento de los viajes y aportar mayor claridad a la operación. Prototipo funcional en preparación para el primer piloto. El dinero nunca pasa por Enrutados.
 
 La landing explica el problema, los actores y cómo debería funcionar el registro en el día a día. El piloto convive con el pago en efectivo que ya se usa en las rutas.
 
@@ -10,7 +10,7 @@ La landing explica el problema, los actores y cómo debería funcionar el regist
 
 ## Estado
 
-- Etapa actual: piloto con asociaciones; no está disponible para todo el público general.
+- Etapa actual: prototipo funcional en preparación para el primer piloto con una asociación; no está disponible para todo el público general.
 - El piloto no elimina el pago en efectivo.
 - Para recargar saldo se usa Pago Móvil a la asociación; quien paga en efectivo no necesita cuenta bancaria.
 - La app muestra por separado el monto declarado y el monto del banco; no los une.

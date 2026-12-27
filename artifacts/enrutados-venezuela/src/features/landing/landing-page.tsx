@@ -16,7 +16,7 @@ import { useKineticText } from '@/hooks/use-kinetic-text';
 import { useRevealOnScroll } from '@/hooks/use-reveal-on-scroll';
 
 export function LandingPage() {
-  useDocumentTitle('Enrutados Venezuela | Un transporte más claro para todos');
+  useDocumentTitle('Enrutados Venezuela | Que moverse sea más claro');
   const pageRef = useRevealOnScroll<HTMLDivElement>();
   useKineticText(pageRef);
 
