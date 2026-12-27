@@ -82,8 +82,9 @@ export function Hero() {
             Cada viaje deja un registro. Cada registro aporta claridad.
           </p>
           <p className="hero-lede">
-            Enrutados aporta estructura y trazabilidad a la operación del
-            transporte público en Venezuela.
+            Enrutados digitaliza y organiza la información del transporte
+            público para facilitar el seguimiento de los viajes y aportar
+            mayor claridad a la operación.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#piloto" data-testid="button-hero-pilot" onClick={handlePilotClick}>
