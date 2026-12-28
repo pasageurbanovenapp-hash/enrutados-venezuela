@@ -97,11 +97,27 @@
   background:
     linear-gradient(155deg, rgba(29, 47, 98, 0.97), rgba(10, 16, 42, 0.98)),
     var(--bg);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
   transform-style: preserve-3d;
   transition:
     transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
     box-shadow 0.6s ease;
+}
+
+/* Textura grid del boleto (la misma superficie que la variante
+   vertical): quita la sensación de fondo vacío y da profundidad
+   al inclinarse con el 3D. El clip-path de la silueta la recorta. */
+.h-ticket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(106, 167, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(106, 167, 255, 0.09) 1px, transparent 1px);
+  background-size: 2em 2em;
+  opacity: 0.48;
+  pointer-events: none;
 }
 
 .h-ticket[data-role='chofer'] {
@@ -138,16 +154,18 @@
 }
 
 .h-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 24px;
+  position: relative;
+  z-index: 1;
+  display: block;
   min-width: 0;
-  padding: 28px 28px 28px 32px;
-  align-items: stretch;
+  padding: 30px 34px;
 }
 
 .h-text {
+  position: relative;
+  z-index: 1;
   display: flex;
+  max-width: 29em;
   min-width: 0;
   flex-direction: column;
 }
@@ -231,56 +249,52 @@
   text-wrap: pretty;
 }
 
+/* Retrato como en Audiences (landing): capa fundida a la derecha del
+   cuerpo, con máscara de degradado. La persona es grande y emerge del
+   boleto; sin glow ovalado ni sombra pegada. */
 .h-portrait {
-  position: relative;
-  display: flex;
-  min-height: 0;
-  align-items: flex-end;
-  justify-content: center;
+  position: absolute;
+  z-index: 0;
+  inset-block: 0;
+  right: 0;
+  width: min(38%, 330px);
+  display: block;
 }
 
 .h-portrait::before {
-  content: '';
-  position: absolute;
-  inset: 12% 8% 0;
-  z-index: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 80%,
-    color-mix(in srgb, var(--h-accent) 25%, transparent),
-    transparent 68%
-  );
-  filter: blur(16px);
-  pointer-events: none;
+  display: none;
 }
 
 .h-portrait img {
-  position: relative;
-  z-index: 1;
   width: 100%;
   height: 100%;
-  max-height: 284px;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.34));
+  object-fit: cover;
+  object-position: center 12%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
+  mask-image: linear-gradient(to right, transparent, #000 40%);
 }
 
+/* El talón es la MISMA pieza que el cuerpo: sin fondo propio, la
+   separación la marca la línea de perforación del contorno. Así el
+   boleto se lee como una sola pieza, como en la landing. */
 .h-stub {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 22px 10px;
-  background: linear-gradient(180deg, rgba(26, 40, 84, 0.55), rgba(9, 14, 36, 0.25));
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 10px;
+  background: transparent;
 }
 
 .h-barcode {
-  width: 78px;
+  width: 92px;
   max-width: 100%;
-  height: 46px;
-  opacity: 0.72;
+  height: 48px;
+  opacity: 0.85;
   background: repeating-linear-gradient(
     90deg,
     #fff 0,
@@ -305,7 +319,7 @@
 .h-barcode-id {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.48em;
+  font-size: 0.55em;
   letter-spacing: 0.12em;
   line-height: 1.3;
   text-align: center;
@@ -325,7 +339,7 @@
 
 .h-num {
   color: var(--h-accent);
-  font-size: 2.7em;
+  font-size: 2.4em;
   font-weight: 700;
   line-height: 1;
   text-shadow: 0 0 1.2em var(--h-accent-glow);
@@ -371,9 +385,9 @@
   .h-ticket:hover {
     transform: rotateX(3deg) rotateY(-6deg) scale(1.008);
     box-shadow:
-      20px 22px 46px rgba(0, 0, 0, 0.52),
-      0 0 0 1px rgba(255, 255, 255, 0.1),
-      -5px -5px 22px var(--h-accent-glow);
+      0 30px 60px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 0 34px -8px var(--h-accent-glow);
   }
 
   .h-ticket:hover::after {
@@ -438,8 +452,11 @@
   }
 
   .h-body {
-    grid-template-columns: minmax(0, 1fr);
     padding: 22px;
+  }
+
+  .h-text {
+    max-width: none;
   }
 
   .h-portrait {
