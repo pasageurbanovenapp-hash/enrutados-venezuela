@@ -32,7 +32,7 @@ export const faqs: Faq[] = [
   {
     question: '¿Qué necesita una asociación para comenzar?',
     answer:
-      'Un equipo responsable, una ruta o grupo de unidades para probar y disposición para conversar con nosotros sobre el día a día. El primer paso es una llamada corta para entender la operación.',
+      'Un equipo responsable, una ruta o grupo de unidades para probar, disposición para conversar con nosotros sobre el día a día y compromiso con Enrutados para reforzar la importancia de que cada actor declare lo que corresponde. El primer paso es una llamada corta para entender la operación.',
   },
   {
     question: '¿Y si un dato no se pudo verificar?',
