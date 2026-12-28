@@ -7,6 +7,8 @@
 >
 > La sección 6 fija un límite de uso para quien lea este catálogo; no describe una plataforma ni
 > evalúa una solución.
+>
+> **Fuentes legales y textos:** [REFERENCIAS-LEGALES.md](REFERENCIAS-LEGALES.md).
 
 **Fecha**: 2026-11-18 · **Naturaleza**: documento de **contexto**. No es de producto, no evalúa
 soluciones y **no describe ninguna plataforma**.
@@ -92,9 +94,11 @@ mayor no tiene una referencia a la vista ni un criterio público que lo explique
 > «La ley es clara: 0,25 USD (25 centavos) al tipo de cambio del Banco Central de Venezuela. Es
 > delito especular.»
 
-Falta incorporar la **cita de la norma**, su alcance y la fuente oficial de la tarifa. Hasta que
-exista esa cita, el marco legal se registra como una **afirmación del propietario a verificar**, no
-como un hecho probado en este documento.
+**Verificado al 27-dic-2026:** la tarifa máxima urbana vigente es **Bs 240** (MIPPCI/Fontur,
+1-dic-2026); la tasa del BCV es **949,2226 Bs/USD** con fecha valor 28-dic-2026, por lo que
+0,25 USD equivale a unos **237,31 Bs**. La **Ley Orgánica de Precios Justos** tipifica la
+especulación en su art. 49. El encuadre del caso concreto y las citas de la LTT corresponden al
+abogado. Fuentes y artículos en [REFERENCIAS-LEGALES.md](REFERENCIAS-LEGALES.md).
 
 ### Lo que falta para llamarlo sobreprecio
 
@@ -183,7 +187,7 @@ elimina. La dimensión legal de esa práctica se documenta aparte (§5).
 | **Cuántos pasajeros no tienen efectivo** | No hay dato; se mediría con abordajes rechazados |
 | **Si el fallo es del banco, del que paga o del que recibe** | Requeriría los comprobantes del caso; **no se tienen** |
 | **Cuántas unidades cobran más por Pago Móvil directo y con qué frecuencia** | Encuesta a asociaciones y registro de casos con fecha, ruta, monto y tarifa de referencia; **no está medido** |
-| **Cuál es la tarifa legal de referencia y cómo se publica** | Norma, fuente oficial, tipo de cambio del BCV y fecha; **no está citado en este documento** |
+| **Si el 5% de aguinaldos de diciembre tiene autorización oficial** | Acto o comunicado de la autoridad; **no aparece en el comunicado de MIPPCI/Fontur**, que fija el máximo en 240 Bs |
 | **Si la tarifa configurada en el sistema coincide con la tarifa legal de referencia** | Comparar la tarifa configurada con la fuente oficial; **no está verificado** |
 
 > **El caso de los 10 pagos es un testimonio, no una estadística.** Vale como prueba de que el problema
@@ -192,21 +196,28 @@ elimina. La dimensión legal de esa práctica se documenta aparte (§5).
 
 ---
 
-## 5 · Marco legal a citar
+## 5 · Marco legal verificado al 27-dic-2026
 
-**Afirmación del propietario (27-dic-2026):** «La ley es clara: 0,25 USD (25 centavos) al tipo de
-cambio del Banco Central de Venezuela. Es delito especular.»
+- **Tarifa máxima urbana:** Bs 240 (MIPPCI/Fontur, 1-dic-2026). El histórico de 230 Bs es de
+  noviembre y quedó atrás.
+- **Tasa BCV:** 949,2226 Bs/USD, fecha valor 28-dic-2026; 0,25 USD ≈ 237,31 Bs. Los 240 Bs
+  equivalen a ~0,2528 USD.
+- **5% de aguinaldos:** anuncio gremial; no aparece en el comunicado oficial de MIPPCI/Fontur, que
+  fija el máximo en 240 Bs. Confirmar si otra autoridad lo autorizó.
+- **Gaceta 43.335 (13-mar-2026):** Exhorto urbano de 100 Bs y Resolución 013 para suburbanas e
+  interurbanas (descuento estudiantil del 50%); no es la tarifa urbana actual.
+- **Ley Orgánica de Precios Justos, art. 49:** tipifica la especulación; el encuadre del caso
+  concreto requiere abogado.
 
-**Estado:** falta la cita de la norma, su alcance y la fuente oficial de la tarifa. El catálogo no
-afirma la tipificación como hecho probado hasta incorporar esa fuente. La afirmación es parte del
-contexto y debe verificarse antes de usarla en copy público o en una reclamación.
+Fuentes, textos y artículos: [REFERENCIAS-LEGALES.md](REFERENCIAS-LEGALES.md).
 
 ---
 
 ## 6 · Límite de uso para el proyecto
 
 Este catálogo documenta el problema; no autoriza a presentar el sobreprecio como una opción válida.
-Si el sistema registra un Pago Móvil directo por encima de la tarifa de referencia, debe distinguir
-**monto pagado/declarado** de **tarifa de referencia** y no mostrar el primero como la tarifa
-oficial. Cobrar de más no se normaliza por quedar registrado. La asociación decide cómo corrige la
+La tarifa de referencia urbana vigente es **Bs 240** (MIPPCI/Fontur, 1-dic-2026), no 230 ni 260. Si
+el sistema registra un Pago Móvil directo por encima de esa tarifa, debe distinguir **monto
+pagado/declarado** de **tarifa de referencia** y no mostrar el primero como la tarifa oficial.
+Cobrar de más no se normaliza por quedar registrado. La asociación decide cómo corrige la
 diferencia.
