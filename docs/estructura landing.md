@@ -15,7 +15,7 @@ La promesa se ordena en tres niveles:
 
 - **Propósito:** que moverse sea más claro.
 - **Mecanismo:** cada viaje deja un registro; cada registro aporta claridad.
-- **Explicación:** Enrutados digitaliza y organiza la información del transporte público para facilitar el seguimiento de los viajes y aportar mayor claridad a la operación.
+- **Explicación:** Enrutados digitaliza y organiza información del transporte público y ofrece herramientas para consultar y comprender mejor la operación.
 
 El registro es el medio. La claridad es el propósito.
 
@@ -54,7 +54,7 @@ La landing conserva doce piezas narrativas en once bloques visibles. Las piezas 
 3. **La cabina** es prospectiva. La evidencia actual de la operación vive en Lo que queda.
 4. **Audiences** usa las tarjetas concretas vigentes. Los bullets genéricos de la propuesta original no son requisito de la landing.
 5. **Operations** no sustituye a Lo que queda ni presenta como actual lo que falta por medir.
-6. **Hero** usa la explicación congelada de la Brújula. Cualquier cambio de posicionamiento del hero exige actualizar primero la Brújula y este mapa.
+6. **Hero** usa la explicación adoptada de la Brújula. Cualquier cambio de posicionamiento del hero exige actualizar primero la Brújula y este mapa.
 
 ## 5. Fronteras de redundancia
 

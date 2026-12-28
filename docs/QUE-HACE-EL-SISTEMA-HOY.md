@@ -19,11 +19,17 @@
 > `~/Música/Enrutados-Venezuela/artifacts`. La copia de `docs/public-web/` es **histórica** y **no**
 > se edita.
 
-## Qué es, en una frase
+## Qué es, en una definición de trabajo
 
-Enrutados es una capa de registro para el transporte público urbano: cada viaje que pasa por el
-sistema —pagado con QR, en efectivo declarado o por pago móvil directo— deja evidencia que las tres
-partes pueden consultar y reclamar. No mueve el dinero de nadie: lo registra.
+Enrutados es una plataforma que organiza información y ofrece herramientas para consultar, registrar
+y dar seguimiento a distintos aspectos de la operación del transporte público urbano. Su fundamento
+es el registro: cada viaje que pasa por el sistema —pagado con QR, en efectivo declarado o por pago
+móvil directo— deja evidencia que las tres partes pueden consultar y reclamar. No mueve el dinero de
+nadie: lo registra.
+
+La cobertura de «cada viaje» presupone que pasajeros, choferes y asociación cumplan su rol y
+declaren lo que corresponde; cuando esa condición se cumple, el sistema garantiza el registro de
+cada viaje. La asociación que acepte el piloto se compromete con Enrutados a reforzar esa práctica.
 
 ## Lo que hace hoy, por actor
 

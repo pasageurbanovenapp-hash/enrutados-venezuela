@@ -82,9 +82,9 @@ export function Hero() {
             Cada viaje deja un registro. Cada registro aporta claridad.
           </p>
           <p className="hero-lede">
-            Enrutados digitaliza y organiza la información del transporte
-            público para facilitar el seguimiento de los viajes y aportar
-            mayor claridad a la operación.
+            Enrutados digitaliza y organiza información del transporte público
+            y ofrece herramientas para consultar y comprender mejor la
+            operación.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#piloto" data-testid="button-hero-pilot" onClick={handlePilotClick}>

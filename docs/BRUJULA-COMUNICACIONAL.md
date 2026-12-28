@@ -2,7 +2,9 @@
 
 **Del registro a la claridad.**
 Documento de método para decisiones narrativas y comunicacionales.
-Versión 1.0 — congelada el 26-dic-2026, después de la depuración del hero.
+Versión 1.1 — actualizada el 27-dic-2026 (reemplaza la 1.0 del 26-dic). Adopta
+la nueva explicación del hero, la definición de trabajo interna y la condición
+de cobertura.
 
 ---
 
@@ -204,21 +206,36 @@ estas líneas rojas, se descarta o reconstruye sin debate:
 
 ---
 
-## 5. Estado congelado: el hero
+## 5. Estado adoptado: el hero
 
-Resultado de aplicar la fórmula (26-dic-2026). Congelado provisionalmente;
-pendiente la prueba de coherencia transversal del paso 7.
+Resultado de aplicar la fórmula. Adoptado el 27-dic-2026; toda modificación
+posterior vuelve a pasar por la prueba de coherencia transversal del paso 7.
 
 - **NIVEL 1 · PROPÓSITO**: Que moverse sea más claro.
 - **NIVEL 2 · MECANISMO**: Cada viaje deja un registro. Cada registro
   aporta claridad.
-- **NIVEL 3 · EXPLICACIÓN**: Enrutados digitaliza y organiza la información
-  del transporte público para facilitar el seguimiento de los viajes y
-  aportar mayor claridad a la operación.
+- **NIVEL 3 · EXPLICACIÓN**: Enrutados digitaliza y organiza información del
+  transporte público y ofrece herramientas para consultar y comprender mejor
+  la operación.
 
 **Pregunta de memoria y su respuesta**: ¿qué debe recordar el visitante,
 que registra viajes o que contribuye a que el transporte sea más claro?
 Respuesta: la segunda. El registro es el medio; la claridad es el propósito.
+
+### 5.1. Definición de trabajo (interna)
+
+Enrutados es una plataforma que organiza información y ofrece herramientas para consultar, registrar y dar seguimiento a distintos aspectos de la operación del transporte público urbano.
+
+«Capa de registro» se conserva como descripción del fundamento técnico; no es la definición principal.
+
+### 5.2. Responsabilidad y contribución
+
+- **La responsabilidad es de los actores.** Enrutados no la sustituye: les da herramientas para ejercerla con más claridad.
+- **La contribución del pasajero.** Quien declara lo que corresponde no solo cumple su parte: contribuye a que la operación tenga más información y pueda auditarse mejor. Esa contribución no garantiza, por sí sola, auditabilidad integral.
+
+### 5.3. Condición de cobertura de «Cada viaje deja un registro»
+
+La frase se conserva. Presupone que pasajeros, choferes y asociación cumplen su rol y declaran lo que corresponde; cuando esa condición se cumple, el sistema garantiza el registro de cada viaje. La asociación que acepte el piloto se compromete con Enrutados a reforzar esa práctica.
 
 ---
 

@@ -55,6 +55,12 @@ export function Honesty() {
             acompañar una evolución gradual, útil y sostenible para pasajeros,
             choferes y organizaciones.
           </p>
+          <p className="honesty-copy" style={{ marginTop: 20 }}>
+            Enrutados no sustituye la responsabilidad de los actores: les da
+            herramientas para ejercerla con más claridad. El pasajero que
+            declara lo que corresponde contribuye a que la operación pueda
+            auditarse mejor.
+          </p>
 
           <ul className="honesty-points">
             {POINTS.map((point) => {
