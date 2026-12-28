@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050a24">
+  <title>Prototipo · Boleto Animado 1 · Horizontal</title>
+  <meta
+    name="description"
+    content="Prueba aislada del carrusel horizontal de boletos con la estética de Boleto Animado 1."
+  >
+  <link rel="icon" type="image/svg+xml" href="assets/brand/enrutados-symbol.svg">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="horizontal.css">
+  <script src="horizontal.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <div class="brand">
+        <img
+          class="brand__mark"
+          src="assets/brand/enrutados-symbol.svg"
+          alt=""
+          width="42"
+          height="33"
+          aria-hidden="true"
+        >
+        <span class="brand__text">
+          <span class="brand__name">enrutados</span>
+          <span class="brand__country">Venezuela</span>
+        </span>
+      </div>
+      <div class="topbar__actions">
+        <nav class="proto-switch" aria-label="Variantes del prototipo">
+          <a href="./">Vertical</a>
+          <a href="horizontal.html" aria-current="page">Horizontal</a>
+        </nav>
+        <span class="tag">Prototipo aislado</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="h-scene" id="horizontal" aria-labelledby="h-page-title">
+      <div class="h-sticky">
+        <div class="wrap h-inner">
+          <div class="h-copy">
+            <span class="eyebrow">Un mismo recorrido</span>
+            <h1 id="h-page-title">La ruta mejora cuando todos tienen claridad.</h1>
+            <p>
+              Pasajero, chofer y asociación participan en una misma ruta, pero
+              cada uno necesita algo distinto para que el recorrido funcione
+              mejor.
+            </p>
+            <p class="hint">
+              El carrusel avanza con el scroll: un boleto a la vez. Pasa el
+              ratón sobre el boleto activo para ver el 3D.
+            </p>
+          </div>
+
+          <div class="h-stage" aria-label="Boletos por actor">
+            <div class="h-track">
+              <div class="h-slide is-active">
+                <article
+                  class="h-ticket"
+                  data-role="pasajero"
+                  aria-labelledby="h-ticket-pasajero"
+                >
+                  <div class="h-body">
+                    <div class="h-text">
+                      <div class="h-header">
+                        <div class="h-logo" aria-hidden="true">
+                          <span class="h-icon">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                              <rect x="7" y="2.5" width="10" height="19" rx="2"></rect>
+                              <path d="M11 18.5h2"></path>
+                            </svg>
+                          </span>
+                          <span class="h-logo-text">Enrutados</span>
+                        </div>
+                        <span class="h-type">Pasajero</span>
+                      </div>
+
+                      <h2 class="h-ticket-title" id="h-ticket-pasajero">
+                        Pagar sin buscar cambio.
+                      </h2>
+                      <p class="h-ticket-copy">
+                        Viaja con saldo en su teléfono y respaldo de cada pago.
+                        Si algo no cuadra, puede reclamarlo.
+                      </p>
+                    </div>
+
+                    <div class="h-portrait">
+                      <img
+                        src="assets/personas/pasajero.webp"
+                        alt=""
+                        width="447"
+                        height="619"
+                        loading="eager"
+                        decoding="async"
+                        aria-hidden="true"
+                      >
+                    </div>
+                  </div>
+
+                  <div class="h-stub" aria-hidden="true">
+                    <div class="h-barcode"></div>
+                    <div class="h-barcode-id">ENR-01-PAS</div>
+                    <div class="h-admit">
+                      <div class="h-admit-text">Boleto</div>
+                      <div class="h-num">01</div>
+                    </div>
+                  </div>
+
+                  <svg class="h-outline" aria-hidden="true" focusable="false">
+                    <path d=""></path>
+                  </svg>
+                </article>
+              </div>
+
+              <div class="h-slide">
+                <article
+                  class="h-ticket"
+                  data-role="chofer"
+                  aria-labelledby="h-ticket-chofer"
+                >
+                  <div class="h-body">
+                    <div class="h-text">
+                      <div class="h-header">
+                        <div class="h-logo" aria-hidden="true">
+                          <span class="h-icon">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                              <rect x="5.5" y="4" width="13" height="17" rx="2"></rect>
+                              <path d="M9 4.5h6v3H9z"></path>
+                              <path d="M9 11h6M9 15h4"></path>
+                            </svg>
+                          </span>
+                          <span class="h-logo-text">Enrutados</span>
+                        </div>
+                        <span class="h-type">Chofer</span>
+                      </div>
+
+                      <h2 class="h-ticket-title" id="h-ticket-chofer">
+                        Cobrar y seguir ruta.
+                      </h2>
+                      <p class="h-ticket-copy">
+                        Menos cuentas de mano en cada parada y un recibo del día
+                        que puede confirmar o reclamar.
+                      </p>
+                    </div>
+
+                    <div class="h-portrait">
+                      <img
+                        src="assets/personas/conductor.webp"
+                        alt=""
+                        width="447"
+                        height="619"
+                        loading="eager"
+                        decoding="async"
+                        aria-hidden="true"
+                      >
+                    </div>
+                  </div>
+
+                  <div class="h-stub" aria-hidden="true">
+                    <div class="h-barcode"></div>
+                    <div class="h-barcode-id">ENR-02-CHO</div>
+                    <div class="h-admit">
+                      <div class="h-admit-text">Boleto</div>
+                      <div class="h-num">02</div>
+                    </div>
+                  </div>
+
+                  <svg class="h-outline" aria-hidden="true" focusable="false">
+                    <path d=""></path>
+                  </svg>
+                </article>
+              </div>
+
+              <div class="h-slide">
+                <article
+                  class="h-ticket"
+                  data-role="asociacion"
+                  aria-labelledby="h-ticket-asociacion"
+                >
+                  <div class="h-body">
+                    <div class="h-text">
+                      <div class="h-header">
+                        <div class="h-logo" aria-hidden="true">
+                          <span class="h-icon">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                              <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+                              <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+                              <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+                              <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+                            </svg>
+                          </span>
+                          <span class="h-logo-text">Enrutados</span>
+                        </div>
+                        <span class="h-type">Asociación</span>
+                      </div>
+
+                      <h2 class="h-ticket-title" id="h-ticket-asociacion">
+                        Saber qué pasó en la ruta.
+                      </h2>
+                      <p class="h-ticket-copy">
+                        La operación del día sin reconstruirla de planillas:
+                        unidades, efectivo declarado y saldos por confirmar.
+                      </p>
+                    </div>
+
+                    <div class="h-portrait">
+                      <img
+                        src="assets/personas/asociacion.webp"
+                        alt=""
+                        width="447"
+                        height="619"
+                        loading="eager"
+                        decoding="async"
+                        aria-hidden="true"
+                      >
+                    </div>
+                  </div>
+
+                  <div class="h-stub" aria-hidden="true">
+                    <div class="h-barcode"></div>
+                    <div class="h-barcode-id">ENR-03-ASO</div>
+                    <div class="h-admit">
+                      <div class="h-admit-text">Boleto</div>
+                      <div class="h-num">03</div>
+                    </div>
+                  </div>
+
+                  <svg class="h-outline" aria-hidden="true" focusable="false">
+                    <path d=""></path>
+                  </svg>
+                </article>
+              </div>
+            </div>
+
+            <div class="h-dots" aria-hidden="true">
+              <span class="h-dot is-on"></span>
+              <span class="h-dot"></span>
+              <span class="h-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      Prueba aislada · no forma parte de la landing · Boleto Animado 1 horizontal
+    </div>
+  </footer>
+</body>
+</html>

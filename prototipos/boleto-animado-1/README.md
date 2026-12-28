@@ -4,41 +4,86 @@ Prueba de la tarjeta de **Audiences** con la estructura y el hover 3D de
 **Boleto Animado 1** (Uiverse.io, `zeeshan_2112`), adaptada a Enrutados.
 
 El retrato va **dentro del cuerpo del boleto** y se inclina con él. No hay capa
-estática: esta prueba acepta el movimiento conjunto para evaluar el efecto.
+estática: la prueba acepta el movimiento conjunto para evaluar el efecto.
+
+## Variantes
+
+- **Vertical (`/`):** tres boletos de 378 × 640 px, lado a lado. Es la primera
+  prueba del modelo.
+- **Horizontal (`/horizontal.html`):** boletos de 900 × 340 px en un carrusel
+  pineado que presenta **uno a la vez** al scrollear. Retrato dentro del cuerpo
+  y talón con barcode a la derecha. Es la variante que compara el encaje real
+  con Audiences.
+
+La cabecera de ambas páginas tiene un selector **Vertical / Horizontal**. El
+servidor local sirve las dos.
 
 ## Qué se probó
 
+### Vertical
+
 - Tres boletos verticales: pasajero, chofer y asociación.
 - Retrato dentro de `.ticket`, debajo del copy, fundido con el fondo.
-- Hover 3D con los valores del modelo: `rotateX(5deg) rotateY(-10deg) scale(1.02)`
-  y barrido de luz.
+- Hover 3D con los valores del modelo:
+  `rotateX(5deg) rotateY(-10deg) scale(1.02)` y barrido de luz.
 - Estado táctil suavizado (`rotateX(3deg) rotateY(-5deg) scale(0.995)`) para no
   pelear con el scroll.
 - `prefers-reduced-motion`: sin inclinación ni barrido.
 - Colores, tipografías, iconos, copys e imágenes de Enrutados.
 - Sin JavaScript, sin WebGL y sin dependencias.
 
+### Horizontal
+
+- Un boleto de 900 × 340 px por paso; el track dura `260svh` y avanza de 0 a 2
+  con las mismas ventanas de scroll de Audiences.
+- Silueta del boleto calculada con el mismo `ticketShape` de la landing
+  (muescas, perforaciones, talón y contorno SVG).
+- Retrato dentro del cuerpo, a la derecha; el talón queda a la derecha.
+- Carrusel pineado en escritorio con **un boleto a la vez** y puntos de
+  progreso. En móvil no se pinea: los tres boletos se apilan y el retrato se
+  oculta por debajo de 760 px.
+- Hover 3D adaptado al ancho de la tarjeta:
+  `rotateX(3deg) rotateY(-6deg) scale(1.008)`. El estado táctil queda en
+  `rotateX(2deg) rotateY(-3deg) scale(0.995)`.
+- Sin tipeo; el texto aparece completo. El JavaScript solo calcula la silueta y
+  el track.
+- `prefers-reduced-motion`: sin tilt, sin barrido y sin carrusel pineado.
+
 ## Diferencias con el modelo original
 
-- **No es un boleto de 220 px:** se llevó a 27em (~378 px) y 640 px de alto para
-  que quepa el copy de Audiences y el retrato.
+- **No es un boleto de 220 px:** la vertical se llevó a 27em (~378 px) y 640 px
+  de alto; la horizontal usa el ancho real de Audiences, 900 px.
 - Se quitaron el **grid animado** y el **pulso del logo**; el grid del boleto es
   estático. Se conserva el hover y el brillo.
 - Se sustituyeron el logo, la tipografía, la paleta, los textos y el contenido
   por los de Enrutados.
 - Se añadieron las imágenes de los actores; el modelo original no tenía retrato.
 - Se eliminó el `:active` original de 15° y el movimiento del talón.
+- La horizontal necesita JS para la silueta y el track; el resto sigue siendo
+  CSS.
 
 ## Capturas
+
+### Vertical
 
 | Escritorio · reposo | Escritorio · hover |
 |---|---|
 | ![Escritorio en reposo](capturas/escritorio-reposo.png) | ![Escritorio con el primer boleto inclinado](capturas/escritorio-hover.png) |
-| ![Móvil](capturas/movil.png) | |
+| ![Móvil vertical](capturas/movil.png) | |
 
-La captura de hover se tomó con el estado forzado en Chrome headless, porque
-ese entorno reporta `hover: none`; en un escritorio con puntero el efecto se
-activa al pasar el ratón.
+### Horizontal
+
+| Pasajero | Chofer | Asociación |
+|---|---|---|
+| ![Horizontal pasajero](capturas/horizontal-pasajero.png) | ![Horizontal chofer](capturas/horizontal-chofer.png) | ![Horizontal asociación](capturas/horizontal-asociacion.png) |
+
+| Hover | Móvil |
+|---|---|
+| ![Horizontal hover](capturas/horizontal-hover.png) | ![Horizontal móvil](capturas/horizontal-movil.png) |
+
+Las capturas de hover se tomaron con el estado forzado en Chrome headless,
+porque ese entorno reporta `hover: none`; en un escritorio con puntero el efecto
+se activa al pasar el ratón.
 
 ## Cómo verlo
 
@@ -48,25 +93,30 @@ Desde la raíz del repo:
 python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 ```
 
-Abre `http://localhost:8786/`.
+- Vertical: `http://localhost:8786/`
+- Horizontal: `http://localhost:8786/horizontal.html`
 
 ## Qué evaluar
 
-1. ¿El 3D se siente como un boleto físico o resulta demasiado fuerte?
-2. ¿El retrato integrado al cuerpo se lee bien o compite con el texto?
-3. ¿La altura de 640 px y el ancho de 378 px funcionan para las tres tarjetas?
-4. ¿El barrido de luz distrae o aporta?
-5. ¿Vale la pena llevarlo a Audiences o el efecto actual sin 3D es suficiente?
-6. Si se integra, ¿se mantiene el carrusel pineado o esta prueba justifica
-   repensar la escena como tres boletos estáticos?
+1. ¿La variante horizontal encaja mejor en Audiences que la vertical?
+2. ¿El carrusel de una tarjeta a la vez se siente natural al scrollear?
+3. ¿La altura de 340 px y el ancho de 900 px dejan aire suficiente para el
+   titular y el argumento?
+4. ¿El retrato integrado al cuerpo compite con el texto o se lee bien?
+5. ¿El tilt horizontal (`3° / −6°`) es suficiente o todavía se siente fuerte?
+6. ¿En móvil se extraña el retrato al ocultarlo por debajo de 760 px?
+7. ¿Vale la pena integrar esta variante a Audiences y retirar el tipeo de las
+   tarjetas?
 
 ## Archivos
 
-- `index.html`: estructura y contenido de los tres boletos.
-- `estilo.css`: adaptación de Boleto Animado 1, paleta de Enrutados, retrato y
-  hover.
+- `index.html`: vertical, tres boletos estáticos.
+- `horizontal.html`: horizontal, carrusel de una tarjeta a la vez.
+- `estilo.css`: base compartida, vertical, marca y paleta.
+- `horizontal.css`: boleto horizontal, carrusel y responsive.
+- `horizontal.js`: silueta del boleto, track y tarjeta activa.
 - `assets/`: marca, fuentes e imágenes tomadas de la landing.
-- `capturas/`: reposo, hover y móvil.
+- `capturas/`: vertical, horizontal, hover y móvil.
 
 ## Créditos
 
