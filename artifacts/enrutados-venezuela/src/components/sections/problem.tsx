@@ -27,9 +27,9 @@ const ACTORS: Actor[] = [
     variant: 'passenger',
     name: 'Pasajero',
     questions: [
-      '¿Dónde consigo efectivo?',
-      '¿Cuánto pierdo en el cambio?',
-      '¿Quedó registrado mi pago?',
+      '¿Qué método de pago puedo usar?',
+      '¿Por qué algunas unidades me cobran más por Pago Móvil directo?',
+      '¿Dónde están las unidades?',
     ],
   },
   {
