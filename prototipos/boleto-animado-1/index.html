@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050a24">
+  <title>Prototipo · Boleto Animado 1 · Enrutados</title>
+  <meta
+    name="description"
+    content="Prueba aislada de los boletos de Audiences con el hover 3D de Boleto Animado 1 y el retrato dentro del cuerpo."
+  >
+  <link rel="icon" type="image/svg+xml" href="assets/brand/enrutados-symbol.svg">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <div class="brand">
+        <img
+          class="brand__mark"
+          src="assets/brand/enrutados-symbol.svg"
+          alt=""
+          width="42"
+          height="33"
+          aria-hidden="true"
+        >
+        <span class="brand__text">
+          <span class="brand__name">enrutados</span>
+          <span class="brand__country">Venezuela</span>
+        </span>
+      </div>
+      <span class="tag">Prototipo aislado</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="wrap">
+        <span class="eyebrow">Un mismo recorrido</span>
+        <h1 id="intro-title">La ruta mejora cuando todos tienen claridad.</h1>
+        <p>
+          Pasajero, chofer y asociación participan en una misma ruta, pero
+          cada uno necesita algo distinto para que el recorrido funcione
+          mejor.
+        </p>
+        <p class="hint">
+          Pasa el ratón sobre un boleto. El retrato va dentro del boleto y se
+          mueve con él. En táctil, mantén pulsado.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap boletos" aria-label="Boletos por actor">
+      <div class="ticket-wrapper" data-role="pasajero">
+        <article class="ticket" aria-labelledby="ticket-pasajero-title">
+          <div class="t-main">
+            <div class="t-content">
+              <div class="t-header">
+                <div class="t-logo" aria-hidden="true">
+                  <span class="t-icon">
+                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                      <rect x="7" y="2.5" width="10" height="19" rx="2"></rect>
+                      <path d="M11 18.5h2"></path>
+                    </svg>
+                  </span>
+                  <span class="t-logo-text">Enrutados</span>
+                </div>
+                <span class="t-type">Pasajero</span>
+              </div>
+
+              <h2 class="t-title" id="ticket-pasajero-title">
+                Pagar sin buscar cambio.
+              </h2>
+              <p class="t-copy">
+                Viaja con saldo en su teléfono y respaldo de cada pago. Si
+                algo no cuadra, puede reclamarlo.
+              </p>
+
+              <div class="t-portrait">
+                <img
+                  src="assets/personas/pasajero.webp"
+                  alt=""
+                  width="447"
+                  height="619"
+                  loading="eager"
+                  decoding="async"
+                  aria-hidden="true"
+                >
+              </div>
+            </div>
+
+            <div class="t-perforation" aria-hidden="true">
+              <div class="t-perf-line"></div>
+            </div>
+          </div>
+
+          <div class="t-stub" aria-hidden="true">
+            <div class="t-barcode-container">
+              <div class="t-barcode"></div>
+              <div class="t-barcode-id">ENR-01-PAS</div>
+            </div>
+            <div class="t-admit">
+              <div class="t-admit-text">Boleto</div>
+              <div class="t-admit-num">01</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ticket-wrapper" data-role="chofer">
+        <article class="ticket" aria-labelledby="ticket-chofer-title">
+          <div class="t-main">
+            <div class="t-content">
+              <div class="t-header">
+                <div class="t-logo" aria-hidden="true">
+                  <span class="t-icon">
+                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                      <rect x="5.5" y="4" width="13" height="17" rx="2"></rect>
+                      <path d="M9 4.5h6v3H9z"></path>
+                      <path d="M9 11h6M9 15h4"></path>
+                    </svg>
+                  </span>
+                  <span class="t-logo-text">Enrutados</span>
+                </div>
+                <span class="t-type">Chofer</span>
+              </div>
+
+              <h2 class="t-title" id="ticket-chofer-title">
+                Cobrar y seguir ruta.
+              </h2>
+              <p class="t-copy">
+                Menos cuentas de mano en cada parada y un recibo del día que
+                puede confirmar o reclamar.
+              </p>
+
+              <div class="t-portrait">
+                <img
+                  src="assets/personas/conductor.webp"
+                  alt=""
+                  width="447"
+                  height="619"
+                  loading="eager"
+                  decoding="async"
+                  aria-hidden="true"
+                >
+              </div>
+            </div>
+
+            <div class="t-perforation" aria-hidden="true">
+              <div class="t-perf-line"></div>
+            </div>
+          </div>
+
+          <div class="t-stub" aria-hidden="true">
+            <div class="t-barcode-container">
+              <div class="t-barcode"></div>
+              <div class="t-barcode-id">ENR-02-CHO</div>
+            </div>
+            <div class="t-admit">
+              <div class="t-admit-text">Boleto</div>
+              <div class="t-admit-num">02</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ticket-wrapper" data-role="asociacion">
+        <article class="ticket" aria-labelledby="ticket-asociacion-title">
+          <div class="t-main">
+            <div class="t-content">
+              <div class="t-header">
+                <div class="t-logo" aria-hidden="true">
+                  <span class="t-icon">
+                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+                      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+                      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+                      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                  </span>
+                  <span class="t-logo-text">Enrutados</span>
+                </div>
+                <span class="t-type">Asociación</span>
+              </div>
+
+              <h2 class="t-title" id="ticket-asociacion-title">
+                Saber qué pasó en la ruta.
+              </h2>
+              <p class="t-copy">
+                La operación del día sin reconstruirla de planillas: unidades,
+                efectivo declarado y saldos por confirmar.
+              </p>
+
+              <div class="t-portrait">
+                <img
+                  src="assets/personas/asociacion.webp"
+                  alt=""
+                  width="447"
+                  height="619"
+                  loading="eager"
+                  decoding="async"
+                  aria-hidden="true"
+                >
+              </div>
+            </div>
+
+            <div class="t-perforation" aria-hidden="true">
+              <div class="t-perf-line"></div>
+            </div>
+          </div>
+
+          <div class="t-stub" aria-hidden="true">
+            <div class="t-barcode-container">
+              <div class="t-barcode"></div>
+              <div class="t-barcode-id">ENR-03-ASO</div>
+            </div>
+            <div class="t-admit">
+              <div class="t-admit-text">Boleto</div>
+              <div class="t-admit-num">03</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      Prueba aislada · no forma parte de la landing · Boleto Animado 1 adaptado
+    </div>
+  </footer>
+</body>
+</html>
