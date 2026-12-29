@@ -166,6 +166,15 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 - `assets/personas/`: retratos de los actores; los `.webp` son los recortes
   limpios que usan las tarjetas y los PNG con rótulo originales se conservan.
 
+## Pendientes para retomar (no aplicados)
+
+- Integrar el **halo de luz** de la landing desplegada (el de Audiences) en el
+  carrusel; esta prueba todavía no lo tiene.
+- Cambiar el **color del chofer de naranja a verde** en toda la landing, como
+  en la app. Hoy el naranja se usa en el token `--orange`, en Audiences y en
+  los prototipos; hay que crear/ajustar el verde y revisar contraste. Pasajero
+  sigue en cyan y asociación en violeta.
+
 ## Créditos
 
 - Boleto Animado 1: [Uiverse.io](https://uiverse.io/) por `zeeshan_2112`.
