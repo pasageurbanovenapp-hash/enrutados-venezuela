@@ -86,10 +86,10 @@
 
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--h-stub, 120px);
+  grid-template-columns: minmax(0, 1fr) var(--h-stub, 100px);
   width: 100%;
-  max-width: 900px;
-  height: 340px;
+  max-width: 780px;
+  height: 330px;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
@@ -165,7 +165,7 @@
   position: relative;
   z-index: 1;
   display: flex;
-  max-width: 29em;
+  max-width: 24em;
   min-width: 0;
   flex-direction: column;
 }
@@ -257,7 +257,7 @@
   z-index: 0;
   inset-block: 0;
   right: 0;
-  width: min(38%, 330px);
+  width: min(34%, 270px);
   display: block;
 }
 
@@ -383,11 +383,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .h-ticket:hover {
-    transform: rotateX(3deg) rotateY(-6deg) scale(1.008);
+    transform: rotateX(5deg) rotateY(-10deg) scale(1.02);
     box-shadow:
-      0 30px 60px rgba(0, 0, 0, 0.5),
-      0 0 0 1px rgba(255, 255, 255, 0.08),
-      0 0 34px -8px var(--h-accent-glow);
+      20px 20px 40px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.1),
+      -5px -5px 20px var(--h-accent-glow);
   }
 
   .h-ticket:hover::after {

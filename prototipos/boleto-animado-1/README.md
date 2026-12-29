@@ -10,7 +10,7 @@ estática: la prueba acepta el movimiento conjunto para evaluar el efecto.
 
 - **Vertical (`/`):** tres boletos de 378 × 640 px, lado a lado. Es la primera
   prueba del modelo.
-- **Horizontal (`/horizontal.html`):** boletos de 900 × 340 px en un carrusel
+- **Horizontal (`/horizontal.html`):** boletos de 780 × 330 px en un carrusel
   pineado que presenta **uno a la vez** al scrollear. Retrato dentro del cuerpo
   y talón con barcode a la derecha. Es la variante que compara el encaje real
   con Audiences.
@@ -34,16 +34,17 @@ servidor local sirve las dos.
 
 ### Horizontal
 
-- Un boleto de 900 × 340 px por paso; el track dura `260svh` y avanza de 0 a 2
+- Un boleto de 780 × 330 px por paso; el track dura `260svh` y avanza de 0 a 2
   con las mismas ventanas de scroll de Audiences.
 - Silueta del boleto calculada con el mismo `ticketShape` de la landing
   (muescas, perforaciones, talón y contorno SVG).
-- Retrato dentro del cuerpo, a la derecha; el talón queda a la derecha.
+- Retrato fundido a la derecha del cuerpo, con máscara; el talón queda a la
+  derecha, sin fondo propio, para que el boleto se lea como una sola pieza.
 - Carrusel pineado en escritorio con **un boleto a la vez** y puntos de
   progreso. En móvil no se pinea: los tres boletos se apilan y el retrato se
   oculta por debajo de 760 px.
-- Hover 3D adaptado al ancho de la tarjeta:
-  `rotateX(3deg) rotateY(-6deg) scale(1.008)`. El estado táctil queda en
+- Hover 3D exacto de Boleto Animado 1: `rotateX(5deg) rotateY(-10deg) scale(1.02)`
+  y su sombra. El estado táctil queda suavizado en
   `rotateX(2deg) rotateY(-3deg) scale(0.995)`.
 - Sin tipeo; el texto aparece completo. El JavaScript solo calcula la silueta y
   el track.
@@ -52,7 +53,8 @@ servidor local sirve las dos.
 ## Diferencias con el modelo original
 
 - **No es un boleto de 220 px:** la vertical se llevó a 27em (~378 px) y 640 px
-  de alto; la horizontal usa el ancho real de Audiences, 900 px.
+  de alto; la horizontal se acortó a 780 px de ancho y 330 px de alto. El cuerpo
+  de texto queda en 24em, el retrato en 34% (máx. 270 px) y el talón en 100 px.
 - Se quitaron el **grid animado** y el **pulso del logo**; el grid del boleto es
   estático. Se conserva el hover y el brillo.
 - Se sustituyeron el logo, la tipografía, la paleta, los textos y el contenido
@@ -100,10 +102,11 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 
 1. ¿La variante horizontal encaja mejor en Audiences que la vertical?
 2. ¿El carrusel de una tarjeta a la vez se siente natural al scrollear?
-3. ¿La altura de 340 px y el ancho de 900 px dejan aire suficiente para el
+3. ¿La altura de 330 px y el ancho de 780 px dejan aire suficiente para el
    titular y el argumento?
 4. ¿El retrato integrado al cuerpo compite con el texto o se lee bien?
-5. ¿El tilt horizontal (`3° / −6°`) es suficiente o todavía se siente fuerte?
+5. ¿El tilt horizontal exacto (`5° / −10° / 1.02`) se siente bien o demasiado
+   fuerte?
 6. ¿En móvil se extraña el retrato al ocultarlo por debajo de 760 px?
 7. ¿Vale la pena integrar esta variante a Audiences y retirar el tipeo de las
    tarjetas?
