@@ -125,7 +125,7 @@
 }
 
 .aud-card[data-role='pasajero'] { --aud-edge: rgba(56, 226, 255, .42); }
-.aud-card[data-role='conductor'] { --aud-edge: rgba(255, 162, 74, .42); }
+.aud-card[data-role='conductor'] { --aud-edge: rgba(52, 211, 153, .42); }
 .aud-card[data-role='asociacion'] { --aud-edge: rgba(169, 182, 224, .36); }
 
 .aud-card__body {
@@ -190,7 +190,7 @@
   background: linear-gradient(135deg, var(--cyan), rgba(108, 232, 255, .6));
 }
 .aud-card[data-role='conductor'] .aud-card__icon {
-  background: linear-gradient(135deg, var(--orange), #ffd89a);
+  background: linear-gradient(135deg, var(--green-strong), var(--green));
 }
 .aud-card[data-role='asociacion'] .aud-card__icon {
   background: linear-gradient(135deg, var(--ink-soft), color-mix(in srgb, var(--ink-soft) 55%, var(--bg)));
@@ -214,7 +214,7 @@
   letter-spacing: .13em;
   text-transform: uppercase;
 }
-.aud-card[data-role='conductor'] .aud-card__kicker { color: var(--orange); }
+.aud-card[data-role='conductor'] .aud-card__kicker { color: var(--green); }
 .aud-card[data-role='asociacion'] .aud-card__kicker { color: var(--ink-soft); }
 .aud-card h3 {
   margin: 10px 0 14px;

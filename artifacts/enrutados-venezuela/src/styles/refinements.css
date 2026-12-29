@@ -26,7 +26,7 @@
 }
 
 .audience-card[data-role='conductor']:hover .audience-card__num {
-  color: var(--orange);
+  color: var(--green);
 }
 
 .audience-card[data-role='asociacion']:hover .audience-card__num {

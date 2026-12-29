@@ -360,7 +360,7 @@
 }
 
 .actor-card--unit {
-  --tone: var(--orange);
+  --tone: var(--green);
 }
 
 .actor-card--association {
@@ -420,7 +420,7 @@
   width: 8px;
   height: 1px;
   content: '';
-  background: var(--orange);
+  background: var(--tone, var(--green));
 }
 
 .actor-card__note {

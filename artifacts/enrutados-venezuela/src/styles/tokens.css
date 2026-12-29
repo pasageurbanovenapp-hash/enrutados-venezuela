@@ -37,6 +37,13 @@
   --action: #ffb463;
   --action-strong: #ff8a2e;
 
+  /* Chofer: verdes de la app EnrutadosConductor */
+  --green: #34d399;        /* accentGreen: acentos y textos */
+  --green-strong: #10b981; /* primaryLight */
+  --green-deep: #059669;   /* primary */
+  --green-soft: rgba(52, 211, 153, 0.12);
+  --green-glow: rgba(5, 150, 105, 0.5);
+
   /* Terciario - Violet (tecnologia/producto) - reducir protagonismo */
   --violet: #8b5cf6;
   --violet-soft: rgba(139, 92, 246, 0.08);
