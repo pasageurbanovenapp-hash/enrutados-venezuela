@@ -121,8 +121,8 @@
 }
 
 .h-ticket[data-role='chofer'] {
-  --h-accent: var(--orange);
-  --h-accent-glow: rgba(255, 138, 46, 0.28);
+  --h-accent: var(--green);
+  --h-accent-glow: rgba(52, 211, 153, 0.28);
 }
 
 .h-ticket[data-role='asociacion'] {

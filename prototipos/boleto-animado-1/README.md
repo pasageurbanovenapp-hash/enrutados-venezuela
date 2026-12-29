@@ -75,6 +75,11 @@ La cabecera de las tres páginas tiene un selector
 - Móvil (≤760 px): el carrusel horizontal se oculta; se muestran los tres
   boletos verticales apilados, sin pin ni pista horizontal, reutilizando la
   variante vertical con los retratos y la línea actualizados.
+- Halo de luz de Audiences: la escena del carrusel usa el mismo canvas
+  LightRays de la landing; en `prefers-reduced-motion` queda el resplandor
+  estático, sin animación.
+- El chófer usa la familia esmeralda de la app EnrutadosConductor en los tres
+  prototipos; pasajero sigue en cyan y asociación en violeta.
 
 ## Diferencias con el modelo original
 
@@ -158,7 +163,10 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 - `carrusel.html`: prueba de los tres boletos finales a 750 en carrusel.
 - `estilo.css`: base compartida, vertical, marca y paleta.
 - `horizontal.css`: boleto horizontal, carrusel y responsive.
-- `carrusel.css`: boleto final adaptado a 750 y su caída móvil provisional.
+- `carrusel.css`: boleto final adaptado a 750 y su caída móvil vertical.
+- `light-rays.js`: adaptación vanilla del LightRays de Audiences (WebGL2).
+- `light-rays-shaders.js`: shaders del LightRays tomados de la landing.
+- `light-rays.css`: contenedor y canvas del halo.
 - `horizontal.js`: silueta del horizontal, track y tarjeta activa; el carrusel
   750 lo reutiliza solo para el track y el pin.
 - `assets/`: marca, fuentes e imágenes tomadas de la landing.
@@ -166,20 +174,21 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 - `assets/personas/`: retratos de los actores; los `.webp` son los recortes
   limpios que usan las tarjetas y los PNG con rótulo originales se conservan.
 
-## Pendientes para retomar (no aplicados)
+## Ajustes recientes
 
-- Integrar el **halo de luz** de la landing desplegada (el de Audiences) en el
-  carrusel; esta prueba todavía no lo tiene.
-- Cambiar el **color del chofer de naranja a verde** en toda la landing, como
-  en la app. Hoy el naranja se usa en el token `--orange`, en Audiences y en
-  los prototipos; hay que crear/ajustar el verde y revisar contraste. Pasajero
-  sigue en cyan y asociación en violeta.
+- **Halo de luz:** la escena del carrusel incorpora LightRays de Audiences; en
+  `prefers-reduced-motion` se queda en el resplandor estático.
+- **Chófer verde:** los prototipos usan la familia esmeralda de la app
+  EnrutadosConductor. El cambio de la landing está en la rama
+  `fix/chofer-verde` (sin fusionar a `main`).
 
 ## Créditos
 
 - Boleto Animado 1: [Uiverse.io](https://uiverse.io/) por `zeeshan_2112`.
   Se conserva la atribución; verificar la licencia antes de integrarlo a la
   landing.
+- LightRays para el halo de Audiences: [React Bits](https://reactbits.dev/).
+  Se conserva la atribución del componente original.
 - Marca, tipografías e imágenes: Enrutados.
 
 No está integrado a la landing, no toca `Audiences` y no tiene deploy.

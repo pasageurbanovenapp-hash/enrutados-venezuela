@@ -5,6 +5,18 @@
   perspective: none;
 }
 
+.h-halo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.h-inner {
+  position: relative;
+  z-index: 1;
+}
+
 .c-mobile {
   display: none;
 }
@@ -28,8 +40,8 @@
 }
 
 .b-wrap[data-role='chofer'] {
-  --b-accent: var(--orange);
-  --b-accent-glow: rgba(255, 138, 46, 0.3);
+  --b-accent: var(--green);
+  --b-accent-glow: rgba(52, 211, 153, 0.3);
 }
 
 .b-wrap[data-role='asociacion'] {
@@ -456,6 +468,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .h-halo .light-rays {
+    display: none;
+  }
+
+  .h-halo {
+    background: radial-gradient(
+      ellipse 70% 75% at 100% 0%,
+      rgba(143, 232, 255, 0.22),
+      rgba(143, 232, 255, 0.06) 42%,
+      transparent 72%
+    );
+  }
+
   .b-ticket,
   .b-ticket::after {
     transition: none;

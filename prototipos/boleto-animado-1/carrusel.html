@@ -12,10 +12,13 @@
     content="Prueba aislada: los tres boletos finales a 750 px dentro del carrusel pineado del prototipo."
   >
   <link rel="icon" type="image/svg+xml" href="assets/brand/enrutados-symbol.svg">
-  <link rel="stylesheet" href="estilo.css?v=3">
-  <link rel="stylesheet" href="horizontal.css">
-  <link rel="stylesheet" href="carrusel.css?v=3">
+  <link rel="stylesheet" href="estilo.css?v=4">
+  <link rel="stylesheet" href="horizontal.css?v=4">
+  <link rel="stylesheet" href="carrusel.css?v=4">
+  <link rel="stylesheet" href="light-rays.css?v=1">
   <script src="horizontal.js" defer></script>
+  <script src="light-rays-shaders.js" defer></script>
+  <script src="light-rays.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -48,6 +51,11 @@
   <main>
     <section class="h-scene" id="carrusel" aria-labelledby="c-page-title">
       <div class="h-sticky">
+        <div class="h-halo" aria-hidden="true">
+          <div class="light-rays" data-light-rays>
+            <canvas class="light-rays__canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
         <div class="wrap h-inner">
           <div class="h-copy">
             <span class="eyebrow">Un mismo recorrido</span>
@@ -100,7 +108,7 @@
 
                       <div class="b-photo">
                         <img
-                          src="assets/personas/pasajero.webp?v=3"
+                          src="assets/personas/pasajero.webp?v=4"
                           alt=""
                           width="440"
                           height="630"
@@ -165,7 +173,7 @@
 
                       <div class="b-photo">
                         <img
-                          src="assets/personas/conductor.webp?v=3"
+                          src="assets/personas/conductor.webp?v=4"
                           alt=""
                           width="432"
                           height="630"
@@ -231,7 +239,7 @@
 
                       <div class="b-photo">
                         <img
-                          src="assets/personas/asociacion.webp?v=3"
+                          src="assets/personas/asociacion.webp?v=4"
                           alt=""
                           width="442"
                           height="630"
@@ -296,7 +304,7 @@
 
                     <div class="t-portrait">
                       <img
-                        src="assets/personas/pasajero.webp?v=3"
+                        src="assets/personas/pasajero.webp?v=4"
                         alt=""
                         width="440"
                         height="630"
@@ -353,7 +361,7 @@
 
                     <div class="t-portrait">
                       <img
-                        src="assets/personas/conductor.webp?v=3"
+                        src="assets/personas/conductor.webp?v=4"
                         alt=""
                         width="432"
                         height="630"
@@ -411,7 +419,7 @@
 
                     <div class="t-portrait">
                       <img
-                        src="assets/personas/asociacion.webp?v=3"
+                        src="assets/personas/asociacion.webp?v=4"
                         alt=""
                         width="442"
                         height="630"

@@ -30,6 +30,11 @@
   --cyan: #38e2ff;
   --orange: #ff8a2e;
   --violet: #b7a6ff;
+  --green: #34d399;
+  --green-strong: #10b981;
+  --green-deep: #059669;
+  --green-soft: rgba(52, 211, 153, 0.12);
+  --green-glow: rgba(5, 150, 105, 0.5);
   --sans: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
   --mono: 'Space Mono', ui-monospace, monospace;
 }
@@ -223,8 +228,8 @@ body {
 }
 
 .ticket-wrapper[data-role='chofer'] {
-  --t-accent: var(--orange);
-  --t-accent-glow: rgba(255, 138, 46, 0.3);
+  --t-accent: var(--green);
+  --t-accent-glow: rgba(52, 211, 153, 0.3);
 }
 
 .ticket-wrapper[data-role='asociacion'] {
