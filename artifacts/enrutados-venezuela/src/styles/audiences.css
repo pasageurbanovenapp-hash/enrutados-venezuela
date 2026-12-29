@@ -2,11 +2,11 @@
    Audiences — "La ruta mejora cuando todos tienen claridad."
 
    Escena pineada: halo LightRays arriba-derecha → el texto entra desde la
-   izquierda (primero el título, luego el argumento) → carrusel de las tres
-   tarjetas, una a la vez, con tecleo por letra.
+   izquierda (primero el título, luego el argumento) → carrusel de los tres
+   boletos finales, uno a la vez.
 
-   El JS fija estas variables (0..1): --aud-halo, --aud-title, --aud-copy,
-   --aud-stage y --aud-track (0..2). Sin data-pinned queda la pila estática.
+   El JS fija estas variables (0..1): --aud-title, --aud-copy, --aud-stage y
+   --aud-track (0..2). Sin data-pinned queda la pila estática.
    ========================================================================== */
 
 .aud-scene {
@@ -79,7 +79,11 @@
   margin-top: clamp(24px, 4.5vh, 48px);
   overflow: hidden;
 }
+/* En el pin se deja aire arriba y abajo para que el hover 3D y su sombra no
+   los recorte el overflow; el margen negativo devuelve el alto visual. */
 .aud-scene[data-pinned='true'] .aud-stage {
+  margin-block: -24px;
+  padding-block: 24px;
   opacity: var(--aud-stage, 0);
   transform: translate3d(0, calc((1 - var(--aud-stage, 0)) * 26px), 0);
 }
@@ -92,175 +96,788 @@
 }
 
 /* El carrusel avanza una pantalla por paso: la diapositiva ocupa todo el
-   ancho del track y la tarjeta se centra dentro con su propio max-width. */
+   ancho del track y el boleto se centra dentro con su propio ancho. */
 .aud-slide {
   flex: 0 0 100%;
   min-width: 0;
   display: flex;
   justify-content: center;
 }
+.aud-scene[data-pinned='true'] .aud-slide {
+  transition: opacity .35s ease;
+}
+.aud-scene[data-pinned='true'] .aud-slide:not(.is-active) {
+  opacity: .35;
+}
 
-/* Tarjeta-boleto: el JS recorta la silueta con clip-path (muescas arriba y
-   abajo + fila de perforaciones) y este SVG dibuja su contorno. El talón queda
-   a la derecha, separado por la línea de corte. */
+/* ── Boleto horizontal final ──────────────────────────────────────────────
+   Diseño aprobado: 46em × 21em. Con la base tipográfica de 16.3043 px mide
+   750 × 342.4 px. El retrato va fundido sobre el cuerpo; las muescas salen de
+   los radios transparentes del cuerpo y del talón. */
 .aud-card {
+  --b-bg: #121738;
+  --b-bg-light: #1a2049;
+  --b-accent: var(--cyan);
+  --b-accent-glow: rgba(56, 226, 255, 0.32);
+  --b-text-main: #f8fafc;
+  --b-text-muted: #8b93b8;
+
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--aud-stub, 120px);
-  width: 100%;
-  max-width: 780px;
-  min-width: 0;
-  margin: 0 auto;
-  min-height: clamp(230px, 31vh, 300px);
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
-  transition: opacity .35s ease, transform .35s ease;
+  display: block;
+  width: 46em;
+  margin-inline: auto;
+  color: var(--b-text-main);
+  font-size: 16.3043478px;
+  perspective: 1000px;
+  text-align: left;
 }
-.aud-scene[data-pinned='true'] .aud-card:not(.is-active) {
-  opacity: .3;
-  transform: scale(.97);
+.aud-card[data-role='conductor'] {
+  --b-accent: var(--green);
+  --b-accent-glow: rgba(52, 211, 153, 0.3);
+}
+.aud-card[data-role='asociacion'] {
+  --b-accent: #b7a6ff;
+  --b-accent-glow: rgba(183, 166, 255, 0.28);
 }
 
-.aud-card[data-role='pasajero'] { --aud-edge: rgba(56, 226, 255, .42); }
-.aud-card[data-role='conductor'] { --aud-edge: rgba(52, 211, 153, .42); }
-.aud-card[data-role='asociacion'] { --aud-edge: rgba(169, 182, 224, .36); }
-
-.aud-card__body {
+.aud-boleto {
   position: relative;
-  z-index: 1;
-  min-width: 0;
-  /* Aire a la derecha para el retrato: el texto nunca lo toca. */
-  padding: clamp(24px, 3vw, 42px) clamp(20px, 3vw, 40px);
-  padding-inline-end: clamp(150px, 30%, 250px);
-}
-/* Retrato del actor: capa bajo el texto, pegada al talón, fundida a la
-   izquierda con máscara (el recorte del grupo trae personas vecinas; el
-   degradado las disimula). La silueta del boleto la recorta al final.
-   Propiedades físicas (top/bottom) a propósito: con inset-block el img
-   replaced tomaba su alto intrínseco y desbordaba la tarjeta. */
-.aud-card__persona {
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  bottom: 0;
-  right: var(--aud-stub, 120px);
-  width: min(44%, 330px);
-  height: 100%;
-  object-fit: cover;
-  object-position: center 12%;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 36%);
-  mask-image: linear-gradient(to right, transparent, #000 36%);
-  pointer-events: none;
-}
-.aud-card__stub {
+  width: 46em;
+  height: 21em;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  color: var(--b-text-main);
+  font-family: 'DM Sans', sans-serif;
+  transform-style: preserve-3d;
+  transition:
+    transform .6s cubic-bezier(.23, 1, .32, 1),
+    box-shadow .6s ease;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, .8),
+    0 0 0 1px rgba(255, 255, 255, .05);
+  background: transparent;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, .5));
 }
-.aud-card__outline {
+
+.aud-boleto::after {
+  content: '';
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 10;
+  border-radius: 1em;
   pointer-events: none;
-  overflow: visible;
-}
-.aud-card__outline path {
-  fill: none;
-  stroke: var(--aud-edge, rgba(255, 255, 255, .2));
-  stroke-width: 1.5;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 255, 255, .1) 45%,
+    rgba(255, 255, 255, .3) 50%,
+    rgba(255, 255, 255, .1) 55%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 250% 250%;
+  background-position: 100% 100%;
+  mix-blend-mode: overlay;
+  transition: background-position .6s cubic-bezier(.23, 1, .32, 1);
 }
 
-.aud-card__head {
+.aud-boleto__main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  padding: 2em 1em 2em 2em;
+  overflow: hidden;
+  border-top-left-radius: 1em;
+  border-bottom-left-radius: 1em;
+  background:
+    radial-gradient(circle at top right, transparent 1em, var(--b-bg) 1.05em),
+    radial-gradient(circle at bottom right, transparent 1em, var(--b-bg) 1.05em);
+  background-size: 100% 51%;
+  background-position:
+    top right,
+    bottom right;
+  background-repeat: no-repeat;
+}
+
+/* Textura de grid estática del prototipo. */
+.aud-boleto__main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(106, 167, 255, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(106, 167, 255, .09) 1px, transparent 1px);
+  background-size: 2em 2em;
+  opacity: .48;
+  pointer-events: none;
+  transform: perspective(500px) rotateY(-20deg) scale(1.5);
+}
+
+.aud-boleto__content {
+  position: relative;
+  z-index: 1;
+  flex: 1.2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.aud-boleto__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: .9em;
+  margin-bottom: 2em;
 }
-.aud-card__icon {
+
+.aud-boleto__logo {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  min-width: 0;
+}
+
+.aud-boleto__icon {
   display: grid;
+  width: 2em;
+  height: 2em;
+  flex: none;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
+  border-radius: .55em;
   color: #06151f;
-  background: linear-gradient(135deg, var(--cyan), rgba(108, 232, 255, .6));
+  background: var(--b-accent);
+  box-shadow: 0 0 1.4em color-mix(in srgb, var(--b-accent) 38%, transparent);
 }
-.aud-card[data-role='conductor'] .aud-card__icon {
-  background: linear-gradient(135deg, var(--green-strong), var(--green));
+
+.aud-boleto__icon svg {
+  width: 1.2em;
+  height: 1.2em;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
-.aud-card[data-role='asociacion'] .aud-card__icon {
-  background: linear-gradient(135deg, var(--ink-soft), color-mix(in srgb, var(--ink-soft) 55%, var(--bg)));
+
+.aud-boleto__wordmark {
+  color: var(--b-text-main);
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: .35em;
+  line-height: 1;
+  white-space: nowrap;
 }
-.aud-card__num {
-  color: var(--ink-soft);
-  opacity: .55;
-  font: 700 var(--fs-label) 'Space Mono', monospace;
-  letter-spacing: .14em;
+
+.aud-boleto__type {
+  flex: none;
+  padding: .4em .9em;
+  border: 1px solid var(--b-accent);
+  border-radius: 99em;
+  color: var(--b-accent);
+  font-size: .7em;
+  font-weight: 700;
+  letter-spacing: .15em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-.aud-card__stub .aud-card__num {
-  font-size: var(--fs-xl);
-  letter-spacing: .06em;
-  opacity: .82;
+
+.aud-boleto__text {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
 }
-.aud-card__kicker {
+
+.aud-boleto__title {
+  margin: 0 0 .4em;
+  color: #fff;
+  font-size: 2.6em;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.aud-boleto__subtitle {
+  max-width: 24em;
+  margin: 0;
+  color: var(--b-text-muted);
+  font-size: .95em;
+  line-height: 1.5;
+}
+
+.aud-boleto__photo {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  margin: -2em -1em -2em 0;
+  -webkit-mask: radial-gradient(
+    circle at 100% 100%,
+    transparent 1em,
+    #000 1.05em
+  );
+  mask: radial-gradient(circle at 100% 100%, transparent 1em, #000 1.05em);
+}
+
+.aud-boleto__photo img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
-  margin-top: 26px;
-  color: var(--cyan);
-  font: 700 var(--fs-label) 'Space Mono', monospace;
-  letter-spacing: .13em;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 36%,
+    #000 calc(100% - 1.5em),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 36%,
+    #000 calc(100% - 1.5em),
+    transparent
+  );
+  filter: drop-shadow(0 0 12px rgba(45, 212, 238, .15));
+}
+
+.aud-boleto__perforation {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  width: 2px;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.aud-boleto__perf-line {
+  flex-grow: 1;
+  width: 2px;
+  margin: 1.5em 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, .5) 0,
+    rgba(255, 255, 255, .5) 6px,
+    rgba(5, 10, 36, .6) 6px,
+    rgba(5, 10, 36, .6) 12px
+  );
+}
+
+.aud-boleto__stub {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 8em;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5em;
+  padding: 2em 1em;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  background:
+    radial-gradient(circle at top left, transparent 1em, var(--b-bg-light) 1.05em),
+    radial-gradient(
+      circle at bottom left,
+      transparent 1em,
+      var(--b-bg-light) 1.05em
+    );
+  background-size: 100% 51%;
+  background-position:
+    top left,
+    bottom left;
+  background-repeat: no-repeat;
+}
+
+.aud-boleto__barcode-rot {
+  display: flex;
+  width: 10em;
+  height: 4.5em;
+  flex-direction: column;
+  align-items: center;
+  gap: .8em;
+  margin-top: 2.75em;
+  margin-bottom: 2.75em;
+  transform: rotate(-90deg);
+}
+
+.aud-boleto__barcode {
+  width: 10em;
+  height: 3em;
+  background: repeating-linear-gradient(
+    90deg,
+    #fff 0,
+    #fff 2px,
+    transparent 2px,
+    transparent 4px,
+    #fff 4px,
+    #fff 5px,
+    transparent 5px,
+    transparent 8px,
+    #fff 8px,
+    #fff 12px,
+    transparent 12px,
+    transparent 15px,
+    #fff 15px,
+    #fff 16px,
+    transparent 16px,
+    transparent 18px
+  );
+  opacity: .85;
+}
+
+.aud-boleto__barcode-id {
+  color: var(--b-text-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: .7em;
+  letter-spacing: .2em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.aud-boleto__admit {
+  text-align: center;
+}
+
+.aud-boleto__admit-text {
+  color: var(--b-text-muted);
+  font-size: .7em;
+  letter-spacing: .25em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
-.aud-card[data-role='conductor'] .aud-card__kicker { color: var(--green); }
-.aud-card[data-role='asociacion'] .aud-card__kicker { color: var(--ink-soft); }
-.aud-card h3 {
-  margin: 10px 0 14px;
-  font-size: calc(var(--fs-title) * .8);
-  letter-spacing: -.055em;
+
+.aud-boleto__admit-num {
+  color: var(--b-accent);
+  font-size: 3.5em;
+  font-weight: 700;
   line-height: 1;
-}
-.aud-card p {
-  margin: 0;
-  max-width: 60ch;
-  color: var(--ink-soft);
-  font-size: var(--fs-md);
-  line-height: 1.65;
+  text-shadow: 0 0 15px var(--b-accent-glow);
 }
 
-/* Tecleo: cada letra es un span; .is-on la enciende. */
-.aud-ch {
-  opacity: 0;
-}
-.aud-ch.is-on {
-  opacity: 1;
-}
-.aud-scene:not([data-pinned='true']) .aud-ch {
-  opacity: 1;
+.aud-card:active .aud-boleto {
+  transform: rotateX(2deg) rotateY(-3deg) scale(.995);
 }
 
-.aud-dots {
+.aud-card:active .aud-boleto::after {
+  background-position: 0% 0%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aud-card:hover .aud-boleto {
+    transform: rotateX(5deg) rotateY(-10deg) scale(1.02);
+    box-shadow:
+      20px 20px 40px rgba(0, 0, 0, .6),
+      0 0 0 1px rgba(255, 255, 255, .1),
+      -5px -5px 20px var(--b-accent-glow);
+  }
+
+  .aud-card:hover .aud-boleto::after {
+    background-position: 0% 0%;
+  }
+}
+
+/* ── Carrusel de 761 a 999 px: el boleto se escala al ancho disponible ──── */
+@media (max-width: 999px) {
+  .aud-card {
+    font-size: min(16.3043478px, calc((100vw - 40px) / 46));
+  }
+}
+
+/* ── Móvil (≤760 px): boletos verticales apilados ──────────────────────── */
+.aud-mobile {
+  display: none;
+}
+
+.aud-vertical {
+  --v-bg: #111936;
+  --v-bg-light: #172249;
+  --v-accent: var(--cyan);
+  --v-accent-glow: rgba(56, 226, 255, 0.32);
+  --v-text-main: #f4f7ff;
+  --v-text-muted: #9fb0d9;
+
   display: flex;
+  align-items: stretch;
   justify-content: center;
-  gap: 10px;
-  margin-top: 18px;
+  min-width: 0;
+  perspective: 1000px;
+  font-size: 14px;
 }
-.aud-dot {
-  width: 28px;
-  height: 3px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, .16);
-  transition: background-color .3s ease;
+.aud-vertical[data-role='conductor'] {
+  --v-accent: var(--green);
+  --v-accent-glow: rgba(52, 211, 153, 0.3);
 }
-.aud-dot.is-on {
-  background: var(--cyan);
+.aud-vertical[data-role='asociacion'] {
+  --v-accent: #b7a6ff;
+  --v-accent-glow: rgba(183, 166, 255, 0.28);
 }
 
-/* ── Móvil / poca altura: pila estática (sin pin, sin transformaciones) ── */
+.aud-vertical__ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 27em;
+  height: 640px;
+  color: var(--v-text-main);
+  font-family: 'DM Sans', sans-serif;
+  transform-style: preserve-3d;
+  transition:
+    transform .6s cubic-bezier(.23, 1, .32, 1),
+    box-shadow .6s ease;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .42));
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, .5),
+    0 0 0 1px rgba(255, 255, 255, .05);
+}
+
+.aud-vertical__ticket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: 1em;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 255, 255, .1) 45%,
+    rgba(255, 255, 255, .28) 50%,
+    rgba(255, 255, 255, .1) 55%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 250% 250%;
+  background-position: 100% 100%;
+  mix-blend-mode: overlay;
+  transition: background-position .6s cubic-bezier(.23, 1, .32, 1);
+}
+
+.aud-vertical__main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding: 1.75em;
+  overflow: hidden;
+  border-top-left-radius: 1em;
+  border-top-right-radius: 1em;
+  background:
+    radial-gradient(circle at bottom left, transparent 1em, var(--v-bg) 1.05em),
+    radial-gradient(circle at bottom right, transparent 1em, var(--v-bg) 1.05em),
+    linear-gradient(155deg, #17234c, #0d1433 70%, #0b1029);
+  background-size: 51% 100%, 51% 100%, 100% 100%;
+  background-position: bottom left, bottom right, center;
+  background-repeat: no-repeat;
+}
+
+.aud-vertical__main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(106, 167, 255, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(106, 167, 255, .09) 1px, transparent 1px);
+  background-size: 2em 2em;
+  opacity: .48;
+  transform: perspective(500px) rotateX(20deg) scale(1.5);
+}
+
+.aud-vertical__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.aud-vertical__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .85em;
+  margin-bottom: 1.25em;
+}
+
+.aud-vertical__logo {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  min-width: 0;
+}
+
+.aud-vertical__icon {
+  display: grid;
+  width: 1.95em;
+  height: 1.95em;
+  flex: none;
+  place-items: center;
+  border-radius: .55em;
+  color: #06151f;
+  background: var(--v-accent);
+  box-shadow: 0 0 1.4em color-mix(in srgb, var(--v-accent) 40%, transparent);
+}
+
+.aud-vertical__icon svg {
+  width: 1.2em;
+  height: 1.2em;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.aud-vertical__wordmark {
+  color: var(--v-text-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: .58em;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.aud-vertical__type {
+  flex: none;
+  padding: .45em .72em;
+  border: 1px solid color-mix(in srgb, var(--v-accent) 65%, transparent);
+  border-radius: 99em;
+  color: var(--v-accent);
+  font-family: 'Space Mono', monospace;
+  font-size: .6em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.aud-vertical__title {
+  max-width: 10.6em;
+  margin: 0;
+  color: var(--v-text-main);
+  font-size: 2.1em;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.aud-vertical__copy {
+  max-width: 28em;
+  margin: .65em 0 0;
+  color: var(--v-text-muted);
+  font-size: .92em;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.aud-vertical__portrait {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 170px;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 1em;
+}
+
+.aud-vertical__portrait::before {
+  content: '';
+  position: absolute;
+  inset: 12% 8% 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    color-mix(in srgb, var(--v-accent) 25%, transparent),
+    transparent 68%
+  );
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.aud-vertical__portrait img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-height: 270px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .34));
+}
+
+.aud-vertical__perforation {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  height: 1em;
+  align-items: center;
+  transform: translateY(50%);
+  pointer-events: none;
+}
+
+.aud-vertical__perf-line {
+  flex: 1;
+  height: 2px;
+  margin: 0 1.3em;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, .5) 0,
+    rgba(255, 255, 255, .5) 6px,
+    rgba(5, 10, 36, .6) 6px,
+    rgba(5, 10, 36, .6) 12px
+  );
+}
+
+.aud-vertical__stub {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1.55em 1.75em 1.35em;
+  border-bottom-left-radius: 1em;
+  border-bottom-right-radius: 1em;
+  background:
+    radial-gradient(circle at top left, transparent 1em, var(--v-bg-light) 1.05em),
+    radial-gradient(circle at top right, transparent 1em, var(--v-bg-light) 1.05em),
+    var(--v-bg-light);
+  background-size: 51% 100%, 51% 100%, 100% 100%;
+  background-position: top left, top right, center;
+  background-repeat: no-repeat;
+}
+
+.aud-vertical__barcode-container {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .45em;
+}
+
+.aud-vertical__barcode {
+  width: 8.5em;
+  max-width: 100%;
+  height: 2.5em;
+  opacity: .72;
+  background: repeating-linear-gradient(
+    90deg,
+    #fff 0,
+    #fff 2px,
+    transparent 2px,
+    transparent 4px,
+    #fff 4px,
+    #fff 5px,
+    transparent 5px,
+    transparent 8px,
+    #fff 8px,
+    #fff 12px,
+    transparent 12px,
+    transparent 15px,
+    #fff 15px,
+    #fff 16px,
+    transparent 16px,
+    transparent 18px
+  );
+}
+
+.aud-vertical__barcode-id {
+  color: var(--v-text-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: .55em;
+  letter-spacing: .16em;
+}
+
+.aud-vertical__admit {
+  flex: none;
+  text-align: right;
+}
+
+.aud-vertical__admit-text {
+  color: var(--v-text-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: .55em;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.aud-vertical__admit-num {
+  color: var(--v-accent);
+  font-size: 2.8em;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 1.2em var(--v-accent-glow);
+}
+
+/* Hover y táctil: los mismos valores del boleto animado aprobado. */
+@media (hover: hover) and (pointer: fine) {
+  .aud-vertical:hover .aud-vertical__ticket {
+    transform: rotateX(5deg) rotateY(-10deg) scale(1.02);
+    box-shadow:
+      20px 20px 40px rgba(0, 0, 0, .6),
+      0 0 0 1px rgba(255, 255, 255, .1),
+      -5px -5px 20px var(--v-accent-glow);
+  }
+
+  .aud-vertical:hover .aud-vertical__ticket::after {
+    background-position: 0 0;
+  }
+}
+
+.aud-vertical:active .aud-vertical__ticket {
+  transform: rotateX(3deg) rotateY(-5deg) scale(.995);
+}
+
+.aud-vertical:active .aud-vertical__ticket::after {
+  background-position: 0 0;
+}
+
+@media (max-width: 760px) {
+  .aud-stage {
+    display: none;
+  }
+
+  .aud-mobile {
+    display: grid;
+    gap: 30px;
+    margin-top: clamp(24px, 5vw, 34px);
+  }
+}
+
+@media (max-width: 680px) {
+  .aud-vertical {
+    font-size: 13px;
+  }
+}
+
+/* ── Modo calma / fuera del pin: pila estática, sin transformaciones ────── */
 .aud-scene:not([data-pinned='true']) .aud-stage {
   opacity: 1;
+  overflow: visible;
 }
 .aud-scene:not([data-pinned='true']) .aud-track {
   display: grid;
@@ -268,40 +885,17 @@
   transform: none;
   will-change: auto;
 }
-.aud-scene:not([data-pinned='true']) .aud-card {
-  max-width: none;
+.aud-scene:not([data-pinned='true']) .aud-dots {
+  display: none;
+}
+.aud-scene:not([data-pinned='true']) .aud-slide {
+  opacity: 1;
   transition: none;
 }
 
-/* En pantallas estrechas el talón se angosta para dejar aire al cuerpo, y
-   el retrato se estrecha para no ahogar el texto. A 420 px o menos la
-   tarjeta no tiene ancho digno para ambos: el retrato descansa. */
-@media (max-width: 680px) {
-  .aud-card {
-    --aud-stub: 88px;
-  }
-  .aud-card__persona {
-    width: min(36%, 190px);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%);
-    mask-image: linear-gradient(to right, transparent, #000 30%);
-  }
-  .aud-card__body {
-    padding-inline-end: clamp(96px, 30%, 150px);
-  }
-}
-@media (max-width: 360px) {
-  .aud-card__persona {
-    display: none;
-  }
-  .aud-card__body {
-    padding-inline-end: clamp(20px, 3vw, 40px);
-  }
-}
-
 /* ── Modo calma (prefers-reduced-motion: reduce) ─────────────────────────
-   Sin pin, sin viaje lateral y sin tecleo: las tres tarjetas se apilan y el
-   texto se lee completo. El halo deja de ser canvas animado y queda como un
-   resplandor fijo; los puntos del carrusel no aplican. */
+   Sin pin, sin viaje lateral y sin hover 3D. El halo deja de ser canvas
+   animado y queda como un resplandor fijo; los puntos no aplican. */
 @media (prefers-reduced-motion: reduce) {
   .aud-scene__halo .light-rays {
     display: none;
@@ -314,10 +908,25 @@
       transparent 72%
     );
   }
-  .aud-scene:not([data-pinned='true']) .aud-card {
-    max-width: 780px;
-  }
   .aud-dots {
     display: none;
+  }
+  .aud-boleto,
+  .aud-boleto::after,
+  .aud-vertical__ticket,
+  .aud-vertical__ticket::after {
+    transition: none;
+  }
+  .aud-card:hover .aud-boleto,
+  .aud-card:active .aud-boleto,
+  .aud-vertical:hover .aud-vertical__ticket,
+  .aud-vertical:active .aud-vertical__ticket {
+    transform: none;
+  }
+  .aud-card:hover .aud-boleto::after,
+  .aud-card:active .aud-boleto::after,
+  .aud-vertical:hover .aud-vertical__ticket::after,
+  .aud-vertical:active .aud-vertical__ticket::after {
+    background-position: 100% 100%;
   }
 }
