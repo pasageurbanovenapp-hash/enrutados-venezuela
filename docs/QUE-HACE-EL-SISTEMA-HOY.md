@@ -5,6 +5,9 @@
 > apps, backend y pruebas al corte del 27-D. Se conserva la historia de la fuente, el retiro del 7-D
 > (lectura de notificaciones bancarias y evidencia automática) y las reglas de uso.
 >
+> **Actualizada el 2026-12-29:** se añade la pestaña «Mapa» del pasajero
+> («Unidades en Ruta», tiempo real), verificada en el código de la app.
+>
 > Cada afirmación de este documento es algo que el sistema hace **hoy**, con su nivel de prueba entre
 > corchetes. **Es la fuente que cualquier redacción futura (landing, pitch, documento para la
 > asociación) debe citar sin inventar.** Lo que no existe está en su propia sección, dicho sin
@@ -41,6 +44,8 @@ cada viaje. La asociación que acepte el piloto se compromete con Enrutados a re
 - **Cobra sin señal.** El pasajero precarga tokens firmados digitalmente (RSA) cuando tiene conexión;
   el chofer puede escanearlos sin internet y el cobro se sincroniza después. El teléfono nunca afirma
   un cobro que el servidor no confirmó. [probado en campo y en banco de integración]
+- **Ve las unidades en ruta en el mapa.** La pestaña «Mapa» muestra las unidades activas de su
+  asociación en tiempo real. [en el código; pestaña Mapa de la app del pasajero]
 - **Recarga saldo por Pago Móvil a la cuenta de la asociación**, con aprobación del administrador. El
   dinero nunca pasa por la plataforma: va directo a la cuenta de la asociación. [en producción]
 - **Declara el pago móvil directo al chofer** desde su app —banco, monto y referencia— y queda
