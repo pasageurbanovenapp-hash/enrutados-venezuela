@@ -1,5 +1,9 @@
 # Boleto Animado 1 · experimento aislado
 
+> **Estado (29-dic-2026):** el diseño final del boleto ya está integrado en
+> `Audiences`, en la landing (`main`, commit `1510a78`), y desplegado en GitHub
+> Pages. Este directorio se conserva como prototipo de referencia.
+
 Prueba de la tarjeta de **Audiences** con la estructura y el hover 3D de
 **Boleto Animado 1** (Uiverse.io, `zeeshan_2112`), adaptada a Enrutados.
 
@@ -16,8 +20,8 @@ estática: la prueba acepta el movimiento conjunto para evaluar el efecto.
   con Audiences.
 - **Carrusel 750 (`/carrusel.html`):** prueba de los tres boletos finales
   (460 → 750 px) con su tratamiento completo, dentro del carrusel pineado.
-  Conserva la escena, el pin, los puntos y el hover del prototipo; la landing
-  no se toca.
+  Conserva la escena, el pin, los puntos y el hover del prototipo; la
+  integración a la landing se hizo en `main`.
 
 La cabecera de las tres páginas tiene un selector
 **Vertical / Horizontal / Carrusel**. El servidor local sirve las tres.
@@ -138,7 +142,10 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 - Horizontal: `http://localhost:8786/horizontal.html`
 - Carrusel 750: `http://localhost:8786/carrusel.html`
 
-## Qué evaluar
+## Qué se evaluó
+
+La lista conserva las preguntas que guiaron la prueba; la decisión final fue
+adoptar el boleto de 750 en `Audiences` y retirar el tipeo.
 
 1. ¿La variante horizontal encaja mejor en Audiences que la vertical?
 2. ¿El carrusel de una tarjeta a la vez se siente natural al scrollear?
@@ -179,16 +186,21 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 - **Halo de luz:** la escena del carrusel incorpora LightRays de Audiences; en
   `prefers-reduced-motion` se queda en el resplandor estático.
 - **Chófer verde:** los prototipos usan la familia esmeralda de la app
-  EnrutadosConductor. El cambio de la landing está en la rama
-  `fix/chofer-verde` (sin fusionar a `main`).
+  EnrutadosConductor. El cambio de la landing se fusionó en `main`
+  (`3caea24`) y está desplegado.
+- **Integración:** el boleto final pasó a `Audiences` en `main` (`1510a78`),
+  con el retiro del tecleo letra por letra y de la silueta calculada por JS de
+  la tarjeta anterior. El prototipo se conserva como referencia.
 
 ## Créditos
 
 - Boleto Animado 1: [Uiverse.io](https://uiverse.io/) por `zeeshan_2112`.
-  Se conserva la atribución; verificar la licencia antes de integrarlo a la
-  landing.
+  Se conserva la atribución; la licencia del modelo original conviene
+  verificarla.
 - LightRays para el halo de Audiences: [React Bits](https://reactbits.dev/).
   Se conserva la atribución del componente original.
 - Marca, tipografías e imágenes: Enrutados.
 
-No está integrado a la landing, no toca `Audiences` y no tiene deploy.
+El diseño final ya está integrado en `main` (`1510a78`) y desplegado. Este
+directorio se conserva como prototipo de referencia y no forma parte del build
+de la landing.
