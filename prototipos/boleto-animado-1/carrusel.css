@@ -1,0 +1,439 @@
+/* Prueba: boleto final (460 -> 750) dentro del carrusel pineado.
+   La escena, el pin, los puntos y el hover vienen de horizontal.css. */
+
+.h-slide {
+  perspective: none;
+}
+
+.b-wrap {
+  --b-bg: #121738;
+  --b-bg-light: #1a2049;
+  --b-accent: var(--cyan);
+  --b-accent-glow: rgba(56, 226, 255, 0.32);
+  --b-text-main: #f8fafc;
+  --b-text-muted: #8b93b8;
+
+  position: relative;
+  display: block;
+  width: 46em;
+  margin-inline: auto;
+  color: var(--b-text-main);
+  font-size: 16.3043478px;
+  perspective: 1000px;
+  text-align: left;
+}
+
+.b-wrap[data-role='chofer'] {
+  --b-accent: var(--orange);
+  --b-accent-glow: rgba(255, 138, 46, 0.3);
+}
+
+.b-wrap[data-role='asociacion'] {
+  --b-accent: var(--violet);
+  --b-accent-glow: rgba(183, 166, 255, 0.28);
+}
+
+.b-ticket {
+  position: relative;
+  width: 46em;
+  height: 21em;
+  display: flex;
+  color: var(--b-text-main);
+  font-family: var(--sans);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.6s ease;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  background: transparent;
+  filter: drop-shadow(0px 0px 10px rgba(0, 0, 0, 0.5));
+}
+
+.b-ticket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: 1em;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.1) 45%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.1) 55%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 250% 250%;
+  background-position: 100% 100%;
+  mix-blend-mode: overlay;
+  transition: background-position 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.b-main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  padding: 2em 1em 2em 2em;
+  overflow: hidden;
+  border-top-left-radius: 1em;
+  border-bottom-left-radius: 1em;
+  background:
+    radial-gradient(circle at top right, transparent 1em, var(--b-bg) 1.05em),
+    radial-gradient(circle at bottom right, transparent 1em, var(--b-bg) 1.05em);
+  background-size: 100% 51%;
+  background-position:
+    top right,
+    bottom right;
+  background-repeat: no-repeat;
+}
+
+/* Textura de grid: la del prototipo horizontal, estática. */
+.b-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(106, 167, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(106, 167, 255, 0.09) 1px, transparent 1px);
+  background-size: 2em 2em;
+  opacity: 0.48;
+  pointer-events: none;
+  transform: perspective(500px) rotateY(-20deg) scale(1.5);
+}
+
+.b-content {
+  position: relative;
+  z-index: 1;
+  flex: 1.2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.b-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9em;
+  margin-bottom: 2em;
+}
+
+.b-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-width: 0;
+}
+
+.b-icon {
+  display: grid;
+  width: 2em;
+  height: 2em;
+  flex: none;
+  place-items: center;
+  border-radius: 0.55em;
+  color: #06151f;
+  background: var(--b-accent);
+  box-shadow: 0 0 1.4em color-mix(in srgb, var(--b-accent) 38%, transparent);
+}
+
+.b-icon svg {
+  width: 1.2em;
+  height: 1.2em;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.b-wordmark {
+  color: var(--b-text-main);
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.b-type {
+  flex: none;
+  padding: 0.4em 0.9em;
+  border: 1px solid var(--b-accent);
+  border-radius: 99em;
+  color: var(--b-accent);
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.b-text {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.b-title {
+  margin: 0 0 0.4em;
+  color: #ffffff;
+  font-size: 2.6em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.b-subtitle {
+  max-width: 24em;
+  margin: 0;
+  color: var(--b-text-muted);
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.b-photo {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  margin: -2em -1em -2em 0;
+  -webkit-mask: radial-gradient(
+    circle at 100% 100%,
+    transparent 1em,
+    #000 1.05em
+  );
+  mask: radial-gradient(circle at 100% 100%, transparent 1em, #000 1.05em);
+}
+
+.b-photo img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 36%);
+  mask-image: linear-gradient(to right, transparent, #000 36%);
+  filter: drop-shadow(0 0 12px rgba(45, 212, 238, 0.15));
+}
+
+.b-perforation {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  width: 1em;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(50%);
+  pointer-events: none;
+}
+
+.b-perf-line {
+  flex-grow: 1;
+  width: 0;
+  margin: 1.5em 0;
+  border-left: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+.b-stub {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 8em;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5em;
+  padding: 2em 1em;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  background:
+    radial-gradient(circle at top left, transparent 1em, var(--b-bg-light) 1.05em),
+    radial-gradient(
+      circle at bottom left,
+      transparent 1em,
+      var(--b-bg-light) 1.05em
+    );
+  background-size: 100% 51%;
+  background-position:
+    top left,
+    bottom left;
+  background-repeat: no-repeat;
+}
+
+.b-barcode-rot {
+  display: flex;
+  width: 10em;
+  height: 4.5em;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8em;
+  margin-top: 2.75em;
+  margin-bottom: 2.75em;
+  transform: rotate(-90deg);
+}
+
+.b-barcode {
+  width: 10em;
+  height: 3em;
+  background: repeating-linear-gradient(
+    90deg,
+    #fff 0,
+    #fff 2px,
+    transparent 2px,
+    transparent 4px,
+    #fff 4px,
+    #fff 5px,
+    transparent 5px,
+    transparent 8px,
+    #fff 8px,
+    #fff 12px,
+    transparent 12px,
+    transparent 15px,
+    #fff 15px,
+    #fff 16px,
+    transparent 16px,
+    transparent 18px
+  );
+  opacity: 0.85;
+}
+
+.b-barcode-id {
+  color: var(--b-text-muted);
+  font-family: var(--mono);
+  font-size: 0.7em;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.b-admit {
+  text-align: center;
+}
+
+.b-admit-text {
+  color: var(--b-text-muted);
+  font-size: 0.7em;
+  letter-spacing: 0.25em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.b-admit-num {
+  color: var(--b-accent);
+  font-size: 3.5em;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 15px var(--b-accent-glow);
+}
+
+.b-wrap:active .b-ticket {
+  transform: rotateX(2deg) rotateY(-3deg) scale(0.995);
+}
+
+.b-wrap:active .b-ticket::after {
+  background-position: 0% 0%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .b-wrap:hover .b-ticket {
+    transform: rotateX(5deg) rotateY(-10deg) scale(1.02);
+    box-shadow:
+      20px 20px 40px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.1),
+      -5px -5px 20px var(--b-accent-glow);
+  }
+
+  .b-wrap:hover .b-ticket::after {
+    background-position: 0% 0%;
+  }
+}
+
+@media (max-width: 999px) {
+  .b-wrap {
+    font-size: min(16.3043478px, calc((100vw - 40px) / 46));
+  }
+}
+
+/* Caída provisional en móvil: boleto horizontal compacto, sin retrato.
+   Las versiones verticales son la propuesta siguiente, aún por decidir. */
+@media (max-width: 760px) {
+  .b-wrap {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .b-ticket {
+    width: 100%;
+    height: 300px;
+  }
+
+  .b-main {
+    padding: 22px;
+  }
+
+  .b-photo {
+    display: none;
+  }
+
+  .b-content {
+    flex: 1;
+  }
+
+  .b-header {
+    gap: 10px;
+    margin-bottom: 1.1em;
+  }
+
+  .b-wordmark {
+    display: none;
+  }
+
+  .b-title {
+    font-size: 1.7em;
+  }
+
+  .b-subtitle {
+    max-width: none;
+  }
+
+  .b-stub {
+    width: 8em;
+    padding: 1.5em 0.9em;
+    font-size: 0.72em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-ticket,
+  .b-ticket::after {
+    transition: none;
+  }
+
+  .b-wrap:hover .b-ticket,
+  .b-wrap:active .b-ticket {
+    transform: none;
+  }
+
+  .b-wrap:hover .b-ticket::after,
+  .b-wrap:active .b-ticket::after {
+    background-position: 100% 100%;
+  }
+}

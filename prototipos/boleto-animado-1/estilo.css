@@ -615,6 +615,16 @@ body {
   }
 }
 
+@media (max-width: 480px) {
+  .brand__text {
+    display: none;
+  }
+
+  .topbar__row {
+    gap: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ticket,
   .ticket::after {

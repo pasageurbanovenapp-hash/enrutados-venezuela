@@ -14,9 +14,13 @@ estática: la prueba acepta el movimiento conjunto para evaluar el efecto.
   pineado que presenta **uno a la vez** al scrollear. Retrato dentro del cuerpo
   y talón con barcode a la derecha. Es la variante que compara el encaje real
   con Audiences.
+- **Carrusel 750 (`/carrusel.html`):** prueba de los tres boletos finales
+  (460 → 750 px) con su tratamiento completo, dentro del carrusel pineado.
+  Conserva la escena, el pin, los puntos y el hover del prototipo; la landing
+  no se toca.
 
-La cabecera de ambas páginas tiene un selector **Vertical / Horizontal**. El
-servidor local sirve las dos.
+La cabecera de las tres páginas tiene un selector
+**Vertical / Horizontal / Carrusel**. El servidor local sirve las tres.
 
 ## Qué se probó
 
@@ -49,6 +53,21 @@ servidor local sirve las dos.
 - Sin tipeo; el texto aparece completo. El JavaScript solo calcula la silueta y
   el track.
 - `prefers-reduced-motion`: sin tilt, sin barrido y sin carrusel pineado.
+
+### Carrusel 750
+
+- Tres boletos del diseño final escalados a **750 × 342 px** (base tipográfica
+  de 16,3 px y relación 46:21).
+- Mismo tratamiento del boleto final: retrato a altura completa fundido a la
+  izquierda, talón con código de barras girado, `BOLETO` y número centrados,
+  y muescas / línea segmentada del boleto final.
+- Un boleto por paso del pin; escena, puntos y hover 3D tomados del prototipo.
+  La silueta ya no la calcula el JS: la resuelve el CSS del boleto final.
+- Los tres actores con sus copys, retratos, iconos, acentos y números propios.
+- Tipografías locales de la landing (DM Sans / Space Mono) y grid estático,
+  para integrarlo sin fuentes externas.
+- Móvil: apilado provisional de los tres boletos con el retrato oculto. Las
+  versiones verticales para móvil quedan como propuesta siguiente.
 
 ## Diferencias con el modelo original
 
@@ -83,6 +102,14 @@ servidor local sirve las dos.
 |---|---|
 | ![Horizontal hover](capturas/horizontal-hover.png) | ![Horizontal móvil](capturas/horizontal-movil.png) |
 
+### Carrusel 750
+
+| Pasajero | Chofer | Asociación |
+|---|---|---|
+| ![Carrusel 750 pasajero](capturas/carrusel-750-pasajero.png) | ![Carrusel 750 chofer](capturas/carrusel-750-chofer.png) | ![Carrusel 750 asociación](capturas/carrusel-750-asociacion.png) |
+
+![Carrusel 750 móvil](capturas/carrusel-750-movil.png)
+
 Las capturas de hover se tomaron con el estado forzado en Chrome headless,
 porque ese entorno reporta `hover: none`; en un escritorio con puntero el efecto
 se activa al pasar el ratón.
@@ -97,6 +124,7 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 
 - Vertical: `http://localhost:8786/`
 - Horizontal: `http://localhost:8786/horizontal.html`
+- Carrusel 750: `http://localhost:8786/carrusel.html`
 
 ## Qué evaluar
 
@@ -110,16 +138,23 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 6. ¿En móvil se extraña el retrato al ocultarlo por debajo de 760 px?
 7. ¿Vale la pena integrar esta variante a Audiences y retirar el tipeo de las
    tarjetas?
+8. ¿El boleto a 750 px se siente bien en el carrusel y los tres copys caben?
+9. ¿El retrato y el talón mantienen el equilibrio del boleto final?
+10. ¿Migrar Audiences a este tratamiento y dejar atrás el horizontal de 780?
+11. ¿Pasamos a versiones verticales de boleto para móvil?
 
 ## Archivos
 
 - `index.html`: vertical, tres boletos estáticos.
 - `horizontal.html`: horizontal, carrusel de una tarjeta a la vez.
+- `carrusel.html`: prueba de los tres boletos finales a 750 en carrusel.
 - `estilo.css`: base compartida, vertical, marca y paleta.
 - `horizontal.css`: boleto horizontal, carrusel y responsive.
-- `horizontal.js`: silueta del boleto, track y tarjeta activa.
+- `carrusel.css`: boleto final adaptado a 750 y su caída móvil provisional.
+- `horizontal.js`: silueta del horizontal, track y tarjeta activa; el carrusel
+  750 lo reutiliza solo para el track y el pin.
 - `assets/`: marca, fuentes e imágenes tomadas de la landing.
-- `capturas/`: vertical, horizontal, hover y móvil.
+- `capturas/`: vertical, horizontal, carrusel 750, hover y móvil.
 
 ## Créditos
 
