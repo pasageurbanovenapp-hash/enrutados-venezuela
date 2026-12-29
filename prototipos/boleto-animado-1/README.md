@@ -61,13 +61,20 @@ La cabecera de las tres páginas tiene un selector
 - Mismo tratamiento del boleto final: retrato a altura completa fundido a la
   izquierda, talón con código de barras girado, `BOLETO` y número centrados,
   y muescas / línea segmentada del boleto final.
+- La línea de perforación combina segmentos claros y oscuros para seguir
+  visible sobre ropa clara y sobre el fondo oscuro; el retrato además se funde
+  en su borde derecho para que la foto no tape la línea. El mismo patrón se
+  aplicó a los boletos verticales.
 - Un boleto por paso del pin; escena, puntos y hover 3D tomados del prototipo.
   La silueta ya no la calcula el JS: la resuelve el CSS del boleto final.
 - Los tres actores con sus copys, retratos, iconos, acentos y números propios.
+- Retratos actualizados con las imágenes nuevas; se recortó el rótulo de actor
+  integrado y se conservaron los PNG originales.
 - Tipografías locales de la landing (DM Sans / Space Mono) y grid estático,
   para integrarlo sin fuentes externas.
-- Móvil: apilado provisional de los tres boletos con el retrato oculto. Las
-  versiones verticales para móvil quedan como propuesta siguiente.
+- Móvil (≤760 px): el carrusel horizontal se oculta; se muestran los tres
+  boletos verticales apilados, sin pin ni pista horizontal, reutilizando la
+  variante vertical con los retratos y la línea actualizados.
 
 ## Diferencias con el modelo original
 
@@ -141,7 +148,8 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
 8. ¿El boleto a 750 px se siente bien en el carrusel y los tres copys caben?
 9. ¿El retrato y el talón mantienen el equilibrio del boleto final?
 10. ¿Migrar Audiences a este tratamiento y dejar atrás el horizontal de 780?
-11. ¿Pasamos a versiones verticales de boleto para móvil?
+11. ¿La vertical apilada en móvil convence con su altura actual de 640 px o la
+    compactamos?
 
 ## Archivos
 
@@ -155,6 +163,8 @@ python3 -m http.server 8786 --directory prototipos/boleto-animado-1
   750 lo reutiliza solo para el track y el pin.
 - `assets/`: marca, fuentes e imágenes tomadas de la landing.
 - `capturas/`: vertical, horizontal, carrusel 750, hover y móvil.
+- `assets/personas/`: retratos de los actores; los `.webp` son los recortes
+  limpios que usan las tarjetas y los PNG con rótulo originales se conservan.
 
 ## Créditos
 

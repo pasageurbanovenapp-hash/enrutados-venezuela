@@ -5,6 +5,10 @@
   perspective: none;
 }
 
+.c-mobile {
+  display: none;
+}
+
 .b-wrap {
   --b-bg: #121738;
   --b-bg-light: #1a2049;
@@ -225,8 +229,20 @@
   height: 100%;
   object-fit: contain;
   display: block;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 36%);
-  mask-image: linear-gradient(to right, transparent, #000 36%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 36%,
+    #000 calc(100% - 1.5em),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 36%,
+    #000 calc(100% - 1.5em),
+    transparent
+  );
   filter: drop-shadow(0 0 12px rgba(45, 212, 238, 0.15));
 }
 
@@ -236,20 +252,25 @@
   right: 0;
   z-index: 2;
   display: flex;
-  width: 1em;
+  width: 2px;
   height: 100%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transform: translateX(50%);
   pointer-events: none;
 }
 
 .b-perf-line {
   flex-grow: 1;
-  width: 0;
+  width: 2px;
   margin: 1.5em 0;
-  border-left: 2px dashed rgba(255, 255, 255, 0.2);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.5) 0,
+    rgba(255, 255, 255, 0.5) 6px,
+    rgba(5, 10, 36, 0.6) 6px,
+    rgba(5, 10, 36, 0.6) 12px
+  );
 }
 
 .b-stub {
@@ -375,6 +396,19 @@
 /* Caída provisional en móvil: boleto horizontal compacto, sin retrato.
    Las versiones verticales son la propuesta siguiente, aún por decidir. */
 @media (max-width: 760px) {
+  .h-stage {
+    display: none;
+  }
+
+  .h-copy .hint {
+    display: none;
+  }
+
+  .c-mobile {
+    display: grid;
+    padding-bottom: 0;
+  }
+
   .b-wrap {
     width: 100%;
     font-size: 14px;
