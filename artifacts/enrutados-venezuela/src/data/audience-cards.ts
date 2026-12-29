@@ -14,9 +14,9 @@ export interface AudienceCard {
 export const audienceCards: AudienceCard[] = [
   {
     kicker: 'PASAJERO',
-    titleLines: ['Pagar sin', 'buscar cambio.'],
+    titleLines: ['Saber dónde,', 'cómo y cuánto.'],
     copy:
-      'Viaja con saldo en su teléfono y respaldo de cada pago. Si algo no cuadra, puede reclamarlo.',
+      'El pasajero ubica las unidades, elige cómo pagar y consulta lo que quedó registrado.',
     role: 'pasajero',
     image: 'pasajero.webp',
     imageWidth: 440,
