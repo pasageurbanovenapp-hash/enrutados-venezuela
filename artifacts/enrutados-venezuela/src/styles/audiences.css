@@ -309,6 +309,14 @@
   line-height: 1.5;
 }
 
+/* Tecleo: cada letra es un span; .is-on la enciende. */
+.aud-ch {
+  opacity: 0;
+}
+.aud-ch.is-on {
+  opacity: 1;
+}
+
 .aud-boleto__photo {
   position: relative;
   z-index: 1;
@@ -891,6 +899,9 @@
 .aud-scene:not([data-pinned='true']) .aud-slide {
   opacity: 1;
   transition: none;
+}
+.aud-scene:not([data-pinned='true']) .aud-ch {
+  opacity: 1;
 }
 
 /* ── Modo calma (prefers-reduced-motion: reduce) ─────────────────────────

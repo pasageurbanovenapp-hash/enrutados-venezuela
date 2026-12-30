@@ -6,7 +6,7 @@
     halo LightRays (esquina superior derecha)
       → el título entra desde la izquierda
       → luego el argumento, también desde la izquierda
-      → carrusel de los tres boletos, uno a la vez
+      → carrusel de los tres boletos, uno a la vez, con tecleo por letra
 
   El boleto es el diseño final de 750 × 342: retrato a la derecha, talón con
   código de barras y muescas. En móvil (≤760 px) el carrusel se oculta y se
@@ -14,7 +14,7 @@
 
   El scroll es el único control: el progreso se mide sobre toda la escena
   (entrada + pin). En móvil, poca altura o movimiento reducido (modo calma)
-  queda la pila estática: halo fijo, sin pin.
+  queda la pila estática: halo fijo, sin pin ni tecleo.
 */
 
 import { Fragment, useLayoutEffect, useRef } from 'react';
@@ -30,14 +30,18 @@ const tramo = (p: number, a: number, b: number) =>
 /* Ventanas de la escena, en progreso total (0 = la escena empieza a entrar).
    El halo ya no tiene ventana: está encendido siempre. Las quietudes entre
    relevos se midieron en px de scroll (tools/mide-escenas2): cada boleto
-   necesita ~230 px quietos para leerse antes de rotar; es el punto dulce
-   entre ritmo y lectura. */
+   necesita ~230 px quietos para que su tecleo termine antes de rotar; es el
+   punto dulce entre ritmo y lectura. */
 const TITULO = [0.06, 0.2] as const;
 const ARGUMENTO = [0.16, 0.3] as const;
 const TARJETAS = [0.34, 0.42] as const;
 const RELEVO_1 = [0.52, 0.6] as const;
 const RELEVO_2 = [0.72, 0.8] as const;
 const CARTAS_DESDE = 0.42;
+
+/* Tecleo: una letra cada 14 ms (~1,7-2 s por boleto): visible pero siempre
+   completo antes de que arranque el relevo siguiente. */
+const MS_POR_LETRA = 14;
 
 /* Iconos del boleto final, tomados del prototipo aprobado. */
 function RoleIcon({ role }: { role: AudienceCard['role'] }) {
@@ -79,6 +83,7 @@ export function Audiences() {
 
     const sticky = scene.querySelector<HTMLElement>('.aud-scene__sticky');
     const slides = Array.from(scene.querySelectorAll<HTMLElement>('.aud-slide'));
+    const cards = Array.from(scene.querySelectorAll<HTMLElement>('.aud-card'));
     const dots = Array.from(scene.querySelectorAll<HTMLElement>('.aud-dot'));
     if (!sticky || slides.length === 0) return;
 
@@ -91,14 +96,84 @@ export function Audiences() {
     let queued = false;
     let rafId: number | null = null;
     let activeIndex = -1;
+    let typingRaf: number | null = null;
+    let typed = 0;
+    let typedAt = 0;
+    let spansByCard: HTMLElement[][] = [];
+
+    /* Reparte el texto de cada boleto (tipo, titular y copia) en letras. Los
+       nodos de texto se reemplazan por spans en el mismo lugar; los saltos de
+       línea del titular (<br>) se quedan intactos. */
+    const prepararTecleo = () => {
+      spansByCard = cards.map((card) => {
+        const out: HTMLElement[] = [];
+        card.querySelectorAll<HTMLElement>('[data-type]').forEach((el) => {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const textNodes: Text[] = [];
+          let node = walker.nextNode();
+          while (node) {
+            textNodes.push(node as Text);
+            node = walker.nextNode();
+          }
+          textNodes.forEach((textNode) => {
+            const text = textNode.textContent ?? '';
+            if (!text) return;
+            const fragment = document.createDocumentFragment();
+            for (const ch of text) {
+              const span = document.createElement('span');
+              span.className = 'aud-ch';
+              span.textContent = ch;
+              fragment.appendChild(span);
+              out.push(span);
+            }
+            textNode.replaceWith(fragment);
+          });
+        });
+        return out;
+      });
+    };
+
+    const clearTyping = (index: number) => {
+      const spans = spansByCard[index];
+      if (!spans) return;
+      for (const span of spans) span.classList.remove('is-on');
+    };
+
+    const startTyping = (index: number) => {
+      const spans = spansByCard[index];
+      if (!spans) return;
+      clearTyping(index);
+      typed = 0;
+      typedAt = performance.now();
+      if (typingRaf) cancelAnimationFrame(typingRaf);
+
+      const tick = (now: number) => {
+        const n = Math.min(
+          spans.length,
+          Math.floor((now - typedAt) / MS_POR_LETRA),
+        );
+        if (n > typed) {
+          for (let i = typed; i < n; i += 1) spans[i].classList.add('is-on');
+          typed = n;
+        }
+        typingRaf = n < spans.length ? requestAnimationFrame(tick) : null;
+      };
+      typingRaf = requestAnimationFrame(tick);
+    };
 
     const setActive = (next: number) => {
       if (next === activeIndex) return;
+      if (activeIndex >= 0) clearTyping(activeIndex);
       activeIndex = next;
       slides.forEach((slide, i) =>
         slide.classList.toggle('is-active', i === next),
       );
       dots.forEach((dot, i) => dot.classList.toggle('is-on', i === next));
+      if (next >= 0) startTyping(next);
+      else if (typingRaf) {
+        cancelAnimationFrame(typingRaf);
+        typingRaf = null;
+      }
     };
 
     const update = () => {
@@ -164,6 +239,7 @@ export function Audiences() {
       requestUpdate();
     };
 
+    prepararTecleo();
     if (pinQuery.matches) setPin(true);
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
@@ -176,6 +252,7 @@ export function Audiences() {
       window.removeEventListener('resize', handleResize);
       pinQuery.removeEventListener('change', handleResize);
       if (rafId !== null) cancelAnimationFrame(rafId);
+      if (typingRaf) cancelAnimationFrame(typingRaf);
     };
   }, []);
 
@@ -255,7 +332,7 @@ export function Audiences() {
                                   ENRUTADOS
                                 </span>
                               </div>
-                              <span className="aud-boleto__type">
+                              <span className="aud-boleto__type" data-type>
                                 {card.kicker}
                               </span>
                             </div>
@@ -264,6 +341,7 @@ export function Audiences() {
                               <h3
                                 className="aud-boleto__title"
                                 id={titleId}
+                                data-type
                               >
                                 {card.titleLines.map((line, lineIndex) => (
                                   <Fragment key={line}>
@@ -272,7 +350,7 @@ export function Audiences() {
                                   </Fragment>
                                 ))}
                               </h3>
-                              <p className="aud-boleto__subtitle">
+                              <p className="aud-boleto__subtitle" data-type>
                                 {card.copy}
                               </p>
                             </div>
