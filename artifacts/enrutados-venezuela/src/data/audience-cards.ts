@@ -38,7 +38,7 @@ export const audienceCards: AudienceCard[] = [
     kicker: 'ASOCIACIÓN',
     titleLines: ['Saber qué pasó en la ruta.'],
     copy:
-      'La operación del día sin reconstruirla de planillas: unidades, efectivo declarado y saldos por confirmar.',
+      'La operación del día queda registrada: unidades, viajes, efectivo declarado y saldos por confirmar.',
     role: 'asociacion',
     image: 'asociacion.webp',
     imageWidth: 442,
