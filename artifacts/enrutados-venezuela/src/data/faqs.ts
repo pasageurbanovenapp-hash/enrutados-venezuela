@@ -10,6 +10,16 @@ export const faqs: Faq[] = [
       'Todavía no. Buscamos una asociación para un primer piloto, aprender en campo y ajustar la herramienta a cada operación.',
   },
   {
+    question: '¿Cada viaje queda registrado?',
+    answer:
+      'Cuando el pasajero, el chofer y la asociación cumplen su rol y declaran lo que corresponde, el sistema registra cada viaje que pasa por Enrutados. Si falta una declaración, el hueco queda visible y no se rellena con una cifra inventada.',
+  },
+  {
+    question: '¿Quedó registrado mi pago?',
+    answer:
+      'En la app puedes consultar tu saldo y tu historial de viajes. Si pagaste por Pago Móvil directo, la declaración queda como «declarado · pendiente de confirmar» hasta que el chofer la revise.',
+  },
+  {
     question: '¿Esto elimina el pago en efectivo?',
     answer:
       'No. El piloto convive con el efectivo que ya se usa en la ruta. El objetivo es dejar constancia de lo declarado, no prohibirlo.',

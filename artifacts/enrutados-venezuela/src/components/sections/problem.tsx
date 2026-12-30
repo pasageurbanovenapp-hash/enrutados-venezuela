@@ -338,7 +338,7 @@ export function Problem() {
               El desafío
             </p>
             <h2 className="section-title" id="problem-title">
-              Hoy, el transporte público urbano opera sin trazabilidad.
+              Hoy, el transporte público urbano opera con registros dispersos.
             </h2>
             <p
               className="problem-body"
