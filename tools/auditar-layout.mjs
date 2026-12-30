@@ -142,16 +142,23 @@ const main = async () => {
     // overflow: clip), el glow decorativo de las tarjetas de actor (::before
     // recortado por overflow: hidden), el mockup del telefono de Ecosystem
     // (deuda registrada: Fase 4 lo sustituira por capturas reales; su
-    // pantalla corta contenido ilustrativo dentro de su propio recuadro) y
+    // pantalla corta contenido ilustrativo dentro de su propio recuadro),
     // las mascaras del texto cinético .kt-w/.kt-wi (su padding/margen
     // negativos compensan el letter-spacing del titular y la mascara recorta
-    // el desplazamiento de las palabras: es el efecto, ver motion.css). Todos
-    // se salen de su caja de forma deliberada y no cortan contenido real.
+    // el desplazamiento de las palabras: es el efecto, ver motion.css) y el
+    // cuerpo de los boletos de Audiences (aud-boleto__main y
+    // aud-vertical__main): su textura grid es un ::after con
+    // transform: perspective rotateY scale(1.5) que infla scrollWidth/Height
+    // del contenedor sin cortar contenido real (verificado: sin el pseudo
+    // elemento la caja mide exacta; el texto vive en un hijo z-index 1
+    // visible). Todos se salen de su caja de forma deliberada y no cortan
+    // contenido real.
     const relevantes = problemas.filter(
       (p) =>
         !/#inicio|hero-visual|bus-scene|chapter-break__media|particles|hero-title|hero-copy|hero-grid/i.test(p.detalle) &&
         !/phone__glow|brand-mark/i.test(p.detalle) &&
         !/problem-scene__|actor-card__inner|ecosystem-phone(__screen)? "/i.test(p.detalle) &&
+        !/aud-(boleto|vertical)__main/i.test(p.detalle) &&
         !/\bkt-w(i)?\b/i.test(p.detalle),
     );
 

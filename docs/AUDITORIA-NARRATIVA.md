@@ -78,6 +78,35 @@ abrirse los acordeones, verificar que las respuestas sean puntuales y no
 re-desarrollen lo dicho en Honesty. Regla aplicada: la FAQ complementa,
 no sustituye.
 
+### Actualización 29-dic-2026 — Audiences pasa a vocabulario de necesidad
+
+El cuerpo de las tres tarjetas describía acciones con el sistema
+(presente indicativo: «ubica», «ve su día… con recibos», «queda
+registrada»), pisando a Sin vueltas (el cómo pagar) y a Lo que queda
+(recibos, declaraciones, registro). Se reescriben en forma de necesidad
+(Audiences nombra; las dueñas desarrollan):
+
+- Pasajero: «El pasajero necesita ubicar las unidades, elegir cómo pagar
+  y consultar su actividad.»
+- Chofer: «El chofer necesita cobrar sin perder el ritmo y tener respaldo
+  de su día.»
+- Asociación: «La asociación necesita entender la operación del día sin
+  reconstruirla de memoria.»
+
+Regla derivada: **Audiences usa vocabulario de necesidad (ubicar, elegir,
+respaldo, entender); las secciones dueñas conservan el vocabulario de
+sistema (registro, recibo, declaración).**
+
+«Ubicar las unidades» se mantiene como necesidad declarada: la API de
+mapas ya es capacidad real del sistema (código y pruebas la respaldan) y
+queda el compromiso documentado de desarrollarla como se debe en las
+secciones posteriores. Nombrar una necesidad con cobertura real no es
+sobreprometer.
+
+Nueva frontera a vigilar: **Problem/Audiences** — El desafío personifica
+el dolor con preguntas; Audiences enuncia la necesidad en positivo.
+Formas distintas, misma sustancia: vigilar que no converjan.
+
 ---
 
 ## 4. Matriz de riesgos de redundancia — estado al 27-dic-2026

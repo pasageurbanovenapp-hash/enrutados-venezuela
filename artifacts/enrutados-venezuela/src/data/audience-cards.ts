@@ -16,7 +16,7 @@ export const audienceCards: AudienceCard[] = [
     kicker: 'PASAJERO',
     titleLines: ['Saber dónde,', 'cómo y cuánto.'],
     copy:
-      'El pasajero ubica las unidades, elige cómo pagar y consulta lo que quedó registrado.',
+      'El pasajero necesita ubicar las unidades, elegir cómo pagar y consultar su actividad.',
     role: 'pasajero',
     image: 'pasajero.webp',
     imageWidth: 440,
@@ -27,7 +27,7 @@ export const audienceCards: AudienceCard[] = [
     kicker: 'CHOFER',
     titleLines: ['Cobrar y seguir ruta.'],
     copy:
-      'El chofer ve su día en una sola lista, con recibos de pago y declaraciones.',
+      'El chofer necesita cobrar sin perder el ritmo y tener respaldo de su día.',
     role: 'conductor',
     image: 'conductor.webp',
     imageWidth: 432,
@@ -38,7 +38,7 @@ export const audienceCards: AudienceCard[] = [
     kicker: 'ASOCIACIÓN',
     titleLines: ['Saber qué pasó en la ruta.'],
     copy:
-      'La operación del día queda registrada: unidades, viajes, efectivo declarado y saldos por confirmar.',
+      'La asociación necesita entender la operación del día sin reconstruirla de memoria.',
     role: 'asociacion',
     image: 'asociacion.webp',
     imageWidth: 442,
