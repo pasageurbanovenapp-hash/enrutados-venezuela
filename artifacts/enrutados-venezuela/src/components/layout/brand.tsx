@@ -6,7 +6,6 @@ export function Brand() {
       className="brand"
       href="#inicio"
       data-testid="link-brand"
-      aria-label="Enrutados Venezuela"
     >
       <img
         className="brand-mark"
@@ -16,8 +15,9 @@ export function Brand() {
         height="33"
         aria-hidden="true"
       />
-      <span className="brand-wordmark" aria-hidden="true">
+      <span className="brand-wordmark">
         <span className="brand-name">enrutados</span>
+        {' '}
         <span className="brand-country">Venezuela</span>
       </span>
     </a>
