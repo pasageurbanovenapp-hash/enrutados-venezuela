@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { RouteLine } from '@/components/ui/route-line';
 import { useScrollWords } from '@/hooks/use-scroll-words';
+import { useTypewriter } from '@/hooks/use-typewriter';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Journey — "Cada viaje deja registro"
@@ -155,6 +156,21 @@ function JourneyMoment({
   onEnter,
 }: JourneyMomentProps) {
   const { ref, inView } = useInViewOnce<HTMLDivElement>(0.5);
+  const { split, play, fill, clear } = useTypewriter();
+
+  useLayoutEffect(() => {
+    split(ref.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /* Tecleo por riel: al activarse, el texto se escribe letra a letra;
+     al quedar detrás, todo encendido; ocioso, apagado. */
+  useEffect(() => {
+    if (state === 'active') play(ref.current);
+    else if (state === 'done') fill(ref.current);
+    else clear(ref.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   useEffect(() => {
     if (inView) onEnter();
@@ -165,8 +181,8 @@ function JourneyMoment({
       <span className="journey-moment__dot" aria-hidden="true" />
       <div className="journey-moment__body">
         <span className="journey-moment__time">{time}</span>
-        <span className="journey-moment__label">{label}</span>
-        <p className="journey-moment__text">{text}</p>
+        <span className="journey-moment__label" data-type>{label}</span>
+        <p className="journey-moment__text" data-type>{text}</p>
       </div>
     </div>
   );

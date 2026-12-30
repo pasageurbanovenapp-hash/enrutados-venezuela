@@ -183,6 +183,7 @@ const REFORM_SECS = 4.0;                                // reloj B: ensamble aut
 // el resto. Menos recorrido, más tiempo para leer la nube de partículas.
 const EMBED_ERODE_TRIGGER = 0.24;
 const EMBED_CITY_TRIGGER = 0.56;
+const EMBED_CITY_END = 0.92;                // la ciudad termina de formarse cuando Journey se centra
 const EMBED_ERODE_SECS = 3.2;
 const EMBED_REFORM_SECS = 3.2;
 const EMBED_REVERSE = 2.2;
@@ -1210,6 +1211,17 @@ function loop(now) {
     // Sin autoanimación: estados discretos, sin relojes.
     erode = phase >= EMBED_ERODE_TRIGGER ? 1 : 0;
     reform = phase >= EMBED_CITY_TRIGGER ? 1 : 0;
+  } else if (EMBED) {
+    // Automatización del desafío: erosión y reintegración CONDUCIDAS por el
+    // scroll del documento (rampa por fase), no por relojes propios. La
+    // escena reacciona integralmente: el usuario conduce el gesto con la
+    // rueda, al ritmo de su lectura.
+    erode = clamp01(
+      (phase - EMBED_ERODE_TRIGGER) / (EMBED_CITY_TRIGGER - EMBED_ERODE_TRIGGER),
+    );
+    reform = clamp01(
+      (phase - EMBED_CITY_TRIGGER) / (EMBED_CITY_END - EMBED_CITY_TRIGGER),
+    );
   } else {
     avanzarErosion(dt);
     avanzarReform(dt);

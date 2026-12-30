@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { RouteLine } from '@/components/ui/route-line';
+import { useTypewriter } from '@/hooks/use-typewriter';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    HowItWorks — El uso del pasajero
@@ -146,6 +147,21 @@ function StepMoment({
   onEnter,
 }: StepMomentProps) {
   const { ref, inView } = useInViewOnce<HTMLDivElement>(0.5);
+  const { split, play, fill, clear } = useTypewriter();
+
+  useLayoutEffect(() => {
+    split(ref.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /* Tecleo por riel: al activarse, el título y el texto se escriben letra
+     a letra; al quedar detrás, todo encendido; ocioso, apagado. */
+  useEffect(() => {
+    if (state === 'active') play(ref.current);
+    else if (state === 'done') fill(ref.current);
+    else clear(ref.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   useEffect(() => {
     if (inView) onEnter();
@@ -158,8 +174,8 @@ function StepMoment({
         <span className="journey-moment__time">
           {index} <span aria-hidden="true">/</span> {label}
         </span>
-        <h3 className="journey-moment__title">{title}</h3>
-        <p className="journey-moment__text">{text}</p>
+        <h3 className="journey-moment__title" data-type>{title}</h3>
+        <p className="journey-moment__text" data-type>{text}</p>
       </div>
     </div>
   );

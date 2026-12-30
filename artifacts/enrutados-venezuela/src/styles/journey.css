@@ -123,6 +123,23 @@
   line-height: 1.55;
 }
 
+/* ── Tecleo de máquina de escribir (use-typewriter) ─────────────────────
+   Cada letra es un span: apagada por defecto, enciende al teclearse. La
+   transición corta le da el efecto de impresión, sin movimiento. */
+.tw-ch {
+  opacity: 0;
+  transition: opacity 0.05s linear;
+}
+.tw-ch.is-on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-ch {
+    opacity: 1;
+    transition: none;
+  }
+}
+
 /* ── Cierre ──────────────────────────────────────────────────────────── */
 .journey-close {
   display: flex;
