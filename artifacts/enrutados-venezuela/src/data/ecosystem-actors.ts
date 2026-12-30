@@ -29,7 +29,7 @@ export const ecosystemActors: EcosystemActor[] = [
   {
     role: 'asociacion',
     name: 'Asociación',
-    tagline: 'Información para gestionar',
+    tagline: 'Cuadra y liquida el día',
     iconSrc: `${import.meta.env.BASE_URL}icons/admin.webp`,
     context:
       'Flota, recargas y cierre en una misma vista.',

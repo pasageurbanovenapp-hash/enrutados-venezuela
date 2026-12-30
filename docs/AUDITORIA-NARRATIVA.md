@@ -107,6 +107,28 @@ Nueva frontera a vigilar: **Problem/Audiences** — El desafío personifica
 el dolor con preguntas; Audiences enuncia la necesidad en positivo.
 Formas distintas, misma sustancia: vigilar que no converjan.
 
+### Actualización 30-dic-2026 — Ecosystem adopta la tercera vía
+
+La sección hablaba de «tres perspectivas» (vocabulario de Audiences:
+identidad) y enumeraba qué hace cada app. Según su función narrativa
+(comprensión del modelo: las relaciones), se reescribe sin coquetear con
+qué hace cada app:
+
+- Titular: «Un solo sistema. **Un mismo viaje**.» (la relación, no las
+  personas).
+- Intro: «Pasajero, chofer y asociación no necesitan confiar ciegamente:
+  cada acción queda en su constancia, y la constancia es el lenguaje que
+  todos comparten.»
+- App 03: «Cuadra y liquida el día» (capacidad concreta; fuera el verbo
+  cognitivo).
+
+Decisión de brújula registrada: la tensión histórica entre actores puede
+**reconocerse sin adjudicarse ni prometerse mediación** — el registro es
+el lenguaje común que reduce la necesidad de confianza ciega, no un
+árbitro. El valor social humanista se aspira (propósito), no se promete
+(capacidad): es la tercera vía entre callar el contexto y prometer la
+reconciliación.
+
 ---
 
 ## 4. Matriz de riesgos de redundancia — estado al 27-dic-2026

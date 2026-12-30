@@ -82,12 +82,12 @@ export function Ecosystem() {
           <div>
             <span className="eyebrow">El ecosistema</span>
             <h2 className="section-title" id="ecosystem-title">
-              Un solo sistema. <span className="text-cyan-300">Tres perspectivas.</span>
+              Un solo sistema. <span className="text-cyan-300">Un mismo viaje.</span>
             </h2>
             <p className="section-copy">
-              Tres apps, un mismo viaje: el pago del pasajero, la validación
-              del chofer y el cuadre de la asociación conviven en un solo
-              sistema.
+              Pasajero, chofer y asociación no necesitan confiar ciegamente:
+              cada acción queda en su constancia, y la constancia es el
+              lenguaje que todos comparten.
             </p>
           </div>
         </div>
