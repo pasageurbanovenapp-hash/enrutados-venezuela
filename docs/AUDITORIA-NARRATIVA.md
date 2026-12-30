@@ -129,6 +129,38 @@ el lenguaje común que reduce la necesidad de confianza ciega, no un
 (capacidad): es la tercera vía entre callar el contexto y prometer la
 reconciliación.
 
+### Actualización 30-dic-2026 (tarde) — La sección estrella
+
+Diagnóstico tomográfico y automatización de la escena bus→ciudad:
+
+**Animación (verificado medido):** erosión y reintegración pasan de
+relojes binarios propios (3,2 s al cruzar un trigger, sin relación con la
+lectura) a rampas conducidas por la fase del documento. El usuario
+conduce el gesto con la rueda, al ritmo de su lectura: a fase 0,40 la
+erosión va 0,49; a fase 0,63 la ciudad va 0,19. La escena reacciona
+integralmente.
+
+**Entrada de textos:** nuevo hook compartido `use-typewriter` (14 ms por
+letra; prefers-reduced-motion enciende todo). Cada riel teclea al
+activarse — la entrada rígida de máscara queda atrás.
+
+**Narrativa (validada):**
+- Intro de HowItWorks enlaza el gesto con el hilo: «Tres formas de pagar,
+  un mismo viaje que queda registrado.» El bus deja de ser «el QR» y pasa
+  a ser el viaje completo (las tres formas producen constancia).
+- Riel PAGO MÓVIL DIRECTO de Journey: pasa de gesto duplicado con
+  HowItWorks a consecuencia del registro: «La referencia del pasajero y
+  la confirmación del chofer quedan unidas en el registro del día.» El
+  nombre del riel se mantiene.
+- Nota mecanismo de HowItWorks acortada: se retira la oración del
+  servidor (la animación ya la cuenta visualmente); quedan la condición
+  offline y el piloto adaptable.
+
+El hallazgo 2 (fusión Journey/HowItWorks) se resuelve por frontera de
+forma: HowItWorks cuenta el gesto, Journey cuenta la consecuencia. El
+hallazgo 3 (hilo «cada viaje deja registro») se extiende al intro de
+HowItWorks como hilo válido — sin explicación duplicada.
+
 ---
 
 ## 4. Matriz de riesgos de redundancia — estado al 27-dic-2026

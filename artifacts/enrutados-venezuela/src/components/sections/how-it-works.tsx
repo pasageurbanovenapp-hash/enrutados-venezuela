@@ -93,7 +93,8 @@ export function HowItWorks() {
           </div>
           <p className="section-copy">
             El pasajero no necesita aprender el sistema. Paga como prefiera:
-            con saldo, en efectivo o por Pago Móvil directo.
+            con saldo, en efectivo o por Pago Móvil directo. Tres formas de
+            pagar, un mismo viaje que queda registrado.
           </p>
         </div>
 
@@ -119,9 +120,8 @@ export function HowItWorks() {
 
         <div className="how-it-works__note reveal">
           <p>
-            Detrás del gesto, el servidor registra el viaje digital completo o
-            no lo guarda; si se paga con saldo y no hay señal, el teléfono lo
-            envía al volver la cobertura. El piloto se adapta a cada asociación.
+            Si se paga con saldo y no hay señal, el teléfono lo envía al volver
+            la cobertura. El piloto se adapta a cada asociación.
           </p>
         </div>
       </div>
