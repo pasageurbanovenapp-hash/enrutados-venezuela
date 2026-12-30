@@ -4,6 +4,9 @@
 > 29-05-2025**.
 >
 > **Revisión 2026-12-19:** incorpora el **riel de pago directo** y la **medición de la operación**.
+>
+> **Revisión 2026-12-29:** alinea la definición principal con la Brújula comunicacional y la fuente
+> de verdad.
 
 **Versión 2.0 — 2026-12-19** · **Operado por:** Elvis Polanco · **RIF:** V-165025330
 
@@ -22,7 +25,8 @@ Estos Términos se complementan con la **Política de Privacidad**, que forma pa
 
 ## 2. Qué es el servicio
 
-**Enrutados es una capa de registro, pago y medición del pasaje del transporte público urbano.**
+**Enrutados es una plataforma que organiza información y ofrece herramientas para consultar, registrar
+y dar seguimiento a distintos aspectos de la operación del transporte público urbano.**
 Permite que el pasajero pague su viaje —por los medios del sistema o por un **pago directo al
 conductor**— y que el conductor **valide** el pasaje o **audite** el pago directo al cierre, dejando
 constancia de la operación para su **medición**.

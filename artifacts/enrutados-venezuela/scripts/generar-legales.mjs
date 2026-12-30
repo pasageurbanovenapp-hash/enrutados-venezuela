@@ -89,7 +89,7 @@ function plantilla({ titulo, htmlCuerpo, versionLinea, esBorrador }) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(titulo)} — Enrutados</title>
   <meta name="theme-color" content="${tokens.bg}" />
-  ${esBorrador ? '<meta name="robots" content="noindex" />\n  ' : ''}<meta name="description" content="${escapeHtml(titulo)} de Enrutados, capa de registro para el transporte público en Venezuela." />
+  ${esBorrador ? '<meta name="robots" content="noindex" />\n  ' : ''}<meta name="description" content="${escapeHtml(titulo)}. Plataforma para organizar información del transporte público en Venezuela." />
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
