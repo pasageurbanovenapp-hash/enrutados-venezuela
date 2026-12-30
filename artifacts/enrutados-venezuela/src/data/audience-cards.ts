@@ -27,7 +27,7 @@ export const audienceCards: AudienceCard[] = [
     kicker: 'CHOFER',
     titleLines: ['Cobrar y seguir ruta.'],
     copy:
-      'Menos cuentas de mano en cada parada y un recibo del día que puede confirmar o reclamar.',
+      'El chofer ve su día en una sola lista, con recibos de pago y declaraciones.',
     role: 'conductor',
     image: 'conductor.webp',
     imageWidth: 432,
