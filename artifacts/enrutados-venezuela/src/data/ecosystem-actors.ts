@@ -5,7 +5,7 @@ export interface EcosystemActor {
   name: string;
   tagline: string;
   iconSrc: string;
-  /** Frase corta de contexto. El mockup hace el resto. */
+  /** Frase de contexto. El mockup hace el resto. */
   context: string;
 }
 
@@ -16,7 +16,7 @@ export const ecosystemActors: EcosystemActor[] = [
     tagline: 'Consulta, paga y viaja',
     iconSrc: `${import.meta.env.BASE_URL}icons/pasajero.webp`,
     context:
-      'Saldo, código y viajes recientes en una sola pantalla.',
+      'Se hace presente en el sistema a través de su app: paga o declara su pago.',
   },
   {
     role: 'conductor',
@@ -24,7 +24,7 @@ export const ecosystemActors: EcosystemActor[] = [
     tagline: 'Escanea, valida y sigue',
     iconSrc: `${import.meta.env.BASE_URL}icons/conductor.webp`,
     context:
-      'Escanea, valida y sigue. La ruta no se detiene.',
+      'Valida con su app lo que el pasajero declara y registra lo que cobra.',
   },
   {
     role: 'asociacion',
@@ -32,6 +32,6 @@ export const ecosystemActors: EcosystemActor[] = [
     tagline: 'Cuadra y liquida el día',
     iconSrc: `${import.meta.env.BASE_URL}icons/admin.webp`,
     context:
-      'Flota, recargas y cierre en una misma vista.',
+      'Gestiona en la palma de la mano: aprueba recargas, recibe lo que declara su flota y cierra el día.',
   },
 ];

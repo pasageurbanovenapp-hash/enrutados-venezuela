@@ -161,6 +161,26 @@ forma: HowItWorks cuenta el gesto, Journey cuenta la consecuencia. El
 hallazgo 3 (hilo «cada viaje deja registro») se extiende al intro de
 HowItWorks como hilo válido — sin explicación duplicada.
 
+### Actualización 31-dic-2026 — Ecosystem nombra la cadena
+
+Las pestañas dejan de describir funciones aisladas y nombran la
+participación de cada actor en la constancia común. Se mantienen el
+titular, la introducción y el flujo; cambian los `context` de las tres
+apps:
+
+- Pasajero: «Se hace presente en el sistema a través de su app: paga o
+  declara su pago.»
+- Chofer: «Valida con su app lo que el pasajero declara y registra lo que
+  cobra.»
+- Asociación: «Gestiona en la palma de la mano: aprueba recargas, recibe
+  lo que declara su flota y cierra el día.»
+
+La integración se demuestra por la cadena que el lector puede seguir:
+declara → valida → cierra. Se retiran del copy «asistente personal» y
+«panel» para que el actor sea el sujeto y el validador sea el chofer; se
+evita «recibir reportes» por vago. La palabra «presencia» se conserva
+como verbo y la imagen de la «palma de la mano» se mantiene.
+
 ---
 
 ## 4. Matriz de riesgos de redundancia — estado al 27-dic-2026
