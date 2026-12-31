@@ -20,7 +20,7 @@ const STEPS: Step[] = [
     index: '01',
     label: 'CON SALDO',
     title: 'Recarga y presenta su QR',
-    text: 'Carga saldo por Pago Móvil a la asociación o en taquilla. Al abordar, el chofer escanea su QR; sin señal también funciona.',
+    text: 'Carga saldo por Pago Móvil a la asociación o en taquilla; también puede comprar un paquete de viajes por adelantado. Al abordar, el chofer escanea su QR; sin señal también funciona.',
   },
   {
     index: '02',

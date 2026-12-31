@@ -20,6 +20,11 @@ export const faqs: Faq[] = [
       'En la app puedes consultar tu saldo y tu historial de viajes. Si pagaste por Pago Móvil directo, la declaración queda como «declarado · pendiente de confirmar» hasta que el chofer la revise.',
   },
   {
+    question: '¿Puedo comprar varios viajes por adelantado?',
+    answer:
+      'Sí. El pasajero puede comprar un paquete de viajes con un Pago Móvil a la cuenta de la asociación. Cada viaje se acredita al abordar con su QR, y la asociación liquida al chofer al final del día.',
+  },
+  {
     question: '¿Esto elimina el pago en efectivo?',
     answer:
       'No. El piloto convive con el efectivo que ya se usa en la ruta. El objetivo es dejar constancia de lo declarado, no prohibirlo.',

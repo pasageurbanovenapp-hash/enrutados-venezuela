@@ -161,6 +161,27 @@ forma: HowItWorks cuenta el gesto, Journey cuenta la consecuencia. El
 hallazgo 3 (hilo «cada viaje deja registro») se extiende al intro de
 HowItWorks como hilo válido — sin explicación duplicada.
 
+### Actualización 31-dic-2026 — El paquete de viajes, mencionado sin pompa
+
+La innovación del paquete prepagado (hasta 10 viajes, Pago Móvil a la
+cuenta de la asociación, QR al abordar, liquidación al final del día) es
+la forma explícita del riel 01 (Con saldo). Se evaluó con la brújula si
+merecía contexto detallado: el dictamen fue **mención prudente, no
+pompa**, por tres razones:
+
+1. El piloto aún no corre en campo (Honesty lo dice en voz alta);
+   celebrar la modalidad antes de la validación contradice la prudencia.
+2. Sin vueltas es hilo y gesto, no catálogo de producto: el detalle de
+   una modalidad vive en la FAQ, no en la narrativa principal.
+3. La pieza sensible (liquidez diferida al chofer) ya tiene su hogar
+   honesto en el riel 04 de Journey y en Honesty.
+
+Decisión: una línea en el riel 01 de HowItWorks («también puede comprar
+un paquete de viajes por adelantado») y una pregunta de FAQ con la cadena
+honesta completa (pago a la asociación, QR al abordar, liquidación al
+final del día — sin esconder la diferencia de liquidez). La resistencia
+de los choferes se validará con el piloto, no con copy.
+
 ### Actualización 31-dic-2026 — Ecosystem nombra la cadena
 
 Las pestañas dejan de describir funciones aisladas y nombran la
