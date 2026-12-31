@@ -161,6 +161,29 @@ forma: HowItWorks cuenta el gesto, Journey cuenta la consecuencia. El
 hallazgo 3 (hilo «cada viaje deja registro») se extiende al intro de
 HowItWorks como hilo válido — sin explicación duplicada.
 
+### Actualización 31-dic-2026 (mañana) — Relojes con disparo narrativo
+
+La sección estrella vuelve a la automatización temporal (relojes A y B
+de la v15), pero con la corrección central que pedía la auditoría de
+sincronización: los disparadores dejan de ser umbrales de fase de scroll
+y pasan a ser **la entrada real de cada sección** (Sin vueltas establecida
+arma la erosión; Lo que queda entra y arma el ensamble). La fase de
+scroll sigue gobernando solo la llegada del bus.
+
+Detalles de oficio:
+- Disparo por posición (top del panel < 50 % del viewport): funciona con
+  scroll suave y con saltos directos (teclado, atajos, rueda fuerte).
+- One-shot narrativo: el viaje quedó registrado, no se desregistra —
+  subir no revierte la ciudad formada.
+- Compuerta intacta: el ensamble no arranca hasta que la erosión supere
+  el 72 %.
+- prefers-reduced-motion: estados discretos por evento, sin relojes.
+
+Matriz de sincronización verificada en vivo (lenta/normal/rápida/
+reversa/reduce): la erosión corre durante la lectura de Sin vueltas, el
+ensamble durante la entrada de Lo que queda, y ningún acto invade el
+tiempo narrativo de la sección vecina.
+
 ### Actualización 31-dic-2026 — El paquete de viajes, mencionado sin pompa
 
 La innovación del paquete prepagado (hasta 10 viajes, Pago Móvil a la

@@ -1105,12 +1105,16 @@ let raf = 0;
 let ultimo = performance.now();
 let manual = EMBED;
 let pausado = false;
+// Relojes disparados por EVENTO NARRATIVO (embed): la entrada real de cada
+// sección arma su acto; la fase de scroll solo mueve la llegada del bus.
+let erodeArmed = false;              // Sin vueltas establecida → erosión
+let cityArmed = false;               // Lo que queda entra → ensamble
 const mira = new THREE.Vector3(0, 1.3, -0.3);
 // PARCHE 8 · reloj A: el scroll solo dispara; la erosión corre sola. Reversa 2.5× más rápida si se sube.
 function avanzarErosion(dt) {
   const trigger = EMBED ? EMBED_ERODE_TRIGGER : BUS_ENTRY_END;
   const duration = EMBED ? EMBED_ERODE_SECS : ERODE_SECS;
-  const destino = phase >= trigger ? 1 : 0;
+  const destino = EMBED ? (erodeArmed ? 1 : 0) : (phase >= trigger ? 1 : 0);
   const paso = (dt / duration) * (destino ? 1 : (EMBED ? EMBED_REVERSE : 2.5));
   erode += Math.max(-paso, Math.min(paso, destino - erode));
 }
@@ -1122,7 +1126,7 @@ function avanzarReform(dt) {
   const trigger = EMBED ? EMBED_CITY_TRIGGER : REFORM_START;
   const duration = EMBED ? EMBED_REFORM_SECS : REFORM_SECS;
   const gate = EMBED ? 0.72 : E_COMPUERTA;
-  const quiere = phase >= trigger && erode >= gate;
+  const quiere = EMBED ? (cityArmed && erode >= gate) : (phase >= trigger && erode >= gate);
   const destino = quiere ? 1 : 0;
   const paso = (dt / duration) * (destino ? 1 : (EMBED ? EMBED_REVERSE : 2.5));
   reform += Math.max(-paso, Math.min(paso, destino - reform));
@@ -1208,20 +1212,16 @@ function loop(now) {
     updatePhase(clamp01(scrollY / max));
   }
   if (EMBED && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // Sin autoanimación: estados discretos, sin relojes.
-    erode = phase >= EMBED_ERODE_TRIGGER ? 1 : 0;
-    reform = phase >= EMBED_CITY_TRIGGER ? 1 : 0;
+    // Sin autoanimación: estados discretos; los eventos narrativos los ponen.
+    erode = erodeArmed ? 1 : 0;
+    reform = cityArmed ? 1 : 0;
   } else if (EMBED) {
-    // Automatización del desafío: erosión y reintegración CONDUCIDAS por el
-    // scroll del documento (rampa por fase), no por relojes propios. La
-    // escena reacciona integralmente: el usuario conduce el gesto con la
-    // rueda, al ritmo de su lectura.
-    erode = clamp01(
-      (phase - EMBED_ERODE_TRIGGER) / (EMBED_CITY_TRIGGER - EMBED_ERODE_TRIGGER),
-    );
-    reform = clamp01(
-      (phase - EMBED_CITY_TRIGGER) / (EMBED_CITY_END - EMBED_CITY_TRIGGER),
-    );
+    // Automatización por evento narrativo: los relojes corren solos una vez
+    // armados por la entrada real de cada sección (Sin vueltas / Lo que
+    // queda), no por umbrales de scroll. La compuerta (erosión 75 %) sigue
+    // protegiendo el ensamble en embed.
+    avanzarErosion(dt);
+    avanzarReform(dt);
   } else {
     avanzarErosion(dt);
     avanzarReform(dt);
@@ -1255,8 +1255,17 @@ window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onResize);
 if (EMBED) {
   window.addEventListener('message', (event) => {
-    if (!event.data || event.data.type !== 'bus-city-phase') return;
-    updatePhase(clamp01(Number(event.data.value)));
+    if (!event.data) return;
+    if (event.data.type === 'bus-city-phase') {
+      updatePhase(clamp01(Number(event.data.value)));
+      return;
+    }
+    // Eventos narrativos: la entrada real de cada sección arma su acto
+    // (one-shot: el viaje quedó registrado, no se desregistra).
+    if (event.data.type === 'bus-city-event') {
+      if (event.data.event === 'erode-start') erodeArmed = true;
+      if (event.data.event === 'city-start') cityArmed = true;
+    }
   });
 }
 document.addEventListener('visibilitychange', () => { /* keep loop; rAF pauses in background */ });

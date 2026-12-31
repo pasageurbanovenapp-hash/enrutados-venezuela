@@ -31,6 +31,33 @@ export function BusCityStory() {
     let raf = 0;
     let retryTimer = 0;
     let retryStopTimer = 0;
+    /* Eventos narrativos pendientes: si el usuario llega a una sección antes
+       de que el iframe instale su escena, el evento espera al ready. */
+    const pendingEvents: string[] = [];
+    let erodeSent = false;
+    let citySent = false;
+
+    const sendEvent = (name: string) => {
+      const win = frame.contentWindow;
+      if (!win || !frame.contentDocument) return;
+      win.postMessage(
+        { type: 'bus-city-event', event: name },
+        window.location.origin,
+      );
+    };
+
+    const flushEvents = () => {
+      const win = frame.contentWindow as (Window & {
+        __v4?: { ready?: boolean };
+      }) | null;
+      if (!win?.__v4?.ready) return;
+      while (pendingEvents.length > 0) {
+        const name = pendingEvents.shift() as string;
+        sendEvent(name);
+        if (name === 'erode-start') erodeSent = true;
+        else if (name === 'city-start') citySent = true;
+      }
+    };
 
     const sendPhase = () => {
       const win = frame.contentWindow;
@@ -70,10 +97,26 @@ export function BusCityStory() {
         }
       }
 
+      /* Disparadores narrativos por posición: cuando el panel entró o ya
+         pasó (top < 50 % del viewport: la escena ya está establecida y el
+         usuario está leyendo), su acto queda armado. Funciona con entrada
+         por scroll y con saltos directos (teclado, atajo, rueda fuerte).
+         One-shot: no se desarma. */
+      const limite = vh * 0.5;
+      if (usage.getBoundingClientRect().top < limite && !erodeSent) {
+        pendingEvents.push('erode-start');
+      }
+      if (evidence.getBoundingClientRect().top < limite && !citySent) {
+        pendingEvents.push('city-start');
+      }
+
       win.postMessage(
         { type: 'bus-city-phase', value: clamp01(phase) },
         window.location.origin,
       );
+      /* Los eventos encolados salen con el mismo envío de fase (la cola se
+         vacía dentro del propio ciclo de scroll, no depende del retry). */
+      flushEvents();
     };
 
     const requestSend = () => {
@@ -104,6 +147,7 @@ export function BusCityStory() {
 
       const trySend = () => {
         sendPhase();
+        flushEvents();
         try {
           const win = frame.contentWindow as (Window & {
             __v4?: { ready?: boolean };
