@@ -125,13 +125,6 @@
   color: var(--ink);
 }
 
-.ecosystem-tab__tagline {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--fs-label);
-  color: var(--ink-soft);
-}
-
 .ecosystem-tab__badge {
   flex: none;
   padding: 4px 10px;

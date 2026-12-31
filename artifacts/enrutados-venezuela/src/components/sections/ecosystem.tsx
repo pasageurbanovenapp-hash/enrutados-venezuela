@@ -141,9 +141,6 @@ export function Ecosystem() {
                   </span>
                   <span className="ecosystem-tab__body">
                     <span className="ecosystem-tab__name">{actor.name}</span>
-                    <span className="ecosystem-tab__tagline">
-                      {actor.tagline}
-                    </span>
                   </span>
                   <span className="ecosystem-tab__badge">
                     APP {String(index + 1).padStart(2, '0')}

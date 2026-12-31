@@ -181,6 +181,15 @@ declara → valida → cierra. Se retiran del copy «asistente personal» y
 evita «recibir reportes» por vago. La palabra «presencia» se conserva
 como verbo y la imagen de la «palma de la mano» se mantiene.
 
+### Actualización 31-dic-2026 (mediodía) — Ecosystem retira las taglines
+
+La línea de flujo ya enuncia la función de cada app; las taglines la
+repetían («Cuadra y liquida el día» frente a «Cuadra el día y liquida con
+recibo»). Se retiran de las tres pestañas y del modelo de datos; se
+conservan el flujo, los nombres, las insignias de app y el panel de
+contexto. Con ello quedan tres capas: flujo (relación), selector de app
+(icono + nombre) y detalle (participación en la constancia).
+
 ---
 
 ## 4. Matriz de riesgos de redundancia — estado al 27-dic-2026
